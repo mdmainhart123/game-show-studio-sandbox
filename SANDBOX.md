@@ -52,3 +52,17 @@ used for building and testing changes safely before they reach Matt's group.
   are real buttons under the home header; the small footer Teams pill and
   the "☰ Menu" hint retire in Classic (the header row takes the footer's
   space, so the home still fits one screen). Playful is unchanged.
+
+### Dec 20, 2026 — Pen lag fix (Whiteboard + Draw It, sandbox v20261220-2345)
+
+- **Coalesced pointer events + cached board position:** pointermove now
+  recovers the pen samples browsers drop between frames via
+  `getCoalescedEvents()`, and positions are computed from the canvas rect
+  cached at pointerdown (refreshed on resize) — no layout read per event.
+- **Frame-batched painting:** moves only record points; a
+  `requestAnimationFrame` callback paints once per frame, and pointerup
+  flushes any remaining points so no stroke tail is lost.
+- **Midpoint curve smoothing:** both shared stroke renderers now draw
+  midpoint-quadratic curves instead of straight segments, so live ink,
+  redraws (page flips, undo, resize) and the Whiteboard PDF export all
+  render the same smooth path. Stored stroke data is unchanged.
