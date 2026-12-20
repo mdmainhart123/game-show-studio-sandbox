@@ -1,0 +1,37 @@
+# 🧪 Game Show Studio — SANDBOX
+
+This repo is the **staging twin** of the live Game Show Studio
+(`mdmainhart123/game-show-studio`). Everything here is a copy of the live app,
+used for building and testing changes safely before they reach Matt's group.
+
+- **Staging site:** https://mdmainhart123.github.io/game-show-studio-sandbox/
+- **Live site:** https://mdmainhart123.github.io/game-show-studio/
+
+## The workflow
+
+1. **Build and test here first.** New features, fixes, content changes, and
+   redesigns land in this sandbox and get exercised on the staging site —
+   including on a real smartboard-sized screen and a phone.
+2. **Matt approves.** Nothing moves to live on a guess; Matt looks at the
+   staging version and gives the go.
+3. **Promote the same files to the live repo.** The exact files that were
+   tested here are pushed to `game-show-studio`, with the usual version bump
+   (and a new content id if `mycontent.js` changed). Then the live site is
+   verified, and `GUIDE.md` is updated in step.
+
+## Why it's safe
+
+- The staging site is a **separate site with its own storage**. Browsers keep
+  each site's local storage apart, so sandbox testing — saved teams, question
+  cycles, merged content, settings — **never touches the live app's data** on
+  any device.
+- The live repo and live site are not affected by anything pushed here.
+
+## Notes
+
+- The app files live in `app/`; the "Publish to GitHub Pages" workflow
+  publishes that folder as the site root, same as live.
+- This sandbox started as an exact copy of live version `20261220-2151`
+  (content id `muse-2026-12-20-cleanup2`) on Dec 20, 2026.
+- The `GUIDE.md` in this repo is a copy for reference. The **live guide** is
+  the one in `game-show-studio` — keep that one current.
