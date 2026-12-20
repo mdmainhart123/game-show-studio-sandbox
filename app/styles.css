@@ -2528,6 +2528,11 @@ body.theme-classic .ci-card { border-radius: 14px; background: linear-gradient(1
 .hm-teams .edit { font-size: 14px; font-weight: 600; padding: 4px 12px; border-radius: 99px; background: rgba(255,255,255,.12); }
 .hm-hint { font-size: 15px; color: var(--muted); }
 
+/* header session tools — only displayed in the Classic look (see the Classic
+   home block below); Playful keeps the footer pill + hint exactly as before */
+.hm-tools { display: none; }
+.hm-tool { font: inherit; cursor: pointer; }
+
 /* Classic look: navy cards, slim colour accent, gold details */
 body.theme-classic .hm-head h1 { text-shadow: none; font-weight: 600; }
 body.theme-classic .hm-head h1 :is(.w1, .w2) { color: var(--text); } body.theme-classic .hm-head h1 .w3 { color: var(--gold); }
@@ -2551,6 +2556,64 @@ body.theme-classic .hm-teams { background: rgba(255,255,255,.03); }
 body.theme-classic .hm-teams .chip { font-weight: 500; }
 body.theme-classic .hm-teams .edit { background: transparent; border: 1px solid var(--line); color: var(--gold); }
 body.theme-classic .hm-card:focus-visible, body.theme-classic .hm-act:focus-visible, body.theme-classic .hm-teams:focus-visible { outline-color: var(--gold); }
+
+/* — Classic polish pass (sandbox experiment, Dec 20 2026) —
+   1) per-game colour on the navy cards: accent icon medallions + coloured names
+   2) names in mixed case, allowed to wrap (no more "…"), brighter descriptions
+   3) Teams / Questions / Settings promoted to buttons under the header;
+      the footer pill + hint retire in Classic (Playful is untouched) */
+body.theme-classic .hm-card[data-g="escape"] { --acc: #2f9e7d; } /* teal-green, distinct from the blues around it */
+body.theme-classic .hm-act[data-s="prompts"]    { --acc: #e07b4a; }
+body.theme-classic .hm-act[data-s="checkin"]    { --acc: #a678d8; }
+body.theme-classic .hm-act[data-s="gratjar"]    { --acc: #d9a92e; }
+body.theme-classic .hm-act[data-s="timer"]      { --acc: #5b93d6; }
+body.theme-classic .hm-act[data-s="whiteboard"] { --acc: #3aa985; }
+
+/* 1 — circular medallions filled with the game's accent */
+body.theme-classic .hm-card { padding: 8px 12px; gap: 3px; }
+body.theme-classic .hm-card .ic {
+  width: clamp(42px, 6.2vh, 64px); height: clamp(42px, 6.2vh, 64px);
+  display: grid; place-items: center; border-radius: 50%;
+  background: var(--acc); font-size: clamp(23px, 3.6vh, 36px); line-height: 1;
+  filter: none; box-shadow: inset 0 0 0 2px rgba(255,255,255,.20), 0 4px 10px rgba(0,0,0,.35);
+}
+body.theme-classic .hm-act .ic {
+  width: clamp(36px, 5.4vh, 52px); height: clamp(36px, 5.4vh, 52px); flex: none;
+  display: grid; place-items: center; border-radius: 50%;
+  background: var(--acc); font-size: clamp(19px, 3.1vh, 30px); line-height: 1;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.20), 0 3px 8px rgba(0,0,0,.3);
+}
+
+/* 1+2 — names in the game's accent, lightened 50% toward white for contrast
+   on navy (worst case ≈ 7.9:1); mixed case, wrap instead of truncating */
+body.theme-classic .hm-card b {
+  color: color-mix(in srgb, var(--acc) 50%, #fff);
+  text-transform: none; letter-spacing: .3px; font-weight: 600; line-height: 1.12;
+  white-space: normal; overflow: visible; text-overflow: clip;
+}
+body.theme-classic .hm-act b {
+  color: color-mix(in srgb, var(--acc) 50%, #fff);
+  white-space: normal; overflow: visible; text-overflow: clip;
+}
+body.theme-classic .hm-act small { white-space: normal; overflow: visible; text-overflow: clip; }
+
+/* 2 — descriptions brighter on navy: ≈5.2–6.0:1 before, ≈8.9–10.2:1 now,
+   still secondary to the names (smaller, regular weight, warm grey) */
+body.theme-classic .hm-card small, body.theme-classic .hm-act small { color: rgba(238,233,224,.84); }
+
+/* 3 — session tools under the header. The row is funded by retiring the
+   Classic footer (same vertical space), so the home still fits one screen. */
+body.theme-classic .hm-tools { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+body.theme-classic .hm-tool {
+  background: rgba(255,255,255,.04); border: 1px solid var(--line); color: var(--text);
+  border-radius: 99px; padding: 8px 16px; font-weight: 600; font-size: 15px; white-space: nowrap;
+}
+body.theme-classic .hm-tool:hover { background: rgba(255,255,255,.09); border-color: var(--gold); }
+body.theme-classic .hm-tool:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+body.theme-classic .hm-foot { display: none; }
+@media (max-height: 500px) {
+  body.theme-classic .hm-tools { display: none; } /* short screens drop the extras, like the hint today; ☰ Menu still has all three */
+}
 
 /* narrower screens: labels sit above each row, cards wrap */
 @media (max-width: 1100px) {

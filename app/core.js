@@ -1,4 +1,4 @@
-const APP_VERSION = '20261220-2151'; // shown at the bottom of the ☰ Menu
+const APP_VERSION = '20261220-2330'; // shown at the bottom of the ☰ Menu
 // Core: storage, teams, screens, scoreboard, modals, sound, confetti.
 const TEAM_COLORS = ['#ff3d8b', '#2f7bff', '#f5a300', '#1fb866', '#9b5bff', '#ff7a1f', '#0fb5c9', '#e0303f', '#72b51c', '#c0399f'];
 const MAX_TEAMS = TEAM_COLORS.length;
@@ -777,7 +777,17 @@ App.screens.home = (el) => {
   el.innerHTML = `
     <div class="hm">
       <header class="hm-head"><h1><span class="w1">Let's</span> <span class="w2">Play</span><span class="w3">!</span></h1>
-        <p>Tap a game to set it up</p></header>
+        <p>Tap a game to set it up</p>
+        <div class="hm-tools">
+          <button class="hm-teams" id="hmTeamsTop" title="Change teams">
+            <span class="lbl">${teams.length ? 'Playing today' : 'Playing as one group'}</span>
+            ${teams.map(t => `<span class="chip" style="--tc:${t.color}">${esc(t.name)}</span>`).join('')}
+            <span class="edit">✎ Change</span>
+          </button>
+          <button class="hm-tool" id="hmQuestions">📝 Questions</button>
+          <button class="hm-tool" id="hmSettings">⚙️ Settings</button>
+        </div>
+      </header>
       ${HOME_GROUPS.map((g, gi) => `
       <section class="hm-group">
         <div class="hm-label"><span class="ic">${g.ic}</span><span><b>${g.name}</b><small>${g.sub}</small></span></div>
@@ -803,6 +813,9 @@ App.screens.home = (el) => {
   $$('.hm-card', el).forEach(b => b.onclick = () => { Sfx.click(); App.show(b.dataset.g + 'Setup'); });
   $$('.hm-act', el).forEach(b => b.onclick = () => { Sfx.click(); App.show(b.dataset.s); });
   $('#hmTeams', el).onclick = () => { Sfx.click(); App.show('teams'); };
+  $('#hmTeamsTop', el).onclick = () => { Sfx.click(); App.show('teams'); };
+  $('#hmQuestions', el).onclick = () => { Sfx.click(); App.show('editor'); };
+  $('#hmSettings', el).onclick = () => { Sfx.click(); App.show('settings'); };
 };
 
 function showHelp() {

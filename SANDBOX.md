@@ -35,3 +35,20 @@ used for building and testing changes safely before they reach Matt's group.
   (content id `muse-2026-12-20-cleanup2`) on Dec 20, 2026.
 - The `GUIDE.md` in this repo is a copy for reference. The **live guide** is
   the one in `game-show-studio` — keep that one current.
+
+## Experiments
+
+### Dec 20, 2026 — Classic polish pass (home screen, sandbox v20261220-2330)
+
+- **Per-game colour inside Classic:** navy cards keep their look, but each
+  game's icon now sits in a circular medallion filled with the game's accent
+  colour and the game name is printed in a lightened version of that accent.
+  Escape Room gets a new teal-green accent; the Activities pills get the same
+  treatment with their own per-activity accents.
+- **Names readable, never cut off:** Classic card names are mixed case
+  (no more all-caps) and wrap to two lines instead of truncating with "…";
+  description text under the names is brightened for back-of-room reading.
+- **Session tools promoted (Classic only):** Teams, Questions and Settings
+  are real buttons under the home header; the small footer Teams pill and
+  the "☰ Menu" hint retire in Classic (the header row takes the footer's
+  space, so the home still fits one screen). Playful is unchanged.
