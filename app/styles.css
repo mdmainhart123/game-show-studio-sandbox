@@ -2370,7 +2370,7 @@ body.theme-classic .tt-card.is-lie { background: linear-gradient(160deg, #a8455a
 }
 
 /* ===== 🐈 CAT START — wandering cat companion (kitty.js). Remove this block on "REVERT CAT". ===== */
-#kittyLayer { position: fixed; left: 0; right: 0; bottom: 0; height: 0; pointer-events: none; z-index: 45; }
+#kittyLayer { position: fixed; left: 0; right: 0; bottom: 0; height: 0; pointer-events: none; z-index: 10000; }
 #kittyLayer * { pointer-events: none !important; }
 .kitty { position: absolute; bottom: 2px; font-size: clamp(36px, 6.4vh, 56px); line-height: 1; transform: scaleX(var(--dir, 1)); transition: opacity .35s; will-change: left; }
 .k-body { display: inline-block; transform-origin: 50% 95%; filter: drop-shadow(0 3px 3px rgba(0,0,0,.35)); }

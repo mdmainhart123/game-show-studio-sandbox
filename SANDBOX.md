@@ -38,6 +38,27 @@ used for building and testing changes safely before they reach Matt's group.
 
 ## Experiments
 
+### Dec 21, 2026 — Wandering cat always on top (sandbox v20261221-1950)
+
+- **The wandering cat now renders in front of everything** — `#kittyLayer`
+  z-index raised from 45 to **10000**, above the highest layer in the app
+  (the snow overlay at 9000; everything else sits at 83 or below). Modals,
+  menus, banners, and game boards all pass underneath him now.
+- **He still never intercepts a tap:** the layer already had
+  `pointer-events: none`, and `#kittyLayer * { pointer-events: none
+  !important; }` already covered the cat and his props — both verified and
+  left exactly as they were. No stacking-context fix was needed: kitty.js
+  appends the layer directly to `document.body` as a `position: fixed`
+  element, so no ancestor can trap or clip him.
+- **Nothing else about the cat changed** — same art, bottom path, scenes,
+  timing, and fade-over-tappable-things behavior. The kitty.js header
+  comment was updated to match ("stays in front of everything" instead of
+  "sits under pop-ups").
+- Matt's direction (Dec 21, 2026): "The cat that runs across the bottom of
+  the screen should always be in the foreground in front of everything,
+  though not affect any button taps." UI/behavior change, so sandbox-only
+  under his publishing rule.
+
 ### Dec 21, 2026 — BETA badge in the header (sandbox v20261221-1948)
 
 - A small static **BETA** pill now sits in the top header, immediately to

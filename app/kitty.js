@@ -1,7 +1,8 @@
 // 🐈 Wandering cat — a little buddy who pops in now and then along the bottom of the screen.
 // He trots, chases a butterfly, bats a ball of yarn, snacks from a bowl or naps in a corner.
-// SAFE BY DESIGN: the whole layer ignores taps/clicks (pointer-events: none), sits under pop-ups,
-// and fades almost invisible whenever he's in front of anything you can tap. Silent. Hidden in print.
+// SAFE BY DESIGN: the whole layer ignores taps/clicks (pointer-events: none), stays in front of
+// everything (topmost layer), and fades almost invisible whenever he's in front of anything you
+// can tap. Silent. Hidden in print.
 // Settings → Every game → Wandering cat. (To remove completely: say "REVERT CAT".)
 const Kitty = {
   layer: null, run: 0, wait: null, busy: false,
