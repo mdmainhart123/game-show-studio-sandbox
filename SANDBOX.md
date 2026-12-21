@@ -38,6 +38,22 @@ used for building and testing changes safely before they reach Matt's group.
 
 ## Experiments
 
+### Dec 21, 2026 — Check-In Wheel no-repeat randomization (sandbox v20261221-1841)
+
+- **Check-In Wheel questions now deal through `App.cycles`** (game key
+  `checkin`, one pool per slice): a slice's questions come up without
+  repeating — across sessions too — until that slice's pool runs out, then
+  a fresh shuffled cycle begins. Same system as the question games, so
+  Settings → "Reset all question cycles" covers check-ins as well. The old
+  picker only avoided the immediately previous question.
+- **Why it's here and not live:** Matt's Dec 21, 2026 publishing rule —
+  content changes/additions may go straight to live, but UI/UX and
+  **gameplay-mechanic changes stay in the sandbox until approved**. (The
+  11 new New Year check-in *questions* are content, so they went straight
+  to live with the series build; only this draw-mechanics change is
+  sandbox-only. The new questions themselves are not in this repo's
+  checkin.js yet — they'll arrive with the next sandbox refresh from live.)
+
 ### Dec 20, 2026 — Topic pickers sorted A–Z (sandbox v20261221-0004)
 
 - **Every topic/set/category picker now renders its topics in ascending
