@@ -3,7 +3,7 @@
 // in the app's standard content). Added once per browser (by id), merged with what's
 // already there — nothing is deleted or duplicated. Use a NEW id for each update.
 window.GS_MY_CONTENT = {
- "id": "muse-2026-12-20-sandbox-fun1",
+ "id": "muse-2026-12-20-sandbox-fun2",
  "archive": {
   "October": [
    "Halloween Easy",
@@ -3444,7 +3444,7 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "mcxx01",
-     "title": "Christmas",
+     "title": "Christmas — More Merry",
      "entries": [
       {
        "word": "candle",
@@ -12521,7 +12521,7 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "mcxb01",
-     "board": "Christmas",
+     "board": "Christmas — More Merry",
      "category": "On the Calendar",
      "value": 100,
      "clue": "Kids open one little door a day on this December countdown to Christmas",
@@ -12529,7 +12529,7 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "mcxb02",
-     "board": "Christmas",
+     "board": "Christmas — More Merry",
      "category": "On the Calendar",
      "value": 200,
      "clue": "St. Lucia Day, marked with candlelit processions in Sweden, falls on this December date",
@@ -12537,7 +12537,7 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "mcxb03",
-     "board": "Christmas",
+     "board": "Christmas — More Merry",
      "category": "On the Calendar",
      "value": 300,
      "clue": "On this December feast day, children in parts of Europe leave out shoes for small treats",
@@ -12545,7 +12545,7 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "mcxb04",
-     "board": "Christmas",
+     "board": "Christmas — More Merry",
      "category": "On the Calendar",
      "value": 400,
      "clue": "This January night closes out the twelve days of the Christmas season",
@@ -12553,7 +12553,7 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "mcxb05",
-     "board": "Christmas",
+     "board": "Christmas — More Merry",
      "category": "On the Calendar",
      "value": 500,
      "clue": "Scotland's famous New Year's Eve celebration, closing out the holiday season, goes by this name",
@@ -12561,7 +12561,7 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "mcxb06",
-     "board": "Christmas",
+     "board": "Christmas — More Merry",
      "category": "Songs & Stories",
      "value": 100,
      "clue": "This carol tells of a kind Bohemian king who sent his page out into the snow on the Feast of Stephen",
@@ -12569,7 +12569,7 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "mcxb07",
-     "board": "Christmas",
+     "board": "Christmas — More Merry",
      "category": "Songs & Stories",
      "value": 200,
      "clue": "English words set to the Ukrainian tune 'Shchedryk' gave us this ringing, bell-filled carol",
@@ -12577,7 +12577,7 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "mcxb08",
-     "board": "Christmas",
+     "board": "Christmas — More Merry",
      "category": "Songs & Stories",
      "value": 300,
      "clue": "In a Ukrainian legend, these small creatures decorated a poor family's tree overnight, inspiring shimmering web ornaments",
@@ -12585,7 +12585,7 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "mcxb09",
-     "board": "Christmas",
+     "board": "Christmas — More Merry",
      "category": "Songs & Stories",
      "value": 400,
      "clue": "This horned figure from Alpine folklore accompanies St. Nicholas and has his own night on December 5",
@@ -12593,7 +12593,7 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "mcxb10",
-     "board": "Christmas",
+     "board": "Christmas — More Merry",
      "category": "Songs & Stories",
      "value": 500,
      "clue": "This Moravian tradition sets a candle in an orange wrapped with a red ribbon, with sweets on sticks around it",
@@ -12601,7 +12601,7 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "mcxb11",
-     "board": "Christmas",
+     "board": "Christmas — More Merry",
      "category": "Sweet Traditions",
      "value": 100,
      "clue": "These spiced German honey cakes, often shaped like hearts, are favorites at Christmas markets",
@@ -12609,7 +12609,7 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "mcxb12",
-     "board": "Christmas",
+     "board": "Christmas — More Merry",
      "category": "Sweet Traditions",
      "value": 200,
      "clue": "A tiny one of these is hidden inside a Rosca de Reyes, the ring-shaped Three Kings bread",
@@ -12617,7 +12617,7 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "mcxb13",
-     "board": "Christmas",
+     "board": "Christmas — More Merry",
      "category": "Sweet Traditions",
      "value": 300,
      "clue": "A traditional sugar plum was actually this: a seed, nut, or spice coated in layers of hardened sugar",
@@ -12625,7 +12625,7 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "mcxb14",
-     "board": "Christmas",
+     "board": "Christmas — More Merry",
      "category": "Sweet Traditions",
      "value": 400,
      "clue": "These little British pies were once made with real minced meat; today they're filled with spiced dried fruit",
@@ -12633,7 +12633,7 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "mcxb15",
-     "board": "Christmas",
+     "board": "Christmas — More Merry",
      "category": "Sweet Traditions",
      "value": 500,
      "clue": "This New Zealand tree bursts into bright red blooms right around Christmas",
@@ -12641,7 +12641,7 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "mcxb16",
-     "board": "Christmas",
+     "board": "Christmas — More Merry",
      "category": "Bright Ideas",
      "value": 100,
      "clue": "These glowing paper-bag lanterns line paths and windowsills across the Southwest at Christmas",
@@ -12649,7 +12649,7 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "mcxb17",
-     "board": "Christmas",
+     "board": "Christmas — More Merry",
      "category": "Bright Ideas",
      "value": 200,
      "clue": "Before electric string lights, families clipped these small real flames right onto the tree branches",
@@ -12657,7 +12657,7 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "mcxb18",
-     "board": "Christmas",
+     "board": "Christmas — More Merry",
      "category": "Bright Ideas",
      "value": 300,
      "clue": "Some of the first artificial Christmas trees, made in Germany, used these bird feathers dyed green",
@@ -12665,7 +12665,7 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "mcxb19",
-     "board": "Christmas",
+     "board": "Christmas — More Merry",
      "category": "Bright Ideas",
      "value": 400,
      "clue": "A German Christmas pyramid's tiers slowly turn from the heat rising off these",
@@ -12673,7 +12673,7 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "mcxb20",
-     "board": "Christmas",
+     "board": "Christmas — More Merry",
      "category": "Bright Ideas",
      "value": 500,
      "clue": "An 1848 engraving of this royal couple gathered around their tree helped popularize Christmas trees in Britain",
@@ -12681,7 +12681,7 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "mcxb21",
-     "board": "Christmas",
+     "board": "Christmas — More Merry",
      "category": "Snow Business",
      "value": 100,
      "clue": "Skiers love this light, dry snow that shares its name with a fine dust",
@@ -12689,7 +12689,7 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "mcxb22",
-     "board": "Christmas",
+     "board": "Christmas — More Merry",
      "category": "Snow Business",
      "value": 200,
      "clue": "Thanks to the way water molecules lock together in ice, a snowflake grows with this number of arms",
@@ -12697,7 +12697,7 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "mcxb23",
-     "board": "Christmas",
+     "board": "Christmas — More Merry",
      "category": "Snow Business",
      "value": 300,
      "clue": "Reindeer are the only deer species in which these also grow antlers, not just the males",
@@ -12705,7 +12705,7 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "mcxb24",
-     "board": "Christmas",
+     "board": "Christmas — More Merry",
      "category": "Snow Business",
      "value": 400,
      "clue": "Canada Post delivers children's letters to Santa using this postal code",
@@ -12713,7 +12713,7 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "mcxb25",
-     "board": "Christmas",
+     "board": "Christmas — More Merry",
      "category": "Snow Business",
      "value": 500,
      "clue": "The official U.S. record: 75.8 inches of snow fell in just 24 hours at Silver Lake, in this state, in 1921",

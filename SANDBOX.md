@@ -116,3 +116,18 @@ asked twice within a package (checked by answer + key-fact, not just wording).
   Monopoly game records) rather than shipped as maybes.
 - New item ids carry per-topic prefixes (mcx / mnt / mgn) so the batch is
   easy to find, adjust, or remove.
+
+## 2026-12-20 — Christmas board split (Matt's call)
+
+- The 25 NEW Quiz Board clues (mcx ids; categories On the Calendar, Songs &
+  Stories, Sweet Traditions, Bright Ideas, Snow Business) moved from board
+  "Christmas" to their own board **"Christmas — More Merry"** (5 categories ×
+  5 clues). The original "Christmas" board is back to its original 5
+  categories / 25 clues.
+- The new 18-pair crossword (mcxx01) renamed "Christmas" →
+  **"Christmas — More Merry"**; the pre-existing 15-pair "Christmas"
+  crossword keeps its title. Puzzle titles are unique again.
+- Everything else in the Christmas package stays merged under "Christmas"
+  (trivia, wheel, words, draw, myths, prompts, gratitude) — intentional.
+- Renames only: no items added or removed. Content id
+  `muse-2026-12-20-sandbox-fun2`, version 20261221-0049.
