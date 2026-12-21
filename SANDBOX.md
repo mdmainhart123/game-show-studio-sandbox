@@ -38,6 +38,28 @@ used for building and testing changes safely before they reach Matt's group.
 
 ## Experiments
 
+### Dec 20, 2026 — Topic pickers sorted A–Z (sandbox v20261221-0004)
+
+- **Every topic/set/category picker now renders its topics in ascending
+  alphabetical order** (case-insensitive `localeCompare`), sorted at render
+  time in the UI code — the content data files were not reordered, so future
+  content (including imported sets) sorts itself automatically.
+- Covered: Trivia and Spin & Solve category lists; Quiz Board board picker
+  and the Questions editor's board filter; Hot Seat sources (themed ladders
+  first, sorted among themselves, then sets A→Z — the "All trivia" entry
+  stays pinned on top and the saved/default source logic is unchanged);
+  Match It puzzle picker; Myth or Fact?, Two Truths & a Lie, and Would You
+  Rather topic lists ("Mix of everything" stays first, Two Truths' "Easier
+  mix" stays last); Prompt Studio category dropdown and prompt picker
+  groups; the Crossword puzzle list (A→Z inside each month folder and in
+  the un-foldered remainder); and the host Answer Key picker (boards and
+  trivia categories A→Z within their groups).
+- Already sorted, left alone: the "Question set" dropdown on setup screens
+  (it sorts by topic with Easy → Intermediate → Hard ladders kept in
+  progression order — plain A→Z would scramble ladders into Easy, Hard,
+  Intermediate) and the Escape Room topic list (`erSets()` already sorts;
+  its featured room cards keep their curated order).
+
 ### Dec 20, 2026 — Classic polish pass (home screen, sandbox v20261220-2330)
 
 - **Per-game colour inside Classic:** navy cards keep their look, but each

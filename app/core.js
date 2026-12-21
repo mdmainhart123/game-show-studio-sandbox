@@ -1,4 +1,4 @@
-const APP_VERSION = '20261220-2345'; // shown at the bottom of the ☰ Menu
+const APP_VERSION = '20261221-0004'; // shown at the bottom of the ☰ Menu
 // Core: storage, teams, screens, scoreboard, modals, sound, confetti.
 const TEAM_COLORS = ['#ff3d8b', '#2f7bff', '#f5a300', '#1fb866', '#9b5bff', '#ff7a1f', '#0fb5c9', '#e0303f', '#72b51c', '#c0399f'];
 const MAX_TEAMS = TEAM_COLORS.length;
@@ -1279,8 +1279,10 @@ App.screens.finalRound = (el, title, againScreen) => {
 // can judge without revealing anything on the big screen.
 function answerKey() {
   const d = App.data;
-  const boards = [...new Set(d.board.map(c => c.board))];
-  const cats = [...new Set(d.trivia.map(q => q.category || 'General'))];
+  const rawBoards = [...new Set(d.board.map(c => c.board))], rawCats = [...new Set(d.trivia.map(q => q.category || 'General'))];
+  const firstVal = rawBoards.length ? `b:${rawBoards[0]}` : rawCats.length ? `t:${rawCats[0]}` : 'w:*'; // pre-sort default, kept so only the order changes
+  const boards = rawBoards.sort((a, b) => a.localeCompare(b));
+  const cats = rawCats.sort((a, b) => a.localeCompare(b));
   const opts = [
     ...boards.map(n => [`b:${n}`, `🎯 Quiz Board — ${n}`]),
     ...(boards.length > 1 ? [['b:*', '🎯 Quiz Board — every board']] : []),
@@ -1289,7 +1291,7 @@ function answerKey() {
     ...(d.wheel.length ? [['w:*', '🎡 Spin & Solve — every puzzle']] : []),
   ];
   if (!opts.length) { toast('No questions yet.'); return; }
-  const cur = App.current === 'boardPlay' && App.curBoard ? `b:${App.curBoard}` : opts[0][0];
+  const cur = App.current === 'boardPlay' && App.curBoard ? `b:${App.curBoard}` : firstVal;
   Modal.open({
     title: '🖨️ Answer key',
     body: `<p style="font-size:18px;margin:0 0 12px">Print it (or save it as a PDF on your phone) so you can check answers without showing them on screen.</p>
