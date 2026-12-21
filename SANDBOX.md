@@ -38,6 +38,21 @@ used for building and testing changes safely before they reach Matt's group.
 
 ## Experiments
 
+### Dec 21, 2026 — BETA badge in the header (sandbox v20261221-1948)
+
+- A small static **BETA** pill now sits in the top header, immediately to
+  the right of the "Game Show Studio" title in the brand block. One shared
+  header markup, so it shows in both the Classic and Playful looks.
+- Style: 11px uppercase, letter-spaced, pill outline in the theme accent
+  (`--yellow`; Classic maps that variable to its gold, so the badge follows
+  each look automatically). No animation. It stays visible next to the logo
+  on narrow phones where the title text hides, and follows the title out
+  when a game title takes over the topbar.
+- Matt's direction (Dec 21, 2026): "add BETA to somewhere logical in the
+  header." He also approved it for live the same day — the identical badge
+  is being ported to the live repo separately (code-only push, content id
+  unchanged).
+
 ### Dec 21, 2026 — Check-In Wheel no-repeat randomization (sandbox v20261221-1841)
 
 - **Check-In Wheel questions now deal through `App.cycles`** (game key
