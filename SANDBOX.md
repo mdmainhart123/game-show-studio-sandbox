@@ -38,6 +38,35 @@ used for building and testing changes safely before they reach Matt's group.
 
 ## Experiments
 
+### Dec 21, 2026 — Wandering cat crossings: plane, sled, elf chase (sandbox v20261221-1953)
+
+- **Three new crossings rotate into the cat's scene mix** (same random
+  pick as the existing scenes; the original stroll/butterfly/yarn/snack/nap
+  scenes are untouched):
+  - **✈️ Airplane fly-by** — the cat rides an inline-SVG plane (spinning
+    propeller, gentle bob) across the screen on a higher path
+    (`bottom: clamp(84px, 19vh, 160px)`), faster than a ground run.
+  - **🛷 Sled ride** — the cat glides along the bottom in an inline-SVG
+    sled (curled runner, gift sack behind him) with a light gliding bob.
+  - **🧝 Elf chase** — a generic festive elf (inline SVG: green flop hat,
+    red tunic) gets a head start along the bottom and the cat runs him
+    down at the same speed, same direction.
+- **Built the same way as the existing cat:** emoji cat (with his coat
+  filter) seated in/on simple inline-SVG vehicles — the same approach as
+  the snack scene's SVG bowl; generic figures only, no characters. The
+  vehicle SVGs are drawn facing right and flipped in JS to match the cat
+  emoji's own facing (`Kitty.facesRight`), so nose and cat always point
+  the same way; movement is the existing `left`-transition system, no
+  per-frame work.
+- **Layering/input rules cover all of it:** every variant lives inside
+  `#kittyLayer`, so the topmost z-index (10000) and
+  `pointer-events: none !important` on the layer and all children apply to
+  the plane, sled, and elf exactly as to the cat. Motion gating is the
+  shared one (Settings toggle + OS reduced-motion), same as every other
+  scene.
+- Matt's addition (Dec 21, 2026) to the always-on-top direction, same
+  build. Sandbox-only, like the layering fix.
+
 ### Dec 21, 2026 — Wandering cat always on top (sandbox v20261221-1950)
 
 - **The wandering cat now renders in front of everything** — `#kittyLayer`

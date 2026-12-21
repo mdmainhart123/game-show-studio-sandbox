@@ -1,5 +1,6 @@
 // 🐈 Wandering cat — a little buddy who pops in now and then along the bottom of the screen.
-// He trots, chases a butterfly, bats a ball of yarn, snacks from a bowl or naps in a corner.
+// He trots, chases a butterfly, bats a ball of yarn, snacks from a bowl or naps in a corner —
+// and now and then flies by in a little plane, rides a sled, or chases an elf across the screen.
 // SAFE BY DESIGN: the whole layer ignores taps/clicks (pointer-events: none), stays in front of
 // everything (topmost layer), and fades almost invisible whenever he's in front of anything you
 // can tap. Silent. Hidden in print.
@@ -61,6 +62,14 @@ const Kitty = {
     const alive = () => id === this.run && this.layer;
     const props = [];
     const prop = (cls, html, x) => { const p = document.createElement('div'); p.className = 'k-prop ' + cls; p.innerHTML = html; p.style.left = x + 'px'; L.appendChild(p); props.push(p); return p; };
+    // 🚀 vehicle rigs (plane + sled): an inline-SVG vehicle drawn facing right, flipped here to
+    // match the cat emoji's own facing (this.facesRight), so nose and cat always point the same
+    // way; the .kitty flip in place() then aims the whole rig at the direction of travel.
+    const rig = svg => `<span class="k-rig" style="transform:scaleX(${this.facesRight ? 1 : -1})">${svg}</span><span class="k-body" style="filter:${coat.f}">🐈</span>`;
+    const PLANE = `<svg viewBox="0 0 132 52"><path d="M15 23 L5 5 L21 5 L29 21 Z" fill="#2f6fd0"/><path d="M6 34 Q8 24 30 21 L88 18 Q112 18 122 26 Q112 33 88 34 L28 36 Q10 36 6 34 Z" fill="#3d8bff"/><ellipse cx="86" cy="19" rx="10" ry="5" fill="#dff1ff"/><path d="M56 30 L44 46 L63 46 L73 31 Z" fill="#2f6fd0"/><circle cx="124" cy="26" r="3.5" fill="#ffd23f"/><g class="k-propeller"><ellipse cx="126" cy="26" rx="3" ry="14" fill="#26324a"/><ellipse cx="126" cy="26" rx="14" ry="3" fill="#26324a" opacity=".5"/></g></svg>`;
+    const SLED = `<svg viewBox="0 0 132 44"><path d="M4 37 Q66 43 110 37 Q126 35 125 24" fill="none" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/><path d="M30 38 L30 29 M66 40 L66 30 M100 37 L100 29" stroke="#8a5a2b" stroke-width="4"/><rect x="16" y="23" width="96" height="6" rx="3" fill="#d23b4e"/><path d="M17 23 L13 9 L23 9 L26 23 Z" fill="#d23b4e"/><circle cx="33" cy="17" r="8" fill="#1fb866"/><path d="M33 9 Q36 3 42 5" fill="none" stroke="#1fb866" stroke-width="3"/></svg>`;
+    // 🧝 a generic festive elf (inline SVG, drawn facing right) for the chase scene
+    const ELF = `<svg viewBox="0 0 48 58"><path d="M22 43 L13 53" stroke="#1d7a44" stroke-width="5" stroke-linecap="round"/><path d="M27 43 L37 51" stroke="#1d7a44" stroke-width="5" stroke-linecap="round"/><ellipse cx="11" cy="55" rx="4.5" ry="2.6" fill="#d23b4e"/><ellipse cx="39" cy="53" rx="4.5" ry="2.6" fill="#d23b4e"/><path d="M17 28 L8 35" stroke="#f2c79b" stroke-width="4.5" stroke-linecap="round"/><path d="M31 28 L40 33" stroke="#f2c79b" stroke-width="4.5" stroke-linecap="round"/><path d="M16 25 Q24 20 32 25 L34 44 Q24 48 14 44 Z" fill="#e8475f"/><rect x="14.5" y="36" width="19" height="5" fill="#26324a"/><rect x="21.5" y="36" width="5" height="5" fill="#ffd23f"/><circle cx="24" cy="14" r="8" fill="#f2c79b"/><path d="M16.5 12 L8 8.5 L16 17 Z" fill="#f2c79b"/><path d="M16 10 Q9 -3 1 3 Q11 5 14.5 12.5 Z" fill="#1fb866"/><rect x="14.5" y="8.5" width="19" height="4.5" rx="2.2" fill="#ffffff"/><circle cx="2.5" cy="3.5" r="3" fill="#ffd23f"/></svg>`;
     const sleep = ms => new Promise(r => setTimeout(r, ms));
     let x, dir;
     const place = () => { cat.style.left = x + 'px'; cat.style.setProperty('--dir', this.facesRight ? -dir : dir); };
@@ -79,7 +88,7 @@ const Kitty = {
     const exit = fromLeft ? W + 20 : -off - 20;
     const mid = Math.round(W * (0.3 + Math.random() * 0.4));
     const corner = fromLeft ? W - 110 : 30;
-    const scenes = ['stroll', 'butterfly', 'yarn', 'snack', 'nap', 'stroll'];
+    const scenes = ['stroll', 'butterfly', 'yarn', 'snack', 'nap', 'stroll', 'plane', 'elfchase', 'sled'];
     const scene = force || scenes[Math.floor(Math.random() * scenes.length)];
     try {
       if (scene === 'stroll') {
@@ -124,6 +133,20 @@ const Kitty = {
         if (!alive()) return;
         await pose('stretch', 1300); if (!alive()) return;
         await go(exit, 130);
+      } else if (scene === 'plane') {
+        cat.innerHTML = rig(PLANE);   // ✈️ fly-by: higher path (see .kitty.fly), propeller spinning
+        await go(exit, 265, 'fly');
+      } else if (scene === 'sled') {
+        cat.innerHTML = rig(SLED);    // 🛷 sled ride: fast glide along the bottom
+        await go(exit, 250, 'sled');
+      } else if (scene === 'elfchase') {
+        const elf = prop('k-elf', ELF, fromLeft ? 40 : W - 40);   // 🧝 elf gets a head start…
+        elf.style.transform = `scaleX(${fromLeft ? 1 : -1})`;
+        const ed = Math.abs(exit - (fromLeft ? 40 : W - 40)) + 60;
+        elf.style.transition = `left ${ed / 235 * 1000}ms linear`; void elf.offsetWidth;
+        elf.style.left = (exit + (fromLeft ? 60 : -60)) + 'px';
+        await sleep(200); if (!alive()) return;
+        await go(exit, 235, 'run');   // …and the cat runs him down at the same speed
       }
     } finally {
       if (id === this.run) {
