@@ -88,3 +88,31 @@ used for building and testing changes safely before they reach Matt's group.
   midpoint-quadratic curves instead of straight segments, so live ink,
   redraws (page flips, undo, resize) and the Whiteboard PDF export all
   render the same smooth path. Stored stroke data is unchanged.
+
+### Dec 20, 2026 — Three new topic packages: Christmas, Nostalgia Trip, Game Night (sandbox v20261221-0011, content id muse-2026-12-20-sandbox-fun1)
+
+Content-generation test batch: the existing fun categories felt too easy and
+repeated across games, so each topic was written fresh per game — no fact is
+asked twice within a package (checked by answer + key-fact, not just wording).
+
+- **Per topic:** Trivia 24 (difficulty ramp lvl 1×5 / 2×6 / 3×6 / 4×5 / 5×2,
+  also feeds Hot Seat), Quiz Board 25 (5 new categories × 100–500),
+  Spin & Solve 12, Word Guess 12 (all exactly 5 letters), Draw It / Say It /
+  Charades 15 cards (4 banned words each), Crossword 18 pairs (also feeds
+  Match It), Myth or Fact? 11 (balanced fact/myth, each with a "why"),
+  Prompt Studio 5 journal prompts with follow-up asks + 5 letter prompts,
+  Gratitude Jar 5 slips.
+- **Christmas additions merge into the existing "Christmas" set** (which
+  already had content in every game): the set now totals trivia 49 (new
+  ord 26–49), board 50 across 10 categories, wheel 27, words 24, draw 50,
+  two crosswords (15 + 18 pairs), myths 25. Nostalgia Trip and Game Night
+  are brand-new topics.
+- **Quality gates:** machine dedupe against the whole library plus
+  cross-game same-fact checks — 28 exact collisions and 31 same-fact flags
+  found and replaced, final run clean. Banned-word scan over all new items:
+  zero hits. Items with shaky or disputed facts were dropped at writing
+  time (e.g. "White Christmas best-selling single", the Christmas pickle's
+  German origin, last-Blockbuster-in-Bend, first-Walkman price, longest
+  Monopoly game records) rather than shipped as maybes.
+- New item ids carry per-topic prefixes (mcx / mnt / mgn) so the batch is
+  easy to find, adjust, or remove.
