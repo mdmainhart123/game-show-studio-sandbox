@@ -117,6 +117,20 @@ asked twice within a package (checked by answer + key-fact, not just wording).
 - New item ids carry per-topic prefixes (mcx / mnt / mgn) so the batch is
   easy to find, adjust, or remove.
 
+## 2026-12-20 — How the sandbox paperwork works (two files)
+
+- **SANDBOX.md (this file) = the sandbox's running changelog.** Every
+  sandbox change gets a dated entry here, newest first.
+- **GUIDE.md (the sandbox copy) = the instruction file.** It carries a
+  "🧪 In the sandbox right now — NOT live yet" section listing everything
+  built here that hasn't been promoted, so anyone reading the guide in
+  this repo sees the un-promoted work too.
+- **On promotion:** the change's bullet moves into the **live** repo's
+  GUIDE.md main text in the same push, the 🧪 section here is updated,
+  and the sandbox GUIDE is re-synced to the live GUIDE plus its 🧪
+  section. The live GUIDE never carries sandbox-only content in its main
+  text.
+
 ## 2026-12-20 — Christmas board split (Matt's call)
 
 - The 25 NEW Quiz Board clues (mcx ids; categories On the Calendar, Songs &

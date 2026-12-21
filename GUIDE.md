@@ -8,6 +8,20 @@ The code shows **what** the studio does. This guide holds the **why**: Matt's vi
 
 ---
 
+## 🧪 In the sandbox right now — NOT live yet
+
+These changes exist **only in the sandbox** (staging site) and are waiting for Matt's play-test. They are **not** in the live app, and not in the live guide's main text.
+
+- **Classic home polish pass** — per-game color medallions + colored names, mixed-case names that wrap instead of truncating, and Teams / Questions / Settings promoted into the header (Classic look only; Playful untouched). Sandbox v20261220-2330, commit `13b0bdb`.
+- **Whiteboard + Draw It pen-lag fix** — the pen now uses coalesced pointer events, a cached canvas rect, frame-batched drawing, and midpoint-quadratic stroke smoothing, so the ink keeps up with the pen. Sandbox v20261220-2345, commit `7f6719d`.
+- **Topic pickers sorted A–Z** — topic lists sort alphabetically at render time in 11 pickers, with meta entries ("All categories", "Mix of everything") still pinned. Two deliberate exceptions: the "Question set" picker keeps its Easy → Intermediate → Hard ladder order, and Escape Room's topic list was already sorted. Sandbox v20261221-0004, commit `6545156`.
+- **Three fun topic packages in every game** — Christmas (new items merged into the existing Christmas set), Nostalgia Trip, and Game Night: 396 new items across the three packages, written fresh per game, machine-deduped against the whole library and fact-checked as written. Content id `muse-2026-12-20-sandbox-fun1`, commit `bc976f9`.
+- **Christmas board split** — the new Christmas board content became its own board, **"Christmas — More Merry"** (5 categories / 25 clues), and the new 18-pair crossword took the same title; the original "Christmas" board is back to its own 5 categories / 25 clues. Content id `muse-2026-12-20-sandbox-fun2`, commit `9b0f91a`.
+
+**Promotion rule:** when a change here is promoted to live, its bullet moves into the live GUIDE.md's main text in the same push, this section is updated, and the sandbox GUIDE is re-synced to the live GUIDE plus this section. SANDBOX.md remains the sandbox's running changelog.
+
+---
+
 ## 1. What this is and who it's for
 
 Game Show Studio is a browser game-show app (static HTML/CSS/JS, no server, no install). Matt runs it on a **classroom smartboard** with **adult recovery and mental-health groups**. It is also a portfolio piece he shares while job hunting, so polish matters.
