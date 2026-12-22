@@ -100,6 +100,44 @@ Dec 21, 2026. Sandbox-only; nothing here has touched the live repo.
 
 ## Experiments
 
+### Dec 22, 2026 — Wandering cat flicker fix: fade removed, transform movement (sandbox v20261222-1346)
+
+- **Matt's report (Dec 22, 2026):** on the sandbox the wandering cat "still
+  flickers and isn't in the foreground" — even after yesterday's z-index fix.
+  He was right; the z-index was never the real problem. Two root causes,
+  both in the cat's own code:
+  - **The fade was still on.** `Kitty.watch()` polled every 200 ms and
+    added `.k-faded` (`opacity: .12 !important`) whenever the cat crossed
+    anything tappable. The home screen is wall-to-wall tappable cards, so
+    he spent most of every crossing at 12% opacity — a ghost, not a
+    foreground cat — and the poll/hysteresis timing made him blink at
+    every card gap. **Removed outright:** `watch()`, the `Kitty.watch()`
+    call, and the `.k-faded` rule are gone. His opacity is locked at 1 in
+    every scene, per Matt's Dec 21 spec ("always in the foreground, fully
+    present"). The stray duplicate `.kitty { transition: opacity .5s }`
+    rule went with it.
+  - **Movement animated `left`.** Every crossing transitioned the layout
+    property `left` (`will-change: left`), repainting every frame — over
+    the Winter Showcase's frosted `backdrop-filter` panels that's a
+    flicker machine. **Converted to transforms:** the cat now rides
+    `translateX(var(--kx)) scaleX(var(--dir))` with `will-change:
+    transform`, and the moving props (butterfly, yarn ball, elf) translate
+    the same way (the yarn's roll and the elf's facing fold into the same
+    transform string). Same paths, speeds, timing, scenes, rotation, Santa
+    hats and gift-drop — only the rendering path changed.
+- **Ruled out:** stacking. A full re-audit (including the seasonal block,
+  appended last) confirms nothing sits above `#kittyLayer`'s z-index
+  10000 — snow is next at 9000, everything else ≤ 83 — and no seasonal
+  rule touches the cat. The coat filter was also cleared: it's already
+  disabled on touch screens (where Safari drops filters mid-animation),
+  phones don't get the cat at all, and on the smartboard the filtered
+  emoji is now a cached texture moved by the compositor instead of a
+  repaint-per-frame element. His coats (incl. the cream one) are unchanged.
+- **Unchanged by design:** Calm / reduced-motion gating, the Settings
+  toggle, scene timing, and the seasonal system (with the theme Off the
+  app behaves exactly as before — this fix is in the theme-independent
+  CAT block). Live untouched.
+
 ### Dec 21, 2026 — ❄️ Winter Showcase build (sandbox v20261222-0250)
 
 - The full seasonal system described in the Winter Showcase section above:

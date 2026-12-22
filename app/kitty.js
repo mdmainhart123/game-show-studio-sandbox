@@ -2,8 +2,11 @@
 // He trots, chases a butterfly, bats a ball of yarn, snacks from a bowl or naps in a corner —
 // and now and then flies by in a little plane, rides a sled, or chases an elf across the screen.
 // SAFE BY DESIGN: the whole layer ignores taps/clicks (pointer-events: none), stays in front of
-// everything (topmost layer), and fades almost invisible whenever he's in front of anything you
-// can tap. Silent. Hidden in print.
+// everything (topmost layer), and NEVER fades or dims — his opacity is locked at 1, fully present
+// for the whole crossing (Matt, Dec 22, 2026: the old fade-over-tappable-things behavior read as
+// flicker and "not in the foreground" on the card-dense home screen, so it was removed outright).
+// Movement is transform-based (translateX), never `left`, so crossings composite on the GPU
+// instead of repainting every frame. Silent. Hidden in print.
 // Settings → Every game → Wandering cat. (To remove completely: say "REVERT CAT".)
 const Kitty = {
   layer: null, run: 0, wait: null, busy: false,
@@ -83,12 +86,12 @@ const Kitty = {
     const ELF = `<svg viewBox="0 0 48 58"><path d="M22 43 L13 53" stroke="#1d7a44" stroke-width="5" stroke-linecap="round"/><path d="M27 43 L37 51" stroke="#1d7a44" stroke-width="5" stroke-linecap="round"/><ellipse cx="11" cy="55" rx="4.5" ry="2.6" fill="#d23b4e"/><ellipse cx="39" cy="53" rx="4.5" ry="2.6" fill="#d23b4e"/><path d="M17 28 L8 35" stroke="#f2c79b" stroke-width="4.5" stroke-linecap="round"/><path d="M31 28 L40 33" stroke="#f2c79b" stroke-width="4.5" stroke-linecap="round"/><path d="M16 25 Q24 20 32 25 L34 44 Q24 48 14 44 Z" fill="#e8475f"/><rect x="14.5" y="36" width="19" height="5" fill="#26324a"/><rect x="21.5" y="36" width="5" height="5" fill="#ffd23f"/><circle cx="24" cy="14" r="8" fill="#f2c79b"/><path d="M16.5 12 L8 8.5 L16 17 Z" fill="#f2c79b"/><path d="M16 10 Q9 -3 1 3 Q11 5 14.5 12.5 Z" fill="#1fb866"/><rect x="14.5" y="8.5" width="19" height="4.5" rx="2.2" fill="#ffffff"/><circle cx="2.5" cy="3.5" r="3" fill="#ffd23f"/></svg>`;
     const sleep = ms => new Promise(r => setTimeout(r, ms));
     let x, dir;
-    const place = () => { cat.style.left = x + 'px'; cat.style.setProperty('--dir', this.facesRight ? -dir : dir); };
-    // walk/run to a spot at a given speed (px per second)
+    const place = () => { cat.style.setProperty('--kx', x + 'px'); cat.style.setProperty('--dir', this.facesRight ? -dir : dir); };
+    // walk/run to a spot at a given speed (px per second) — transform-based, GPU-composited
     const go = async (to, speed = 110, mode = 'walk') => {
       dir = to > x ? -1 : 1; cat.className = 'kitty ' + mode; place();
       const dist = Math.abs(to - x), ms = dist / speed * 1000;
-      cat.style.transition = `left ${ms}ms linear`; void cat.offsetWidth;
+      cat.style.transition = `transform ${ms}ms linear`; void cat.offsetWidth;
       x = to; place(); await sleep(ms);
       cat.style.transition = 'none';
     };
@@ -111,7 +114,8 @@ const Kitty = {
         await go(exit, 120);
       } else if (scene === 'butterfly') {
         const b = prop('k-fly', '🦋', fromLeft ? -40 : W);
-        b.style.transition = 'left 5.5s linear'; void b.offsetWidth; b.style.left = (fromLeft ? W + 60 : -80) + 'px';
+        const bdx = fromLeft ? (W + 100) : -(W + 80);
+        b.style.transition = 'transform 5.5s linear'; void b.offsetWidth; b.style.transform = `translateX(${bdx}px)`;
         await sleep(700); if (!alive()) return;
         await go(exit, 230, 'run');
       } else if (scene === 'yarn') {
@@ -121,12 +125,12 @@ const Kitty = {
         for (let i = 0; i < 3 && alive(); i++) {
           await pose('bat', 650); if (!alive()) return;
           const nx = yx + (fromLeft ? 1 : -1) * (40 + i * 30);
-          y.style.transition = 'left .7s cubic-bezier(.2,.8,.3,1), transform .7s'; y.style.left = nx + 'px';
-          y.style.transform = `rotate(${(fromLeft ? 1 : -1) * 360 * (i + 1)}deg)`;
+          y.style.transition = 'transform .7s cubic-bezier(.2,.8,.3,1)';
+          y.style.transform = `translateX(${nx - yx}px) rotate(${(fromLeft ? 1 : -1) * 360 * (i + 1)}deg)`;
           await go(nx - (fromLeft ? 60 : -60), 160, 'walk'); if (!alive()) return;
         }
         await pose('sit', 1500); if (!alive()) return;
-        y.style.transition = 'left 1.6s ease-in, transform 1.6s ease-in'; y.style.left = exit + 'px'; y.style.transform = `rotate(${(fromLeft ? 1 : -1) * 1800}deg)`;
+        y.style.transition = 'transform 1.6s ease-in'; y.style.transform = `translateX(${exit - yx}px) rotate(${(fromLeft ? 1 : -1) * 1800}deg)`;
         await go(exit, 200, 'run');
       } else if (scene === 'snack') {
         const bx = fromLeft ? W - 74 : 16;
@@ -167,10 +171,10 @@ const Kitty = {
         await go(exit, 250, 'sled');
       } else if (scene === 'elfchase') {
         const elf = prop('k-elf', ELF, fromLeft ? 40 : W - 40);   // 🧝 elf gets a head start…
-        elf.style.transform = `scaleX(${fromLeft ? 1 : -1})`;
-        const ed = Math.abs(exit - (fromLeft ? 40 : W - 40)) + 60;
-        elf.style.transition = `left ${ed / 235 * 1000}ms linear`; void elf.offsetWidth;
-        elf.style.left = (exit + (fromLeft ? 60 : -60)) + 'px';
+        const edx = (exit + (fromLeft ? 60 : -60)) - (fromLeft ? 40 : W - 40);
+        const ed = Math.abs(edx);
+        elf.style.transition = `transform ${ed / 235 * 1000}ms linear`; void elf.offsetWidth;
+        elf.style.transform = `translateX(${edx}px) scaleX(${fromLeft ? 1 : -1})`;
         await sleep(200); if (!alive()) return;
         await go(exit, 235, 'run');   // …and the cat runs him down at the same speed
       }
@@ -181,23 +185,5 @@ const Kitty = {
       }
     }
   },
-
-  // fade him out whenever he's in front of something you could tap (checked a few times a second)
-  watch() {
-    const SEL = 'button, a, input, select, textarea, label, canvas, [role="button"], [role="slider"], [onclick], .k, .tile, .card, .tt-card, .wyr-opt, .cell, .game-card, .act-card';
-    setInterval(() => {
-      if (!this.layer) return;
-      this.layer.querySelectorAll('.kitty, .k-prop').forEach(n => {
-        const r = n.getBoundingClientRect(); if (!r.width) return;
-        const pts = [[r.left + r.width * .5, r.top + r.height * .5], [r.left + 6, r.top + r.height * .5], [r.right - 6, r.top + r.height * .5], [r.left + r.width * .5, r.top + 6], [r.left + r.width * .5, r.bottom - 4]];
-        const busy = pts.some(([px, py]) => px >= 0 && py >= 0 && px < innerWidth && py < innerHeight && document.elementsFromPoint(px, py).some(e => !e.closest('#kittyLayer') && e.closest(SEL)));
-        // steady, no flicker: fade at once, but only come back once he's been clear for ~0.8s
-        // (on a phone the cards sit close together, so he'd otherwise blink at every gap)
-        if (busy) { n._clear = 0; n.classList.add('k-faded'); }
-        else if (n.classList.contains('k-faded') && ++n._clear >= 4) n.classList.remove('k-faded');
-      });
-    }, 200);
-  },
 };
 document.addEventListener('visibilitychange', () => { if (!document.hidden && Kitty.layer && !Kitty.busy) Kitty.schedule(3000); });
-Kitty.watch();
