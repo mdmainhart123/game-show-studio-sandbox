@@ -100,6 +100,38 @@ Dec 21, 2026. Sandbox-only; nothing here has touched the live repo.
 
 ## Experiments
 
+### Dec 22, 2026 — Hot Seat: second Google It lifeline for Group / single-team play (sandbox v20261222-1600)
+
+- **Matt's direction (Dec 22, 2026):** "There should be two Google lifelines
+  in the Hot Seat, one replacing the ask the group one, if Group or only
+  1 player are playing."
+- **The rule, as built:** the lifeline line-up is decided once, at game
+  start, from the configuration the game was started in (`solo` in
+  `hotseat.js` = the whole group is playing, or the Teams list has a
+  single team — which is also how the 0 · Group setting shows up, since
+  Group mode keeps one pseudo-team named "Group"). In those line-ups the
+  👥 Ask the Group slot becomes a second 🔍 Google It (`hGoogle2` /
+  `google2`), so the player has **two independent, single-use Google
+  lifelines** — spending one leaves the other live, and each greys out on
+  its own. With 2+ teams and a team in the seat, nothing changes: 50:50,
+  Ask the Group, Phone a Peer, Google It, exactly as before.
+- **Whole-group line-up:** 50:50, 🔍 Google It ×2, 🔄 Switch the Question,
+  🤫 Silent Vote, 🎤 Quiet Voice — the three group lifelines being
+  live-tested are untouched; the second Google is added alongside them.
+  Single-team line-up: 50:50, 🔍 (in Ask's old slot), 📞 Phone a Peer, 🔍.
+- **Implementation notes:** the swap reuses the existing `google(k)`
+  lifeline factory verbatim — same 30-second overlay, same behavior; only
+  the key differs. `used` gained a `google2` flag; the Ask the Group
+  click binding is now guarded `who && !solo` (its button is not rendered
+  in the solo line-up). Lifelines live in the play screen's closure, so a
+  restart or "Next contestant" rebuilds them fresh from the new game's
+  configuration — a spent lifeline can't resurrect and the swap can't
+  duplicate. Setup copy now reads "six when the whole group plays," and
+  the How to Play Hot Seat paragraph in `core.js` describes the swap.
+- **Untouched:** every other lifeline and Hot Seat rule, Calm behavior,
+  and the multi-team line-up. Live untouched (gameplay change → sandbox
+  first, per Matt's Dec 21, 2026 rule).
+
 ### Dec 22, 2026 — Santa hat anchoring fix: hat moved onto the cat's body (sandbox v20261222-1509)
 
 - **Matt's report (Dec 22, 2026, with screenshot):** in Winter + Christmas
