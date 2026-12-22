@@ -100,7 +100,24 @@ Dec 21, 2026. Sandbox-only; nothing here has touched the live repo.
 
 ## Experiments
 
-### Dec 22, 2026 — Santa hat second seating: bigger, lower, flop trailing (sandbox v20261222-1629)
+### Dec 22, 2026 — Santa hat second seating REVERTED: first seating restored (sandbox v20261222-1650)
+
+- **Matt's direction (Dec 22, 2026):** the v1629 second seating "made it
+  worse lol" — reverted the same day.
+- **What was undone (hat values only):** `.k-hat` / `.er-kit-hat` back to
+  `top: -.03em; width: .66em; transform: rotate(-8deg)` (the
+  `scaleX(var(--hatflip))` mirror removed); the JS `--hatflip` inline
+  setting removed from `kitty.js` / `escape.js`; JS `left` offsets back
+  to the first-seating values — wandering cat `47%` (faces right) /
+  `0%` (faces left), helper cat `43%` / `-2%`.
+- **What stayed:** the v1509 anchoring fix itself — the hats still sit on
+  `.k-body` and the emoji still lives in `.k-emoji`. The Hot Seat
+  lifeline swap (v1600) and Phone a Peer 60s (v1606), which landed
+  between the two hat commits, are untouched.
+- **Standing state:** the v1509 first seating. Do not re-apply the v1629
+  second seating.
+
+### Dec 22, 2026 — Santa hat second seating: bigger, lower, flop trailing (sandbox v20261222-1629) — ⚠️ REVERTED same day, see entry above
 
 - **Matt's report (Dec 22, 2026, with screenshot):** after the v1509
   anchoring fix the hat still "looks silly" — measured off his screenshot,

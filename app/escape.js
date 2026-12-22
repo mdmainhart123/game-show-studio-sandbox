@@ -398,12 +398,10 @@ App.screens.escapePlay = (el, opts) => {
     if (document.body.classList.contains('season-xmas') && Kitty.HAT) {
       const h = document.createElement('span');
       h.className = 'er-kit-hat'; h.innerHTML = Kitty.HAT;
-      // same seating + flop mirroring as the wandering cat's hat (see kitty.js):
-      // left keeps the wider hat centered over the head (centers 76% / 31%, as the
-      // .66em seating had them); --hatflip mirrors the pom to the tail side when
-      // the emoji natively faces right.
-      h.style.left = Kitty.facesRight ? '36%' : '-9%';
-      h.style.setProperty('--hatflip', Kitty.facesRight ? '-1' : '1');
+      // same first seating as the wandering cat's hat (see kitty.js): left
+      // centers it over the head. (The v1629 second seating was reverted at
+      // Matt's direction — do not re-apply.)
+      h.style.left = Kitty.facesRight ? '43%' : '-2%';
       $('.er-kit-body .k-body', c).appendChild(h);
     }
     root.appendChild(c);

@@ -3377,18 +3377,14 @@ body.season-switch .hm-teams, body.season-switch .er-room, body.season-switch .i
 /* 🎅 Santa hats + the gift prop (kitty.js / escape.js add these only in xmas mode) */
 /* Dec 22, 2026: the hat sits ON .k-body (see kitty.js). First seating (v1509):
    top -.03em, width .66em — brim across the top of the head, not hovering.
-   Second seating (v1629): Matt's screenshot showed it still perched like a tiny
-   cap on the crown — top .02em, width .8em, so the brim cuts across the upper
-   head like a worn hat; left offsets in kitty.js/escape.js re-centered so the
-   wider hat keeps the same center over the head. --hatflip (set inline from JS,
-   keyed to the emoji's native facing) mirrors the hat so the flop/pom always
-   trails toward the BACK of the head; the .kitty flip then carries cat + hat
-   together, so the pom stays behind in both travel directions.
+   A second seating (v1629: top .02em, width .8em, --hatflip pom mirror) was
+   REVERTED the same day at Matt's direction — it looked worse on his screen.
+   The first seating below is the standing state; do not re-apply v1629.
    No nap override: the hat inherits the nap squash from .k-body and stays glued on. */
-.k-hat { position: absolute; top: .02em; width: .8em; line-height: 0; pointer-events: none; transform: scaleX(var(--hatflip, 1)) rotate(-8deg); }
+.k-hat { position: absolute; top: -.03em; width: .66em; line-height: 0; pointer-events: none; transform: rotate(-8deg); }
 .k-hat svg { width: 100%; display: block; overflow: visible; filter: drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
 .k-gift { font-size: clamp(24px, 4.2vh, 38px); bottom: 3px; }
-.er-kit-hat { position: absolute; top: .02em; width: .8em; line-height: 0; pointer-events: none; transform: scaleX(var(--hatflip, 1)) rotate(-8deg); }
+.er-kit-hat { position: absolute; top: -.03em; width: .66em; line-height: 0; pointer-events: none; transform: rotate(-8deg); }
 .er-kit-hat svg { width: 100%; display: block; overflow: visible; filter: drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
 
 /* ---------- ❄️ WINTER (both looks; Classic is the showcase) ---------- */

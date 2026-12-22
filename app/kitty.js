@@ -71,20 +71,15 @@ const Kitty = {
     // The hat is a child of .k-body — the very element that bobs, tilts and squashes —
     // so hat and head move as ONE unit (Dec 22, 2026 fix: as a child of .kitty it only
     // shared the flip, while the head bobbed underneath it → it floated and slid).
-    // Seating (Dec 22, 2026, second pass): the hat is sized/seated in styles.css so the
-    // brim cuts across the upper head like a worn hat; the left offsets below keep the
-    // wider hat centered over the head (same centers as the .66em seating: 80% / 33%).
-    // Flop direction: the HAT svg's pom sits on its +x side. In .k-body's local space
-    // the head is on the facesRight side, so with a right-facing emoji the unmirrored
-    // pom lands over the FACE; --hatflip mirrors the hat for that case only, putting
-    // the pom on the tail side in local space. The .kitty scaleX flip then turns cat
-    // and hat together when he travels the other way, so the pom trails behind in
-    // BOTH directions. (For a left-facing emoji the pom already trails — no mirror.)
+    // Seating (Dec 22, 2026, first pass — the standing state): the hat is sized/seated
+    // in styles.css so the brim overlaps the top of the head; the left offsets below
+    // center it over the head. A second pass (bigger/lower seat + a --hatflip pom
+    // mirror) was reverted the same day at Matt's direction — it looked worse on
+    // his screen. Do not re-apply it.
     if (document.body.classList.contains('season-xmas')) {
       const h = document.createElement('span');
       h.className = 'k-hat'; h.innerHTML = this.HAT;
-      h.style.left = this.facesRight ? '40%' : '-7%';
-      h.style.setProperty('--hatflip', this.facesRight ? '-1' : '1');
+      h.style.left = this.facesRight ? '47%' : '0%';
       cat.querySelector('.k-body').appendChild(h);
     }
     L.appendChild(cat);
