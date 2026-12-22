@@ -100,6 +100,46 @@ Dec 21, 2026. Sandbox-only; nothing here has touched the live repo.
 
 ## Experiments
 
+### Dec 22, 2026 — Companion Picker, soft snow, Santa hat re-seating #3 (sandbox v20261222-2005)
+
+- **🎭 Companion Picker (Matt's idea, Dec 22, 2026):** the classic
+  Christmas-special characters can now be picked as the wandering
+  companion instead of the cat — Settings → Every game → 🎭 Companion:
+  🐱 Cat (default), 🦌 Rudolph, 💚 the Grinch, 🔥 Heat Miser,
+  ❄️ Snow Miser, 📦 Charlie in the Box. Each character performs the
+  crossings with signature scenes (Rudolph's fog, the Grinch's bauble
+  sneak — he puts it back, Heat Miser's melt, Snow Miser's frost,
+  Charlie's pop), the two Misers duel in a Christmas-mode crossing
+  (fireballs vs snowflakes, three volleys, nobody harmed), and the
+  picked companion also fills the Escape Room helper slot. Characters
+  perform only in Winter + Christmas mode; the choice persists
+  (`localStorage` key `gss-companion`), falls back to the Cat in other
+  modes and restores itself when Christmas mode returns. New file
+  `app/companion.js`; the Cat's own code path is unchanged, and
+  character companions never wear the Santa hat.
+- **❄️ Soft snow:** Matt's smartboard photo showed the Winter-boosted
+  snow as a dense uniform field of near-solid white dots — 104 flakes
+  at 1586×721 at opacity 0.45–0.90 — reading as static over the
+  Escape Room art. Boosted snow (`app/snow.js` only) is now soft:
+  34 flakes at that size (cap 48, area ÷ 34000), pre-rendered
+  radial-gradient sprites in two depth layers (far opacity
+  0.10–0.25, near 0.28–0.50), alpha thinned over the centre of the
+  play area, and every flake always drifting. Theme Off / Cozy Cats
+  keep the original snow parameter-for-parameter.
+- **🎅 Santa hat re-seating #3 — the "visor fix":** Matt's verdict on
+  the restored first seating: it read as a visor, perched high and
+  forward like a cap brim. Both hats (wandering cat + Escape Room
+  helper) reseated a third time: width .66em → .85em, top -.03em →
+  +.05em (the brim band now crosses the crown and grips the upper
+  head), rotate(-8deg) → rotate(-16deg) so the tip flops back toward
+  the tail, and left offsets shifted rearward (wanderer 47%/0% →
+  32%/5%; helper 43%/-2% → 28%/3%). The hat stays on `.k-body`; the
+  reverted v1629 `--hatflip` mirror was NOT resurrected. **This third
+  seating supersedes the restored first seating (v20261222-1650);
+  the second seating (v1629) stays reverted — do not re-apply it.**
+- **No content changes** in this push — sandbox content id stays
+  `muse-2026-12-22-sandbox-holidayparty2`.
+
 ### Dec 22, 2026 — Holiday Party classic-specials expansion added to the port (sandbox v20261222-1948)
 
 - **Why:** Matt's direction (Dec 22, 2026): the classic Christmas specials

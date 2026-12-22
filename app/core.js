@@ -1,4 +1,4 @@
-const APP_VERSION = '20261222-1948'; // shown at the bottom of the ☰ Menu
+const APP_VERSION = '20261222-2005'; // shown at the bottom of the ☰ Menu
 // Core: storage, teams, screens, scoreboard, modals, sound, confetti.
 const TEAM_COLORS = ['#ff3d8b', '#2f7bff', '#f5a300', '#1fb866', '#9b5bff', '#ff7a1f', '#0fb5c9', '#e0303f', '#72b51c', '#c0399f'];
 const MAX_TEAMS = TEAM_COLORS.length;
@@ -910,6 +910,7 @@ App.screens.settings = (el) => {
         <label class="field"><span>✨ Animations</span>${sel('sMotion', [['auto', 'Automatic'], ['full', 'Full — bounces & celebrations'], ['calm', 'Calm — gentle fades only']], s.motion || 'auto')}</label>
         <label class="field"><span>❄️ Falling snow</span>${sel('sSnow', [[1, 'On'], [0, 'Off']], s.snow ? 1 : 0)}</label>
         <label class="field"><span>🎄 Seasonal theme</span>${sel('sSeason', [['auto', '✨ Auto — Christmas to Dec 26, then Winter'], ['xmas', '🎄 Winter + Christmas'], ['winter', '❄️ Winter'], ['cats', '🐾 Cozy Cats'], ['off', 'Off']], typeof Season !== 'undefined' ? Season.pref() : 'auto')}</label>
+        <label class="field"><span>🎭 Companion</span>${sel('sCompanion', typeof Companion !== 'undefined' ? Companion.options() : [['cat', '🐱 Cat']], typeof Companion !== 'undefined' ? Companion.activeId() : 'cat')}</label>
         <label class="field"><span>Look</span>${sel('sTheme', [['classic', '🎩 Classic — navy & gold'], ['playful', '🎈 Playful — the original bright look']], App.look)}</label>
       </div>
       <div class="panel"><h3>🔁 Question cycles</h3>
@@ -929,6 +930,7 @@ App.screens.settings = (el) => {
   on('sMotion', v => { s.motion = v; App.applyMotion(); });
   on('sSnow', v => { s.snow = v === '1'; Snow.set(s.snow); });
   if ($('#sSeason', el) && typeof Season !== 'undefined') $('#sSeason', el).onchange = e => { Season.set(e.target.value); toast('Saved ✓'); };   // 🎄 SEASON
+  if ($('#sCompanion', el) && typeof Companion !== 'undefined') $('#sCompanion', el).onchange = e => { Companion.set(e.target.value); toast('Saved ✓'); };   // 🎭 COMPANION
   on('sKitty', v => { s.kitty = v === '1'; Kitty.set(s.kitty); });   // 🐈 CAT
   $('#sTheme', el).onchange = e => App.setLook(e.target.value);
   $('#sCycles', el).onclick = async () => { if (await confirmBox('Start every topic\'s question cycle over? Games will deal from the full pools again, so questions you\'ve seen recently can come back right away.', 'Reset cycles')) { Cycles.resetAll(); toast('Question cycles reset ✓'); } };

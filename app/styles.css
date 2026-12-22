@@ -2425,6 +2425,62 @@ body.theme-classic .tt-card.is-lie { background: linear-gradient(160deg, #a8455a
 @media print { #kittyLayer { display: none !important; } }
 /* ===== 🐈 CAT END ===== */
 
+/* ===== 🎭 COMPANIONS START — character companions (companion.js), Winter + Christmas only.
+   Every rule here keys off the comp-<id> / face-l / face-r classes that kitty.js and
+   escape.js add ONLY when a character companion is performing; with the Cat picked
+   none of these classes ever appear and the app is exactly as it was. ===== */
+/* shared bits (scoped to .k-body so the wandering companion AND the Escape Room
+   helper — whose body lives in .er-kit-body — render identically) */
+.k-body .k-nose { position: absolute; top: .26em; width: .17em; height: .17em; border-radius: 50%; background: #ff2d20; pointer-events: none;
+  box-shadow: 0 0 .16em .05em rgba(255,45,32,.9), 0 0 .45em .18em rgba(255,70,50,.45); animation: kNose 2.2s ease-in-out infinite; }
+.face-l .k-body .k-nose { left: .02em; }
+.face-r .k-body .k-nose { right: .02em; }
+@keyframes kNose { 0%, 100% { box-shadow: 0 0 .16em .05em rgba(255,45,32,.9), 0 0 .45em .18em rgba(255,70,50,.45); } 50% { box-shadow: 0 0 .22em .08em rgba(255,45,32,1), 0 0 .6em .26em rgba(255,70,50,.6); } }
+.nose-lit .k-body .k-nose { animation-duration: .65s; background: #ff5040; }
+.k-fogglow { width: clamp(110px, 18vh, 170px); height: clamp(110px, 18vh, 170px); border-radius: 50%; bottom: clamp(0px, 1vh, 10px);
+  background: radial-gradient(circle, rgba(255,96,66,.55), rgba(255,96,66,0) 65%); animation: kGlowPulse 1.05s ease-in-out infinite alternate; }
+@keyframes kGlowPulse { from { transform: scale(.92); opacity: .75; } to { transform: scale(1.08); opacity: 1; } }
+/* 💚 the Grinch: inline-SVG figure + the sack he carries */
+.k-body .k-svg { display: inline-block; width: .86em; line-height: 0; }
+.k-body .k-svg svg { width: 100%; display: block; overflow: visible; }
+.k-body .k-sack { position: absolute; left: -.3em; bottom: -.02em; width: .52em; line-height: 0; pointer-events: none; }
+.k-body .k-sack svg { width: 100%; display: block; overflow: visible; }
+.k-bauble { width: clamp(17px, 3.2vh, 25px); height: clamp(17px, 3.2vh, 25px); border-radius: 50%; bottom: clamp(20px, 3.6vh, 30px);
+  background: radial-gradient(circle at 35% 30%, #ff9d94, #d21f14 72%); box-shadow: 0 0 12px rgba(255,60,40,.55), inset 0 -3px 6px rgba(0,0,0,.25); }
+/* 🔥❄️ the Misers: warm / icy glows and Heat Miser's flame hair */
+.kitty.comp-heat .k-emoji, .er-kit-body.comp-heat .k-emoji { filter: drop-shadow(0 0 .2em rgba(255,110,20,.95)) drop-shadow(0 0 .5em rgba(255,60,0,.5)); }
+.kitty.comp-snow .k-emoji, .er-kit-body.comp-snow .k-emoji { filter: drop-shadow(0 0 .2em rgba(120,200,255,.95)) drop-shadow(0 0 .5em rgba(80,160,255,.45)); }
+.k-body .k-flames { position: absolute; left: 50%; top: -.36em; transform: translateX(-50%); font-size: .52em; pointer-events: none; animation: kFlame .45s ease-in-out infinite alternate; }
+@keyframes kFlame { from { transform: translateX(-50%) scale(1) rotate(-5deg); } to { transform: translateX(-50%) scale(1.18) rotate(5deg); } }
+.k-drip { font-size: clamp(14px, 2.6vh, 20px); bottom: clamp(16px, 3vh, 24px); animation: kDrip 1.05s ease-in forwards; }
+@keyframes kDrip { 0% { transform: translateY(-12px); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(8px); opacity: 0; } }
+.k-puddle { width: clamp(32px, 5.4vh, 48px); height: clamp(8px, 1.5vh, 12px); border-radius: 50%; bottom: 1px;
+  background: radial-gradient(ellipse, rgba(96,174,255,.8), rgba(96,174,255,.12)); transform: scale(.35); opacity: 0; transition: transform 1.2s ease, opacity 1.2s ease; }
+.k-puddle.on { transform: scale(1); opacity: 1; }
+.k-frost { font-size: clamp(14px, 2.8vh, 22px); bottom: clamp(30px, 5.4vh, 46px); animation: kFloat 2.4s ease-out forwards; }
+/* 📦 Charlie in the Box: the head lives inside the box and POPS out on a spring */
+.k-body .k-charlie { position: relative; display: inline-block; }
+.k-body .k-ch-box { display: inline-block; }
+.k-body .k-ch-head { position: absolute; left: 50%; bottom: .52em; font-size: .62em; line-height: 1; z-index: 1; pointer-events: none;
+  transform-origin: 50% 100%; animation: kPop 3.6s ease-in-out infinite; }
+@keyframes kPop { 0% { transform: translateX(-50%) translateY(.34em) scaleY(.25); opacity: 0; }
+  7% { transform: translateX(-50%) translateY(-.04em) scaleY(1.14); opacity: 1; }
+  13% { transform: translateX(-50%) translateY(0) scaleY(.94); opacity: 1; }
+  19%, 76% { transform: translateX(-50%) translateY(0) scaleY(1); opacity: 1; }
+  88%, 100% { transform: translateX(-50%) translateY(.34em) scaleY(.25); opacity: 0; } }
+.kitty.duck .k-ch-head { animation: none !important; transform: translateX(-50%) translateY(.34em) scaleY(.25); opacity: 0; }
+/* 🔥❄️ the duel: guest Miser actors ride the .kitty rules; shots + burst are props */
+.k-shot { font-size: clamp(20px, 3.6vh, 30px); bottom: clamp(26px, 5vh, 44px); }
+.k-burst { font-size: clamp(26px, 4.6vh, 38px); bottom: clamp(24px, 5vh, 42px); animation: kBurst .55s ease-out forwards; }
+.k-burst.calm { animation: none; opacity: 0; transition: opacity .4s ease; }
+@keyframes kBurst { 0% { transform: scale(.4); opacity: 0; } 30% { opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+/* Calm / reduced motion: companion flourishes settle (the duel itself fades — see companion.js) */
+body.motion-calm .k-body .k-nose, body.motion-calm .k-body .k-flames, body.motion-calm .k-fogglow { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .k-body .k-nose, .k-body .k-flames, .k-body .k-ch-head, .k-fogglow, .k-burst, .k-drip, .k-frost { animation: none !important; }
+}
+/* ===== 🎭 COMPANIONS END ===== */
+
 /* 💬 Check-In Wheel (Activities) */
 .act-card.ckin { background: linear-gradient(145deg, #c58bf2, #7a4fd1); }
 .ci { --c0: #ff3d8b; --c1: #2f7bff; --c2: #f5a300; --c3: #1fb866; --c4: #9b5bff; --rim1: #24156b; --rim2: #7d6bff; --bulb: #e6f4ff; --bulb2: #3d2f9c; --hub: #ffd23f; --hubtxt: #2a1a00; --peg: #fff;
@@ -3379,12 +3435,20 @@ body.season-switch .hm-teams, body.season-switch .er-room, body.season-switch .i
    top -.03em, width .66em — brim across the top of the head, not hovering.
    A second seating (v1629: top .02em, width .8em, --hatflip pom mirror) was
    REVERTED the same day at Matt's direction — it looked worse on his screen.
-   The first seating below is the standing state; do not re-apply v1629.
+   Do not re-apply v1629.
+   Third seating (visor fix, Dec 22, 2026, Matt's smartboard photo: the first
+   seating read as a VISOR — small, high and forward like a cap brim): bigger
+   (width .85em), lower (top .05em, so the brim band crosses the crown and
+   grips the head instead of floating above it), JS left offsets shifted so
+   the hat's mass sits over the REAR half of the head, and rotate -16deg so
+   the cone tips back and the pom hangs toward the tail. Full geometry in
+   BUILD_NOTES.md ("Hat re-seating #3"). No --hatflip — the pom flop still
+   comes from the hat's own drawing + this rotation.
    No nap override: the hat inherits the nap squash from .k-body and stays glued on. */
-.k-hat { position: absolute; top: -.03em; width: .66em; line-height: 0; pointer-events: none; transform: rotate(-8deg); }
+.k-hat { position: absolute; top: .05em; width: .85em; line-height: 0; pointer-events: none; transform: rotate(-16deg); }
 .k-hat svg { width: 100%; display: block; overflow: visible; filter: drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
 .k-gift { font-size: clamp(24px, 4.2vh, 38px); bottom: 3px; }
-.er-kit-hat { position: absolute; top: -.03em; width: .66em; line-height: 0; pointer-events: none; transform: rotate(-8deg); }
+.er-kit-hat { position: absolute; top: .05em; width: .85em; line-height: 0; pointer-events: none; transform: rotate(-16deg); }
 .er-kit-hat svg { width: 100%; display: block; overflow: visible; filter: drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
 
 /* ---------- ❄️ WINTER (both looks; Classic is the showcase) ---------- */

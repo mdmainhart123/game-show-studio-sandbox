@@ -1,8 +1,40 @@
 // ❄ Gentle falling snow (Settings → Every game → Falling snow). A see-through layer on top of the
 // whole app that never blocks a click. Few, slow, soft flakes so it never gets in the way of reading.
+//
+// 🎄 SEASON SOFT SNOW (Dec 22, 2026 — Matt's smartboard photo: the boosted winter snowfall
+// plastered the Escape Room with a dense, even field of small hard dots that read as
+// static/starfield noise over the room art). When Season sets Snow.boost (Winter /
+// Winter + Christmas), start() now builds SOFT snow instead:
+//   • about a third as many flakes (cap 48, area ÷ 34000 — was cap 150, area ÷ 11000);
+//   • two depth layers — far flakes (58%: r .9–2.2, opacity .10–.25, slow) and near
+//     flakes (42%: r 2.2–4.8, opacity .28–.50) — was one uniform layer at opacity .45–.90;
+//   • flakes are pre-rendered radial-gradient sprites (soft edges) drawn with drawImage
+//     — no per-frame shadowBlur, and far fewer animated elements on the smartboard;
+//   • a position-based opacity falloff (zone) keeps the centre of the play area
+//     noticeably thinner — full strength only near the top and the side edges;
+//   • every flake always falls and sways, with varied speeds and sway amplitudes,
+//     so nothing ever sits still like a star.
+// With boost off (seasonal theme Off / Cozy Cats — snow from Matt's own Falling snow
+// setting) the flakes are the ORIGINAL ones below, parameter for parameter, so that
+// behaviour is exactly as it was before the seasonal system existed.
 const Snow = {
   cv: null, raf: 0, flakes: [], boost: false, // 🎄 SEASON: Season sets boost for a richer winter snowfall
+  soft: false, sprites: [], // soft = the boost treatment, captured at start() so a mid-session mode change can't mix flake styles
   set(on) { on ? this.start() : this.stop(); },
+  // Soft flake sprites: white core fading to a transparent edge, rendered once at
+  // start() in three sizes and scaled by drawImage — softness without shadowBlur cost.
+  makeSprites() {
+    this.sprites = [3, 5, 8].map(R => {
+      const s = document.createElement('canvas'); s.width = s.height = R * 2;
+      const g = s.getContext('2d');
+      const grad = g.createRadialGradient(R, R, 0, R, R, R);
+      grad.addColorStop(0, 'rgba(255,255,255,1)');
+      grad.addColorStop(.5, 'rgba(255,255,255,.5)');
+      grad.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = grad; g.fillRect(0, 0, R * 2, R * 2);
+      return s;
+    });
+  },
   start() {
     if (this.cv) return;
     const cv = this.cv = document.createElement('canvas');
@@ -11,10 +43,31 @@ const Snow = {
     const ctx = cv.getContext('2d');
     const fit = () => { const r = devicePixelRatio || 1; cv.width = innerWidth * r; cv.height = innerHeight * r; ctx.setTransform(r, 0, 0, r, 0, 0); };
     fit(); this.onResize = fit; addEventListener('resize', fit);
-    const n = Math.round(Math.min(this.boost ? 150 : 90, innerWidth * innerHeight / (this.boost ? 11000 : 16000)));
-    const mk = (y) => ({ x: Math.random() * innerWidth, y: y ?? Math.random() * innerHeight, r: 1.2 + Math.random() * 2.8,
-      vy: 0.35 + Math.random() * 0.7, sway: Math.random() * Math.PI * 2, sw: 0.006 + Math.random() * 0.012, a: 0.45 + Math.random() * 0.45 });
+    this.soft = this.boost;
+    if (this.soft) this.makeSprites();
+    const n = Math.round(this.soft
+      ? Math.min(48, innerWidth * innerHeight / 34000)   // 🎄 soft snow: ~⅓ of the old boosted count
+      : Math.min(90, innerWidth * innerHeight / 16000)); // original Falling-snow count, untouched
+    const mk = (y) => {
+      if (!this.soft) return { x: Math.random() * innerWidth, y: y ?? Math.random() * innerHeight, r: 1.2 + Math.random() * 2.8,
+        vy: 0.35 + Math.random() * 0.7, sway: Math.random() * Math.PI * 2, sw: 0.006 + Math.random() * 0.012, amp: 0.35, a: 0.45 + Math.random() * 0.45 };
+      const near = Math.random() < 0.42;
+      const r = near ? 2.2 + Math.random() * 2.6 : 0.9 + Math.random() * 1.3;
+      return { x: Math.random() * innerWidth, y: y ?? Math.random() * innerHeight, r,
+        vy: near ? 0.55 + Math.random() * 0.6 : 0.25 + Math.random() * 0.3,
+        sway: Math.random() * Math.PI * 2, sw: 0.006 + Math.random() * 0.014, amp: 0.2 + Math.random() * 0.5,
+        a: near ? 0.28 + Math.random() * 0.22 : 0.10 + Math.random() * 0.15,
+        sp: near ? (r < 3.4 ? 1 : 2) : (r < 1.5 ? 0 : 1) };
+    };
     this.flakes = Array.from({ length: n }, () => mk());
+    // 🎄 soft-snow readability falloff: full strength at the top and side edges,
+    // ~.25–.5 over the centre of the play area where the game lives.
+    const zone = (x, y) => {
+      const cx = Math.abs(x / innerWidth - .5) * 2; // 0 at centre → 1 at the side edges
+      const top = 1 - y / innerHeight;              // 1 at the top → 0 at the bottom
+      const m = Math.max(cx, top);
+      return .25 + .75 * m * m;
+    };
     let last = performance.now();
     const tick = (t) => {
       const dt = Math.min(3, (t - last) / 16.7); last = t;
@@ -25,11 +78,21 @@ const Snow = {
       const k = document.body.classList.contains('motion-calm') && document.body.classList.contains('season-winter') ? 0.1 : 1;
       ctx.clearRect(0, 0, innerWidth, innerHeight);
       for (const f of this.flakes) {
-        f.y += f.vy * dt * k; f.sway += f.sw * dt * k; f.x += Math.sin(f.sway) * 0.35 * dt * k;
+        f.y += f.vy * dt * k; f.sway += f.sw * dt * k; f.x += Math.sin(f.sway) * f.amp * dt * k;
         if (f.y > innerHeight + 6) Object.assign(f, mk(-6));
         if (f.x < -6) f.x = innerWidth + 6; else if (f.x > innerWidth + 6) f.x = -6;
-        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255,255,255,${f.a})`; ctx.fill();
+      }
+      if (this.soft) {
+        for (const f of this.flakes) {
+          ctx.globalAlpha = Math.max(0, Math.min(1, f.a * zone(f.x, f.y)));
+          ctx.drawImage(this.sprites[f.sp], f.x - f.r, f.y - f.r, f.r * 2, f.r * 2);
+        }
+        ctx.globalAlpha = 1;
+      } else {
+        for (const f of this.flakes) {
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255,255,255,${f.a})`; ctx.fill();
+        }
       }
       this.raf = requestAnimationFrame(tick);
     };
@@ -39,5 +102,6 @@ const Snow = {
     cancelAnimationFrame(this.raf); this.raf = 0;
     if (this.onResize) removeEventListener('resize', this.onResize);
     this.cv?.remove(); this.cv = null; this.flakes = [];
+    this.sprites = []; this.soft = false;
   },
 };
