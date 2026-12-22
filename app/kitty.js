@@ -14,6 +14,9 @@ const Kitty = {
     { name: 'cream', f: 'sepia(.35) saturate(.55) brightness(1.18)' },
     { name: 'ginger', f: 'saturate(1.6) hue-rotate(-8deg)' },
   ],
+  // 🎄 SEASON: a little Santa hat (inline SVG) worn in Winter + Christmas mode —
+  // by this cat in his ground scenes, and by the Escape Room helper cat (escape.js).
+  HAT: `<svg viewBox="0 0 64 48"><path d="M10 33 C12 16 26 6 40 8 C50 9.5 55 15 53 22 L44 26 C45 20 40 17 33 17.5 C22 18.5 16 24 15 33 Z" fill="#d8344c"/><circle cx="52" cy="24" r="6.5" fill="#ffffff"/><rect x="4" y="31" width="48" height="9.5" rx="4.75" fill="#ffffff"/></svg>`,
   set(on) { on ? this.start() : this.stop(); },
   // phones (small screens) get no wandering cat; the smartboard and computers keep him
   phone() { return matchMedia('(max-width: 760px), (max-height: 500px)').matches; },
@@ -58,6 +61,14 @@ const Kitty = {
     const coat = this.coat();
     const cat = document.createElement('div'); cat.className = 'kitty';
     cat.innerHTML = `<span class="k-body" style="filter:${coat.f}">🐈</span>`;
+    // 🎄 SEASON: in Winter + Christmas mode he wears his Santa hat in the ground
+    // scenes (the plane/sled rigs replace innerHTML, so he goes bare-headed up there)
+    if (document.body.classList.contains('season-xmas')) {
+      const h = document.createElement('span');
+      h.className = 'k-hat'; h.innerHTML = this.HAT;
+      h.style.left = this.facesRight ? '44%' : '2%';
+      cat.appendChild(h);
+    }
     L.appendChild(cat);
     const alive = () => id === this.run && this.layer;
     const props = [];
@@ -89,6 +100,8 @@ const Kitty = {
     const mid = Math.round(W * (0.3 + Math.random() * 0.4));
     const corner = fromLeft ? W - 110 : 30;
     const scenes = ['stroll', 'butterfly', 'yarn', 'snack', 'nap', 'stroll', 'plane', 'elfchase', 'sled'];
+    // 🎄 SEASON: Christmas mode adds the gift-drop scene and extra festive crossings
+    if (document.body.classList.contains('season-xmas')) scenes.push('gift', 'elfchase', 'sled');
     const scene = force || scenes[Math.floor(Math.random() * scenes.length)];
     try {
       if (scene === 'stroll') {
@@ -132,6 +145,19 @@ const Kitty = {
         for (let i = 0; i < 6 && alive(); i++) { const z = prop('k-z', 'z', corner + 30 + Math.random() * 16); setTimeout(() => z.remove(), 2600); await sleep(1300); }
         if (!alive()) return;
         await pose('stretch', 1300); if (!alive()) return;
+        await go(exit, 130);
+      } else if (scene === 'gift') {
+        // 🎄 SEASON: he trots in, drops a present, gives it a proud bat, and trots off
+        await go(mid, 110); if (!alive()) return;
+        await pose('sit', 500); if (!alive()) return;
+        const g = prop('k-gift', '🎁', x + (fromLeft ? 52 : -52));
+        await sleep(350); if (!alive()) return;
+        await pose('bat', 650); if (!alive()) return;
+        g.style.transition = 'transform .45s cubic-bezier(.2,1.6,.4,1)'; g.style.transform = 'translateY(-9px)';
+        await sleep(480); if (!alive()) return;
+        g.style.transform = '';
+        const sp = prop('k-nom', '✨', x + (fromLeft ? 46 : -58)); setTimeout(() => sp.remove(), 1400);
+        await pose('groom', 1500); if (!alive()) return;
         await go(exit, 130);
       } else if (scene === 'plane') {
         cat.innerHTML = rig(PLANE);   // ✈️ fly-by: higher path (see .kitty.fly), propeller spinning

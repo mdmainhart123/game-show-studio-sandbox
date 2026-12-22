@@ -1,4 +1,4 @@
-const APP_VERSION = '20261221-1953'; // shown at the bottom of the ☰ Menu
+const APP_VERSION = '20261222-0250'; // shown at the bottom of the ☰ Menu
 // Core: storage, teams, screens, scoreboard, modals, sound, confetti.
 const TEAM_COLORS = ['#ff3d8b', '#2f7bff', '#f5a300', '#1fb866', '#9b5bff', '#ff7a1f', '#0fb5c9', '#e0303f', '#72b51c', '#c0399f'];
 const MAX_TEAMS = TEAM_COLORS.length;
@@ -46,6 +46,7 @@ const App = {
     try { matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => this.applyMotion()); } catch (e) {}
     if (this.data.settings.snow) Snow.set(true);
     if (this.data.settings.kitty !== false) Kitty.set(true);   // 🐈 CAT
+    if (typeof Season !== 'undefined') Season.init();   // 🎄 SEASON: seasonal theme layer (inert when Off)
     $('#menuBtn').onclick = () => { if (!(typeof Demo !== 'undefined' && Demo.running)) Menu.open(); };
     document.addEventListener('keydown', e => {
       if (e.key === 'F11') { e.preventDefault(); this.toggleFullscreen(); }
@@ -908,6 +909,7 @@ App.screens.settings = (el) => {
         <label class="field"><span>🐈 Wandering cat</span>${sel('sKitty', [[1, 'On'], [0, 'Off']], s.kitty !== false ? 1 : 0)}</label>
         <label class="field"><span>✨ Animations</span>${sel('sMotion', [['auto', 'Automatic'], ['full', 'Full — bounces & celebrations'], ['calm', 'Calm — gentle fades only']], s.motion || 'auto')}</label>
         <label class="field"><span>❄️ Falling snow</span>${sel('sSnow', [[1, 'On'], [0, 'Off']], s.snow ? 1 : 0)}</label>
+        <label class="field"><span>🎄 Seasonal theme</span>${sel('sSeason', [['auto', '✨ Auto — Christmas to Dec 26, then Winter'], ['xmas', '🎄 Winter + Christmas'], ['winter', '❄️ Winter'], ['cats', '🐾 Cozy Cats'], ['off', 'Off']], typeof Season !== 'undefined' ? Season.pref() : 'auto')}</label>
         <label class="field"><span>Look</span>${sel('sTheme', [['classic', '🎩 Classic — navy & gold'], ['playful', '🎈 Playful — the original bright look']], App.look)}</label>
       </div>
       <div class="panel"><h3>🔁 Question cycles</h3>
@@ -926,6 +928,7 @@ App.screens.settings = (el) => {
   on('sSound', v => { s.sound = v === '1'; App.paintSound(); });
   on('sMotion', v => { s.motion = v; App.applyMotion(); });
   on('sSnow', v => { s.snow = v === '1'; Snow.set(s.snow); });
+  if ($('#sSeason', el) && typeof Season !== 'undefined') $('#sSeason', el).onchange = e => { Season.set(e.target.value); toast('Saved ✓'); };   // 🎄 SEASON
   on('sKitty', v => { s.kitty = v === '1'; Kitty.set(s.kitty); });   // 🐈 CAT
   $('#sTheme', el).onchange = e => App.setLook(e.target.value);
   $('#sCycles', el).onclick = async () => { if (await confirmBox('Start every topic\'s question cycle over? Games will deal from the full pools again, so questions you\'ve seen recently can come back right away.', 'Reset cycles')) { Cycles.resetAll(); toast('Question cycles reset ✓'); } };

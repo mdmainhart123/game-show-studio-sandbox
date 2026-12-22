@@ -392,6 +392,13 @@ App.screens.escapePlay = (el, opts) => {
     const c = document.createElement('div');
     c.className = 'er-kit'; c.setAttribute('aria-hidden', 'true');
     c.innerHTML = `<div class="er-kit-bub"></div><div class="er-kit-body sit"><span class="k-body" style="filter:${coat.f}">🐈</span></div>`;
+    // 🎄 SEASON: in Winter + Christmas mode the helper cat wears a Santa hat too
+    if (document.body.classList.contains('season-xmas') && Kitty.HAT) {
+      const h = document.createElement('span');
+      h.className = 'er-kit-hat'; h.innerHTML = Kitty.HAT;
+      h.style.left = Kitty.facesRight ? '40%' : '0%';
+      $('.er-kit-body', c).appendChild(h);
+    }
     root.appendChild(c);
     const body = $('.er-kit-body', c), bub = $('.er-kit-bub', c);
     let x = 40, y = 0, run = 0, bubT;

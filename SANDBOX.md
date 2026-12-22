@@ -36,7 +36,82 @@ used for building and testing changes safely before they reach Matt's group.
 - The `GUIDE.md` in this repo is a copy for reference. The **live guide** is
   the one in `game-show-studio` — keep that one current.
 
+## ❄️ Winter Showcase (Dec 21, 2026)
+
+Matt may demo this app in a job-interview final round, so the sandbox became
+the **seasonal showcase build**: a winter theme with animations, a Christmas
+layer on top of it (through Dec 26), a warm "Cozy Cats" theme, and a toggle
+to move between them. Everything seasonal is **additive and off by default**
+— with the seasonal theme set to **Off**, the app is exactly the app of
+Dec 21, 2026. Sandbox-only; nothing here has touched the live repo.
+
+### 🔙 Restore point — read this before changing anything
+
+- **Pre-build commit:** `c09b0b2394fdd6d0374253006e100ccb812a5cfb`
+  (sandbox v20261221-1953 — BETA badge, cat layering + plane/sled/elf
+  crossings, Classic polish, pen fix, wheel randomization).
+- **Restore branch on GitHub:** `restore-point-20261221` points at that
+  exact commit. A pristine local copy of the pre-build tree is also kept at
+  `~/workspace/game-show-studio-sandbox-restore-20261221`.
+- **Fast in-app revert (no GitHub needed):** Settings → 🏆 Every game →
+  🎄 Seasonal theme → **Off**, or tap the ❄ button in the header until it
+  cycles to Off. The seasonal layer is inert when off — today's app,
+  pixel for pixel.
+- **Full code revert (one step):** snapshot-push the contents of the
+  `restore-point-20261221` branch (or the local pristine copy above) back
+  onto `main` with the usual connector snapshot procedure, using a fresh
+  version stamp. That returns every app file to the pre-build state.
+
+### How the seasonal system works
+
+- **One new file:** `app/season.js` (the `Season` object). `core.js` only
+  gained three small marked hooks (`// 🎄 SEASON`): `Season.init()` in
+  `App.start()`, a Settings picker, and nothing else. All seasonal styling
+  lives in one labeled block at the end of `styles.css`
+  (`🎄 SEASONAL THEMES START … END`), keyed off body classes
+  `season-winter` / `season-xmas` / `season-cats`. Delete the block + the
+  hooks + `season.js` and the app is back to Dec 21 exactly.
+- **Modes** (Settings picker, persisted in `localStorage` key
+  `gss-season`; also mirrored to the ❄ header button beside the BETA
+  badge, which cycles modes with a tap):
+  - **Auto** — Winter + Christmas through **Dec 26** local time; from
+    **Dec 27** local, Winter only. Re-checked every minute, so the
+    Christmas layer retires itself overnight on the 26th→27th.
+  - **Winter + Christmas** — forced on (for a January demo).
+  - **Winter** — snowy, no Christmas.
+  - **Cozy Cats** — warm cream/ginger look, paw prints, yarn; the cats
+    run this place.
+  - **Off** — today's app, untouched.
+- **Winter** brings falling snow (the existing `Snow` layer, slightly
+  richer; Calm motion slows it to a near-static drift), an icy
+  deep-blue/aurora body gradient, a frosted-glass top bar and panels,
+  snow caps on the home cards, and icy rings around the Classic home
+  medallions. Warm amber (Classic's gold) stays as the contrast accent.
+- **Christmas** (on top of Winter) shifts accents red/green/gold, hangs a
+  gently twinkling lights strand under the header (slow fades only,
+  Calm-safe), puts a **Santa hat on the Escape Room helper cat** and on
+  the **wandering cat** in his ground scenes, and adds a **gift-drop**
+  wandering-cat scene to his rotation.
+- **Calm / reduced motion:** snow drifts at ~10% speed, the twinkle and
+  aurora animations stop, hats and caps are static — all seasonal motion
+  goes through the same `body.motion-calm` gate as the rest of the app.
+- Mode changes crossfade (a 0.7s `season-switch` transition class) —
+  never a flash.
+
 ## Experiments
+
+### Dec 21, 2026 — ❄️ Winter Showcase build (sandbox v20261222-0250)
+
+- The full seasonal system described in the Winter Showcase section above:
+  `app/season.js` (new), three marked hooks in `core.js`, calm/boost hooks
+  in `snow.js`, Santa hats + gift-drop scene in `kitty.js`, helper-cat hat
+  in `escape.js`, the ❄ header toggle in `index.html`, and one labeled
+  seasonal block at the end of `styles.css`. Content id unchanged.
+- Verified by code-path review: all touched JS passes `node --check`;
+  every seasonal selector is keyed off `body.season-*`; with the theme Off
+  the only diffs from the pre-build tree are the additive files/hooks
+  above, each inert (snow boost defaults off, calm factor gated on
+  `season-winter`, hats/scenes gated on `season-xmas`).
 
 ### Dec 21, 2026 — Wandering cat crossings: plane, sled, elf chase (sandbox v20261221-1953)
 

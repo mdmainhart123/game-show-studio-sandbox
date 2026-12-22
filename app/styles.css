@@ -3354,3 +3354,205 @@ body.motion-calm .er-props *, body.motion-calm .er-garland::after { animation: n
   .brand { white-space: nowrap; }
   .topbar:has(.gb-title) .brand > span { display: none; }
 }
+
+/* =====================================================================
+   🎄 SEASONAL THEMES START — Winter / Christmas / Cozy Cats (season.js).
+   EVERY rule below is keyed off body.season-winter / .season-xmas /
+   .season-cats, which only season.js sets. With the seasonal theme Off,
+   none of this applies and the app is exactly the Dec 21, 2026 app.
+   Removing this whole block + season.js restores it too. Motion: every
+   animation here stops under body.motion-calm / reduced motion.
+   ===================================================================== */
+
+/* header ❄ toggle + smooth mode crossfade (never a flash) */
+.season-btn { flex: none; }
+.season-btn.off { opacity: .45; filter: grayscale(.8); }
+body.season-switch, body.season-switch .topbar, body.season-switch .panel,
+body.season-switch .modal, body.season-switch .menu, body.season-switch .hm-card,
+body.season-switch .hm-act, body.season-switch .btn, body.season-switch .scorebar,
+body.season-switch .hm-teams, body.season-switch .er-room, body.season-switch .input {
+  transition: background-color .7s ease, border-color .7s ease, color .7s ease, box-shadow .7s ease !important;
+}
+
+/* 🎅 Santa hats + the gift prop (kitty.js / escape.js add these only in xmas mode) */
+.k-hat { position: absolute; top: -.12em; width: .62em; line-height: 0; pointer-events: none; transform: rotate(-8deg); }
+.k-hat svg { width: 100%; display: block; overflow: visible; filter: drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
+.kitty.nap .k-hat { top: .02em; }
+.k-gift { font-size: clamp(24px, 4.2vh, 38px); bottom: 3px; }
+.er-kit-hat { position: absolute; top: -.12em; width: .62em; line-height: 0; pointer-events: none; transform: rotate(-8deg); }
+.er-kit-hat svg { width: 100%; display: block; overflow: visible; filter: drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
+
+/* ---------- ❄️ WINTER (both looks; Classic is the showcase) ---------- */
+body.season-winter {
+  background:
+    radial-gradient(1000px 620px at 82% -12%, rgba(64,224,190,.16), transparent 55%),
+    radial-gradient(1100px 700px at 8% -6%, rgba(96,165,250,.28), transparent 60%),
+    radial-gradient(900px 700px at 105% 108%, rgba(37,99,235,.20), transparent 55%),
+    linear-gradient(168deg, #071a38, #0c2c58 52%, #0a2148);
+}
+body.season-winter::before { opacity: .14; }
+body.theme-classic.season-winter {
+  --line: rgba(168,208,248,.30);
+  --panel: rgba(190,220,250,.06); --panel-2: rgba(190,220,250,.11);
+  --cyan: #7fd4e8; --blue: #5b93d6;
+  background:
+    radial-gradient(1000px 620px at 82% -12%, rgba(64,224,190,.13), transparent 55%),
+    radial-gradient(1100px 700px at 50% -10%, rgba(212,175,106,.10), transparent 60%),
+    radial-gradient(900px 640px at 4% 0%, rgba(96,165,250,.22), transparent 60%),
+    linear-gradient(180deg, #0d1f3c, #081426);
+}
+/* frosted-glass header with a slow aurora shimmer drifting across it */
+body.season-winter .topbar {
+  position: relative;
+  background: linear-gradient(90deg, rgba(9,28,58,.92), rgba(21,58,105,.88) 48%, rgba(52,96,148,.86));
+  border-bottom: 1px solid rgba(186,220,252,.5);
+  box-shadow: 0 4px 24px rgba(110,180,255,.22);
+  backdrop-filter: blur(6px) saturate(1.25); -webkit-backdrop-filter: blur(6px) saturate(1.25);
+}
+body.season-winter .topbar::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(100deg, transparent 20%, rgba(94,234,212,.14) 42%, rgba(167,139,250,.12) 55%, transparent 78%);
+  background-size: 220% 100%; animation: sfAurora 16s ease-in-out infinite alternate;
+}
+@keyframes sfAurora { from { background-position: 0% 0; } to { background-position: 100% 0; } }
+/* frosted surfaces */
+body.season-winter .panel { background: linear-gradient(180deg, rgba(216,236,255,.10), rgba(160,200,240,.05)); border-color: rgba(186,220,252,.35); backdrop-filter: blur(7px) saturate(1.2); -webkit-backdrop-filter: blur(7px) saturate(1.2); }
+body.theme-classic.season-winter .panel { background: linear-gradient(180deg, rgba(200,226,252,.07), rgba(150,190,235,.04)); }
+body.season-winter .modal { background: linear-gradient(165deg, rgba(23,58,110,.94), rgba(10,28,60,.96)); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); }
+body.theme-classic.season-winter .modal { background: linear-gradient(180deg, rgba(23,42,74,.96), rgba(11,22,42,.97)); }
+body.season-winter .menu { background: linear-gradient(180deg, rgba(16,42,80,.97), rgba(8,22,46,.98)); }
+body.season-winter .scorebar { background: rgba(6,20,44,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+/* home: icy title glow + snow caps on the game cards */
+body.season-winter .hm-head h1 { text-shadow: 0 0 26px rgba(150,205,255,.35), 0 3px 0 rgba(2,16,40,.35); }
+body.theme-classic.season-winter .hm-head h1 { text-shadow: 0 0 26px rgba(150,205,255,.30); }
+body.season-winter .hm-card::after {
+  content: ''; position: absolute; left: 5px; right: 5px; top: 0; width: auto; height: 13px;
+  border-radius: 0 0 16px 16px / 0 0 12px 12px;
+  background: linear-gradient(180deg, #ffffff, #d9efff);
+  box-shadow: 0 2px 6px rgba(160,200,240,.35); pointer-events: none;
+}
+body.theme-classic.season-winter .hm-card { background: linear-gradient(180deg, #22345c, #16233f); border-color: rgba(168,208,248,.40); }
+body.theme-classic.season-winter .hm-card::before { display: none; } /* the snow cap takes the top edge over from the accent stripe */
+body.theme-classic.season-winter .hm-card::after { display: block; }
+/* icy rings on the Classic medallions (warm amber returns at Christmas) */
+body.theme-classic.season-winter .hm-card .ic, body.theme-classic.season-winter .hm-act .ic {
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.35), 0 0 0 3px rgba(165,215,255,.55), 0 0 16px rgba(140,200,255,.45), 0 4px 10px rgba(0,0,0,.35);
+}
+
+/* ---------- 🎄 CHRISTMAS layer (on top of Winter) ---------- */
+body.season-xmas { --pink: #d8404f; --green: #43b06a; }
+body.theme-classic.season-xmas { --pink: #c0394a; --red: #b03038; --green: #4f9a6e; }
+/* a strand of twinkle lights draped under the header — slow gentle fades only */
+body.season-xmas .topbar::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -9px; height: 16px; pointer-events: none; z-index: 5;
+  background-image:
+    radial-gradient(circle 4px at 12px 10px, #ff6b6b 97%, transparent),
+    radial-gradient(circle 4px at 32px 13px, #ffd23f 97%, transparent),
+    radial-gradient(circle 4px at 52px 10px, #51cf66 97%, transparent),
+    radial-gradient(circle 4px at 72px 13px, #4dd8ff 97%, transparent),
+    linear-gradient(90deg, rgba(24,44,24,.6), rgba(24,44,24,.6));
+  background-size: 92px 16px, 92px 16px, 92px 16px, 92px 16px, 92px 3px;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 3px;
+  background-repeat: repeat-x;
+  animation: sfTwinkle 3.4s ease-in-out infinite alternate;
+}
+@keyframes sfTwinkle { from { filter: brightness(.8); } to { filter: brightness(1.3); } }
+/* gold rings + a holly-green label rule for Christmas in Classic */
+body.theme-classic.season-xmas .hm-card .ic, body.theme-classic.season-xmas .hm-act .ic {
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.25), 0 0 0 3px rgba(212,175,106,.65), 0 0 14px rgba(212,175,106,.45), 0 4px 10px rgba(0,0,0,.35);
+}
+body.season-xmas .hm-label { border-left-color: #43b06a; }
+body.theme-classic.season-xmas .hm-label { border-left-color: var(--gold); }
+
+/* ---------- 🐾 COZY CATS ---------- */
+body.season-cats {
+  --panel: rgba(146,94,32,.08); --panel-2: rgba(146,94,32,.15); --line: rgba(146,94,32,.38);
+  --text: #4a2f1d; --muted: rgba(74,47,29,.68);
+  --pink: #e07840; --yellow: #f2b138; --cyan: #5f9e8c; --green: #7ba05b; --orange: #e08a3c; --purple: #b08850; --red: #c65b4e; --blue: #6b8cae;
+  background:
+    radial-gradient(900px 620px at 14% -4%, #ffe9c2, transparent 60%),
+    radial-gradient(820px 620px at 104% 106%, #f4cc92, transparent 55%),
+    linear-gradient(160deg, #fdf3e1, #f3ddba);
+  color: var(--text);
+}
+/* a faint trail of paw prints across the room */
+body.season-cats::before {
+  opacity: .55;
+  background-image:
+    radial-gradient(ellipse 13px 10px at 32px 38px, rgba(190,130,70,.17) 96%, transparent),
+    radial-gradient(circle 4.6px at 17px 23px, rgba(190,130,70,.17) 96%, transparent),
+    radial-gradient(circle 5px at 27px 15px, rgba(190,130,70,.17) 96%, transparent),
+    radial-gradient(circle 5px at 38px 15px, rgba(190,130,70,.17) 96%, transparent),
+    radial-gradient(circle 4.6px at 48px 23px, rgba(190,130,70,.17) 96%, transparent);
+  background-size: 120px 120px; background-position: 10px 16px;
+}
+body.theme-classic.season-cats {
+  --gold: #c07f2e; --gold-2: #a5661f; --line: rgba(146,94,32,.40);
+  --panel: rgba(146,94,32,.07); --panel-2: rgba(146,94,32,.13);
+  --text: #4a2f1d; --muted: rgba(74,47,29,.68);
+  background:
+    radial-gradient(1000px 640px at 50% -10%, rgba(242,177,56,.20), transparent 60%),
+    radial-gradient(820px 620px at 104% 106%, rgba(224,138,60,.20), transparent 55%),
+    linear-gradient(180deg, #fdf3e1, #f1dcba);
+}
+body.theme-classic.season-cats::before { display: block; opacity: .55;
+  background-image:
+    radial-gradient(ellipse 13px 10px at 32px 38px, rgba(190,130,70,.17) 96%, transparent),
+    radial-gradient(circle 4.6px at 17px 23px, rgba(190,130,70,.17) 96%, transparent),
+    radial-gradient(circle 5px at 27px 15px, rgba(190,130,70,.17) 96%, transparent),
+    radial-gradient(circle 5px at 38px 15px, rgba(190,130,70,.17) 96%, transparent),
+    radial-gradient(circle 4.6px at 48px 23px, rgba(190,130,70,.17) 96%, transparent);
+  background-size: 120px 120px; background-position: 10px 16px;
+}
+body.season-cats .topbar { background: rgba(255,246,230,.82); border-bottom: 1px solid rgba(146,94,32,.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+body.theme-classic.season-cats .topbar { background: rgba(255,246,230,.85); }
+body.season-cats .brand span b { color: #c07f2e; }
+body.season-cats .panel { background: rgba(255,250,238,.78); border-color: rgba(146,94,32,.35); }
+body.season-cats .modal { background: linear-gradient(165deg, #fff8ec, #fbeed3); color: var(--text); }
+body.season-cats .modal .problems { background: rgba(146,94,32,.12); color: #7a2e22; }
+body.season-cats .menu { background: linear-gradient(180deg, #fff6e6, #f7e3c0); color: var(--text); }
+body.season-cats .mi { color: var(--text); background: rgba(146,94,32,.10); }
+body.season-cats .mi:hover { background: rgba(146,94,32,.20); }
+body.season-cats .lk { color: var(--text); background: rgba(146,94,32,.10); }
+body.season-cats .input, body.season-cats select.input, body.season-cats textarea.input { background: rgba(255,255,255,.65); color: var(--text); border-color: rgba(146,94,32,.4); }
+body.season-cats select.input option { background: #fdf3e3; color: var(--text); }
+body.season-cats .btn { background: #e8a34f; color: #42260d; box-shadow: 0 5px 0 rgba(120,72,20,.30); }
+body.season-cats .icon-btn { color: var(--text); }
+body.season-cats .count-pick button { color: var(--text); }
+body.season-cats .scorebar { background: rgba(146,94,32,.12); }
+body.season-cats .toast { color: #fff; }
+body.theme-classic.season-cats .toast { background: var(--gold); color: #2a1a05; }
+body.theme-classic.season-cats .btn { border-color: rgba(146,94,32,.4); }
+body.theme-classic.season-cats .btn.cyan { background: #7d5a33; color: #fdf3e3; }
+body.theme-classic.season-cats :is(.btn.green, .btn.red) { color: #fff; }
+/* home: cream cards, warm names, a ball of yarn by the title, paws on the labels */
+body.season-cats .hm-head { position: relative; }
+body.season-cats .hm-head::after { content: '🧶'; position: absolute; right: 5%; top: 2px; font-size: clamp(28px, 5vh, 46px); transform: rotate(12deg); filter: drop-shadow(0 4px 6px rgba(120,72,20,.3)); }
+body.season-cats .hm-head h1 { text-shadow: 0 3px 0 rgba(146,94,32,.18); }
+body.season-cats .hm-head h1 .w1 { color: #d97b2f; } body.season-cats .hm-head h1 .w2 { color: #7ba05b; } body.season-cats .hm-head h1 .w3 { color: #c65b4e; }
+body.theme-classic.season-cats .hm-head h1 :is(.w1, .w2) { color: var(--text); } body.theme-classic.season-cats .hm-head h1 .w3 { color: #c07f2e; }
+body.season-cats .hm-label { border-left-color: #e08a3c; }
+body.season-cats .hm-label b::after { content: ' 🐾'; font-size: .85em; }
+body.season-cats .hm-card { background: linear-gradient(160deg, #fff6e6, #f9e7c6); color: var(--text); box-shadow: 0 5px 0 rgba(146,94,32,.25), 0 12px 24px rgba(120,72,20,.18); }
+body.season-cats .hm-card::after { background: rgba(224,150,60,.16); }
+body.season-cats .hm-card b { text-shadow: none; color: color-mix(in srgb, var(--a) 52%, #4a2f1d); }
+body.season-cats .hm-card small { color: rgba(74,47,29,.78); opacity: 1; }
+body.season-cats .hm-act { background: rgba(255,250,238,.72); color: var(--text); }
+body.season-cats .hm-teams { background: rgba(146,94,32,.12); }
+body.season-cats .hm-teams .edit { background: rgba(255,255,255,.55); }
+body.theme-classic.season-cats .hm-card, body.theme-classic.season-cats .hm-act { background: linear-gradient(180deg, #fffaf0, #fbeed3); border-color: rgba(146,94,32,.42); box-shadow: 0 10px 24px rgba(120,72,20,.16); }
+body.theme-classic.season-cats .hm-card b, body.theme-classic.season-cats .hm-act b { color: color-mix(in srgb, var(--acc) 42%, #4a2f1d); }
+body.theme-classic.season-cats .hm-card small, body.theme-classic.season-cats .hm-act small { color: rgba(74,47,29,.78); }
+body.theme-classic.season-cats .hm-card .ic, body.theme-classic.season-cats .hm-act .ic { box-shadow: inset 0 0 0 2px rgba(255,255,255,.55), 0 4px 10px rgba(120,72,20,.25); }
+body.theme-classic.season-cats .hm-teams { background: rgba(255,250,238,.6); }
+body.theme-classic.season-cats .hm-teams .edit { background: transparent; }
+
+/* ---------- Calm / reduced motion: every seasonal animation settles ---------- */
+body.motion-calm .topbar::before, body.motion-calm .topbar::after { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  body.season-winter .topbar::before, body.season-xmas .topbar::after { animation: none !important; }
+}
+@media print { body.season-xmas .topbar::after { display: none; } }
+/* =====================================================================
+   🎄 SEASONAL THEMES END
+   ===================================================================== */
