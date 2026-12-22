@@ -100,6 +100,22 @@ Dec 21, 2026. Sandbox-only; nothing here has touched the live repo.
 
 ## Experiments
 
+### Dec 22, 2026 — Hot Seat: Phone a Peer now 60 seconds (sandbox v20261222-1606)
+
+- **Matt's direction (Dec 22, 2026):** "make the phone a peer 60 seconds."
+- **What changed:** the 📞 Phone a Peer lifeline's own ring-clock overlay
+  in `hotseat.js` counted down from 30; it now starts at **60** — the
+  countdown value, the `RingClock` total, and the overlay copy ("You have
+  60 seconds to talk it over!") all moved together. Expiry behavior is
+  unchanged: at zero it buzzes and closes after the same short pause;
+  Done ✓ still ends it early.
+- **Copy aligned:** the Phone a Peer button tooltip ("60 seconds with one
+  person") and the How to Play Hot Seat paragraph in `core.js` ("Phone a
+  Peer (60 seconds with one person)").
+- **Untouched:** 🔍 Google It stays at 30 seconds (both copies of it), and
+  every other lifeline and Hot Seat rule. Live untouched (gameplay change
+  → sandbox first, per Matt's Dec 21, 2026 rule).
+
 ### Dec 22, 2026 — Hot Seat: second Google It lifeline for Group / single-team play (sandbox v20261222-1600)
 
 - **Matt's direction (Dec 22, 2026):** "There should be two Google lifelines

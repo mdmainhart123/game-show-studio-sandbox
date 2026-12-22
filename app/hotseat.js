@@ -131,7 +131,7 @@ App.screens.hotseatPlay = (el, opts) => {
             <button class="hs-life" id="hFifty" title="50:50 — remove two wrong answers">50:50</button>
             ${who && !solo ? `<button class="hs-life" id="hAsk" title="Ask the Group — everyone votes">👥</button>` : ''}
             ${solo ? `<button class="hs-life" id="hGoogle2" title="Google It — 30 seconds to look it up">🔍</button>` : ''}
-            ${who ? `<button class="hs-life" id="hPhone" title="Phone a Peer — 30 seconds with one person">📞</button>` : ''}
+            ${who ? `<button class="hs-life" id="hPhone" title="Phone a Peer — 60 seconds with one person">📞</button>` : ''}
             <button class="hs-life" id="hGoogle" title="Google It — 30 seconds to look it up">🔍</button>
             ${who ? '' : `<button class="hs-life" id="hSwitch" title="Switch the Question — swap it for a new one worth the same">🔄</button>
             <button class="hs-life" id="hSilent" title="Silent Vote — everyone holds up 1–4 fingers at once">🤫</button>
@@ -331,12 +331,12 @@ App.screens.hotseatPlay = (el, opts) => {
     if (used.phone || phase !== 'ask') return;
     used.phone = true; lifelines(); Sfx.ding();
     const over = $('#hOver', el); over.hidden = false;
-    let t = 30, pT;
-    over.innerHTML = `<div class="hs-pop"><h2>📞 Phone a Peer</h2><p>Pick one person in the room. You have 30 seconds to talk it over!</p>
-      ${RingClock.html('hPhoneClock', 30)}<div class="hs-pop-btns"><button class="btn lg pink" id="hDone">Done ✓</button></div></div>`;
+    let t = 60, pT;
+    over.innerHTML = `<div class="hs-pop"><h2>📞 Phone a Peer</h2><p>Pick one person in the room. You have 60 seconds to talk it over!</p>
+      ${RingClock.html('hPhoneClock', 60)}<div class="hs-pop-btns"><button class="btn lg pink" id="hDone">Done ✓</button></div></div>`;
     const end = () => { clearInterval(pT); over.hidden = true; };
     $('#hDone', over).onclick = end;
-    pT = setInterval(() => { t = Math.max(0, t - 0.1); RingClock.set($('#hPhoneClock', over), t, 30, false); if (t <= 0) { clearInterval(pT); Sfx.buzz(); setTimeout(end, 900); } }, 100);
+    pT = setInterval(() => { t = Math.max(0, t - 0.1); RingClock.set($('#hPhoneClock', over), t, 60, false); if (t <= 0) { clearInterval(pT); Sfx.buzz(); setTimeout(end, 900); } }, 100);
   };
   const google = k => () => {
     if (used[k] || phase !== 'ask') return;
