@@ -100,6 +100,25 @@ Dec 21, 2026. Sandbox-only; nothing here has touched the live repo.
 
 ## Experiments
 
+### Dec 22, 2026 — Acts of Kindness set added for today's sandbox session (sandbox v20261222-1354)
+
+- **Matt's request (Dec 22, 2026):** he is running today's group from the
+  sandbox (winter theme + fixed cat) and asked for the new Acts of Kindness
+  topic here too, to gather feedback.
+- The set is **identical to the one shipped to live the same day** (live
+  v20261222-1351, commit `8a5298f`, content id `muse-2026-12-22-kindness1`) —
+  ported item-for-item, not regenerated; a parsed comparison confirms every
+  Acts of Kindness item matches live exactly. Sandbox content id
+  `muse-2026-12-22-sandbox-kindness1`.
+- What it completes (the sandbox bank held the same partial set as live did):
+  `lvl`/`ord` on all 24 Trivia + 2 new, Crossword to 18 pairs, Myth or Fact?
+  to 11 (one duplicate statement replaced), +6 Two Truths, +8 Would You
+  Rather?, Prompt Studio journal + letters packages (5 each), +5 Gratitude
+  Jar slips, +4 Check-In Wheel questions. Quiz Board (25), Spin & Solve (15),
+  Word Guess (12) and Draw It (20) were already at spec.
+- Content-only push: no sandbox code (season.js, kitty, wheel randomization)
+  touched. Fact-check record: `~/workspace/game-show-studio-audit/fact-check-acts-of-kindness-studio.md`.
+
 ### Dec 22, 2026 — Wandering cat flicker fix: fade removed, transform movement (sandbox v20261222-1346)
 
 - **Matt's report (Dec 22, 2026):** on the sandbox the wandering cat "still

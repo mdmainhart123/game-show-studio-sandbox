@@ -3,7 +3,7 @@
 // in the app's standard content). Added once per browser (by id), merged with what's
 // already there — nothing is deleted or duplicated. Use a NEW id for each update.
 window.GS_MY_CONTENT = {
- "id": "muse-2026-12-20-sandbox-fun2",
+ "id": "muse-2026-12-22-sandbox-kindness1",
  "archive": {
   "October": [
    "Halloween Easy",
@@ -2833,6 +2833,18 @@ window.GS_MY_CONTENT = {
       {
        "word": "volunteer",
        "clue": "Give your time to help"
+      },
+      {
+       "word": "empathy",
+       "clue": "Understanding what someone else is feeling"
+      },
+      {
+       "word": "encourage",
+       "clue": "To give someone hope and confidence"
+      },
+      {
+       "word": "neighbor",
+       "clue": "Someone nearby you can look out for"
       }
      ]
     },
@@ -45399,7 +45411,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Acts of Kindness"
-     ]
+     ],
+     "lvl": 1,
+     "ord": 1
     },
     {
      "id": "guwwx50j2w18",
@@ -45414,7 +45428,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Acts of Kindness"
-     ]
+     ],
+     "lvl": 1,
+     "ord": 2
     },
     {
      "id": "g2e6m1tb1ot2",
@@ -45429,7 +45445,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Acts of Kindness"
-     ]
+     ],
+     "lvl": 1,
+     "ord": 3
     },
     {
      "id": "4lyi53sp4hgc",
@@ -45444,7 +45462,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Acts of Kindness"
-     ]
+     ],
+     "lvl": 1,
+     "ord": 4
     },
     {
      "id": "a8o8a3n5a3x9",
@@ -45459,7 +45479,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Acts of Kindness"
-     ]
+     ],
+     "lvl": 1,
+     "ord": 5
     },
     {
      "id": "8cz48r0khdlo",
@@ -45474,7 +45496,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Acts of Kindness"
-     ]
+     ],
+     "lvl": 2,
+     "ord": 6
     },
     {
      "id": "qt9tsnhyvgne",
@@ -45489,7 +45513,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Acts of Kindness"
-     ]
+     ],
+     "lvl": 2,
+     "ord": 7
     },
     {
      "id": "hn4m9z0cry0l",
@@ -45504,7 +45530,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Acts of Kindness"
-     ]
+     ],
+     "lvl": 2,
+     "ord": 8
     },
     {
      "id": "g02j3g4wybq2",
@@ -45519,7 +45547,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Acts of Kindness"
-     ]
+     ],
+     "lvl": 2,
+     "ord": 9
     },
     {
      "id": "xljg7xq9sgxs",
@@ -45534,7 +45564,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Acts of Kindness"
-     ]
+     ],
+     "lvl": 3,
+     "ord": 10
     },
     {
      "id": "5rpusstua8e0",
@@ -45549,7 +45581,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Acts of Kindness"
-     ]
+     ],
+     "lvl": 3,
+     "ord": 11
     },
     {
      "id": "cjd7m2vs370b",
@@ -45564,7 +45598,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Acts of Kindness"
-     ]
+     ],
+     "lvl": 3,
+     "ord": 12
     },
     {
      "id": "nms8sasndecg",
@@ -45579,7 +45615,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Acts of Kindness"
-     ]
+     ],
+     "lvl": 3,
+     "ord": 13
     },
     {
      "id": "f85robl9c2ie",
@@ -45594,7 +45632,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Acts of Kindness"
-     ]
+     ],
+     "lvl": 4,
+     "ord": 14
     },
     {
      "id": "j8ih4dcmjamc",
@@ -45609,7 +45649,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Acts of Kindness"
-     ]
+     ],
+     "lvl": 4,
+     "ord": 15
     },
     {
      "id": "hgnda0vuo6ab",
@@ -45624,7 +45666,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Acts of Kindness"
-     ]
+     ],
+     "lvl": 4,
+     "ord": 16
     },
     {
      "id": "cde1plpeqqri",
@@ -45639,7 +45683,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Acts of Kindness"
-     ]
+     ],
+     "lvl": 4,
+     "ord": 17
     },
     {
      "id": "bdx6dp66rwja",
@@ -45654,7 +45700,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Acts of Kindness"
-     ]
+     ],
+     "lvl": 5,
+     "ord": 18
     },
     {
      "id": "9ged50mqkzr6",
@@ -45669,7 +45717,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Acts of Kindness"
-     ]
+     ],
+     "lvl": 5,
+     "ord": 19
     },
     {
      "id": "bnk0ymt42uz1",
@@ -45684,7 +45734,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Acts of Kindness"
-     ]
+     ],
+     "lvl": 5,
+     "ord": 20
     },
     {
      "id": "o08ceuu6to8y",
@@ -45699,7 +45751,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Acts of Kindness"
-     ]
+     ],
+     "lvl": 5,
+     "ord": 21
     },
     {
      "id": "sbsj8tld0y3a",
@@ -45714,7 +45768,43 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Acts of Kindness"
-     ]
+     ],
+     "lvl": 5,
+     "ord": 22
+    },
+    {
+     "id": "kuddc86dc08c",
+     "question": "What does 'pay it forward' mean?",
+     "answer": "Doing a kindness for someone new, instead of repaying the person who helped you",
+     "wrong": [
+      "Returning a favor to the exact same person",
+      "Keeping a list of who owes you",
+      "Asking to be paid back with interest"
+     ],
+     "category": "Acts of Kindness",
+     "time": 20,
+     "sets": [
+      "Acts of Kindness"
+     ],
+     "lvl": 3,
+     "ord": 23
+    },
+    {
+     "id": "ismrflpysukv",
+     "question": "Which of these is a kind act you can do for a neighbor?",
+     "answer": "Watering their plants while they are away",
+     "wrong": [
+      "Borrowing their tools without asking",
+      "Parking in their parking spot",
+      "Turning your music up late at night"
+     ],
+     "category": "Acts of Kindness",
+     "time": 20,
+     "sets": [
+      "Acts of Kindness"
+     ],
+     "lvl": 2,
+     "ord": 24
     },
     {
      "id": "yb6ez5c2s9s7",
