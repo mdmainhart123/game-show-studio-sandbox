@@ -100,6 +100,41 @@ Dec 21, 2026. Sandbox-only; nothing here has touched the live repo.
 
 ## Experiments
 
+### Dec 22, 2026 — Santa hat anchoring fix: hat moved onto the cat's body (sandbox v20261222-1509)
+
+- **Matt's report (Dec 22, 2026, with screenshot):** in Winter + Christmas
+  mode the wandering cat's Santa hat floated above his head with a visible
+  gap, sat too far back, and slid toward the front/back of his head as he
+  moved. He was right on all three.
+- **Root cause (structural):** the hat was a child of `.kitty` — the element
+  that carries only the travel transform (`translateX` + the facing flip).
+  Every bob, tilt and squash animation (walk, run, groom, bat, eat, nap)
+  runs on the inner `.k-body`. So the head rocked and dipped underneath a
+  hat that never bobbed with it: the gap opened and closed with the walk
+  cycle, and the tilt made the hat appear to slide front-to-back. Its
+  `top: -.12em` was also anchored to the whole glyph line box, not to the
+  head, so even standing still the brim hovered above the skull.
+- **Fix:** the hat is now a child of `.k-body` itself — the exact element
+  that flips (via `.kitty`) and bobs — so hat and head move as one unit in
+  both directions and through every pose. The emoji moved into its own
+  `.k-emoji` span so the coat filter tints the cat only and the hat stays
+  red under every coat (the two `drop-shadow` declarations this made live
+  on `.k-body` were dead code — always overridden by the inline coat
+  filter — and were removed; computed rendering of the cat is unchanged,
+  and the touch-screen filter kill-switch now targets `.k-emoji` too).
+  Seating: `top` lowered `-.12em → -.03em` and width `.62em → .66em`, so
+  the brim now overlaps the top of the head; shifted toward the head end
+  (left `44% → 47%` facing right, `2% → 0%` facing left). The old
+  `.kitty.nap .k-hat` top override was deleted — with the hat on the body,
+  the nap squash carries it automatically.
+- **Escape Room helper cat:** same flaw, same fix. Its hat was a child of
+  `.er-kit-body` (flip only) while the bob/tilt animations run on its inner
+  `.k-body`. Hat moved onto `.k-body`, same reseating (`top -.03em`,
+  width `.66em`, left `43% / -2%`), emoji likewise wrapped in `.k-emoji`.
+- **Untouched:** plane/sled rigs still replace the cat's innerHTML, so he
+  still flies bare-headed; gift-drop and all other scenes, speeds, paths
+  and the Calm gates are unchanged. Live untouched.
+
 ### Dec 22, 2026 — Acts of Kindness set added for today's sandbox session (sandbox v20261222-1354)
 
 - **Matt's request (Dec 22, 2026):** he is running today's group from the

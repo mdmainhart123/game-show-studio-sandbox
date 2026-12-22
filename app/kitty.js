@@ -63,14 +63,19 @@ const Kitty = {
     const L = this.layer, W = innerWidth;
     const coat = this.coat();
     const cat = document.createElement('div'); cat.className = 'kitty';
-    cat.innerHTML = `<span class="k-body" style="filter:${coat.f}">🐈</span>`;
+    // the emoji sits in its own .k-emoji span so the coat filter tints the cat only —
+    // the Santa hat lives on .k-body itself and stays red whatever coat he wears
+    cat.innerHTML = `<span class="k-body"><span class="k-emoji" style="filter:${coat.f}">🐈</span></span>`;
     // 🎄 SEASON: in Winter + Christmas mode he wears his Santa hat in the ground
-    // scenes (the plane/sled rigs replace innerHTML, so he goes bare-headed up there)
+    // scenes (the plane/sled rigs replace innerHTML, so he goes bare-headed up there).
+    // The hat is a child of .k-body — the very element that bobs, tilts and squashes —
+    // so hat and head move as ONE unit (Dec 22, 2026 fix: as a child of .kitty it only
+    // shared the flip, while the head bobbed underneath it → it floated and slid).
     if (document.body.classList.contains('season-xmas')) {
       const h = document.createElement('span');
       h.className = 'k-hat'; h.innerHTML = this.HAT;
-      h.style.left = this.facesRight ? '44%' : '2%';
-      cat.appendChild(h);
+      h.style.left = this.facesRight ? '47%' : '0%';
+      cat.querySelector('.k-body').appendChild(h);
     }
     L.appendChild(cat);
     const alive = () => id === this.run && this.layer;

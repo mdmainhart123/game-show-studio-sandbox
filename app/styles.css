@@ -2373,7 +2373,8 @@ body.theme-classic .tt-card.is-lie { background: linear-gradient(160deg, #a8455a
 #kittyLayer { position: fixed; left: 0; right: 0; bottom: 0; height: 0; pointer-events: none; z-index: 10000; }
 #kittyLayer * { pointer-events: none !important; }
 .kitty { position: absolute; left: 0; bottom: 2px; font-size: clamp(36px, 6.4vh, 56px); line-height: 1; transform: translateX(var(--kx, 0px)) scaleX(var(--dir, 1)); will-change: transform; }
-.k-body { display: inline-block; transform-origin: 50% 95%; filter: drop-shadow(0 3px 3px rgba(0,0,0,.35)); }
+.k-body { position: relative; display: inline-block; transform-origin: 50% 95%; }
+.k-emoji { display: inline-block; }
 .kitty.walk .k-body { animation: kWalk .5s ease-in-out infinite; }
 .kitty.run .k-body { animation: kRun .26s ease-in-out infinite; }
 .kitty.sit .k-body { transform: scaleY(.93) translateY(2px); animation: kBreathe 2.4s ease-in-out infinite; }
@@ -2420,7 +2421,7 @@ body.theme-classic .tt-card.is-lie { background: linear-gradient(160deg, #a8455a
 /* 📱 no wandering cat on phones (it flickered in iPhone Safari); smartboard + computers keep it */
 @media (max-width: 760px), (max-height: 500px) { #kittyLayer { display: none !important; } }
 /* touch screens: no drop-shadow filter on the cat emoji (Safari can drop filters mid-animation = flicker) */
-@media (pointer: coarse) { #kittyLayer .k-body { filter: none !important; } }
+@media (pointer: coarse) { #kittyLayer .k-body, #kittyLayer .k-emoji { filter: none !important; } }
 @media print { #kittyLayer { display: none !important; } }
 /* ===== 🐈 CAT END ===== */
 
@@ -3075,7 +3076,7 @@ body.motion-calm .er-door .slab { transition-duration: 1s; }
 .er-kit.on { display: block; }
 .er-kit.hide { opacity: 0; }
 .er-kit-body { position: absolute; left: 0; bottom: 0; font-size: 54px; line-height: 1; transform: scaleX(var(--dir, 1)); }
-.er-kit-body .k-body { display: inline-block; transform-origin: 50% 95%; filter: drop-shadow(0 3px 3px rgba(0,0,0,.45)); }
+.er-kit-body .k-body { position: relative; display: inline-block; transform-origin: 50% 95%; }
 .er-kit-body.walk .k-body { animation: kWalk .5s ease-in-out infinite; }
 .er-kit-body.run .k-body { animation: kRun .26s ease-in-out infinite; }
 .er-kit-body.sit .k-body { transform: scaleY(.93) translateY(2px); animation: kBreathe 2.4s ease-in-out infinite; }
@@ -3374,11 +3375,13 @@ body.season-switch .hm-teams, body.season-switch .er-room, body.season-switch .i
 }
 
 /* 🎅 Santa hats + the gift prop (kitty.js / escape.js add these only in xmas mode) */
-.k-hat { position: absolute; top: -.12em; width: .62em; line-height: 0; pointer-events: none; transform: rotate(-8deg); }
+/* Dec 22, 2026: the hat now sits ON .k-body (see kitty.js) and is seated lower —
+   top -.03em puts the brim across the top of the head instead of hovering above it.
+   No nap override: the hat inherits the nap squash from .k-body and stays glued on. */
+.k-hat { position: absolute; top: -.03em; width: .66em; line-height: 0; pointer-events: none; transform: rotate(-8deg); }
 .k-hat svg { width: 100%; display: block; overflow: visible; filter: drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
-.kitty.nap .k-hat { top: .02em; }
 .k-gift { font-size: clamp(24px, 4.2vh, 38px); bottom: 3px; }
-.er-kit-hat { position: absolute; top: -.12em; width: .62em; line-height: 0; pointer-events: none; transform: rotate(-8deg); }
+.er-kit-hat { position: absolute; top: -.03em; width: .66em; line-height: 0; pointer-events: none; transform: rotate(-8deg); }
 .er-kit-hat svg { width: 100%; display: block; overflow: visible; filter: drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
 
 /* ---------- ❄️ WINTER (both looks; Classic is the showcase) ---------- */

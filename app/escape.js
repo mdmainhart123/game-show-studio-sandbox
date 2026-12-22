@@ -391,13 +391,15 @@ App.screens.escapePlay = (el, opts) => {
     const coat = Kitty.coat ? Kitty.coat() : Kitty.COATS[0];
     const c = document.createElement('div');
     c.className = 'er-kit'; c.setAttribute('aria-hidden', 'true');
-    c.innerHTML = `<div class="er-kit-bub"></div><div class="er-kit-body sit"><span class="k-body" style="filter:${coat.f}">🐈</span></div>`;
-    // 🎄 SEASON: in Winter + Christmas mode the helper cat wears a Santa hat too
+    c.innerHTML = `<div class="er-kit-bub"></div><div class="er-kit-body sit"><span class="k-body"><span class="k-emoji" style="filter:${coat.f}">🐈</span></span></div>`;
+    // 🎄 SEASON: in Winter + Christmas mode the helper cat wears a Santa hat too.
+    // Like the wandering cat's, the hat sits ON .k-body (the element that bobs/tilts),
+    // not on the flipping wrapper — same Dec 22, 2026 anchoring fix as kitty.js.
     if (document.body.classList.contains('season-xmas') && Kitty.HAT) {
       const h = document.createElement('span');
       h.className = 'er-kit-hat'; h.innerHTML = Kitty.HAT;
-      h.style.left = Kitty.facesRight ? '40%' : '0%';
-      $('.er-kit-body', c).appendChild(h);
+      h.style.left = Kitty.facesRight ? '43%' : '-2%';
+      $('.er-kit-body .k-body', c).appendChild(h);
     }
     root.appendChild(c);
     const body = $('.er-kit-body', c), bub = $('.er-kit-bub', c);
