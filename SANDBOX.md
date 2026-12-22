@@ -100,6 +100,39 @@ Dec 21, 2026. Sandbox-only; nothing here has touched the live repo.
 
 ## Experiments
 
+### Dec 22, 2026 — Santa hat second seating: bigger, lower, flop trailing (sandbox v20261222-1629)
+
+- **Matt's report (Dec 22, 2026, with screenshot):** after the v1509
+  anchoring fix the hat still "looks silly" — measured off his screenshot,
+  the hat was centered over the head horizontally but perched on the very
+  top of the skull like a tiny cap, and its flop hung toward the face.
+- **What changed (both hats — wandering cat `.k-hat` and Escape Room
+  `.er-kit-hat`, which share values):**
+  - **Seated like it's worn:** `top` `-.03em → .02em` and `width`
+    `.66em → .8em` (hat height `.495em → .6em`). The hat's visual center
+    drops ≈ .08em — about half the measured hat-center-to-head-center
+    gap — and the brim band now cuts across the upper head instead of
+    resting on the crown point.
+  - **Still centered:** the JS `left` offsets were recomputed so the
+    wider hat keeps the exact centers the .66em seating had — wandering
+    cat `47% → 40%` (faces right) / `0% → -7%` (faces left); helper cat
+    `43% → 36%` / `-2% → -9%`.
+  - **Flop trails backward:** the HAT svg's pom sits on its +x side, so
+    with a right-facing emoji (Matt's Windows 🐈) the unmirrored pom
+    landed over the face. The hats now carry `--hatflip` (set inline from
+    JS, `-1` when the emoji natively faces right, else `1`) and CSS
+    `transform: scaleX(var(--hatflip, 1)) rotate(-8deg)` — a true mirror
+    image, tilt included. The pom is on the tail side in `.k-body` local
+    space, and the `.kitty` travel flip turns cat + hat together, so it
+    trails behind in both travel directions. Left-facing emoji needed no
+    mirror (pom already trailed) and get `--hatflip: 1`.
+- **Poses checked:** nap (hat squashes with `.k-body`, still glued), bat
+  and groom (hat rides the head; brim stays across the upper head, the
+  face below it stays visible); nothing in the layer chain clips
+  (`overflow` untouched, hat svg still `overflow: visible`).
+- **Untouched:** scenes, speeds, paths, Calm gates, the gift-drop, and
+  the bare-headed plane/sled rigs. Live untouched.
+
 ### Dec 22, 2026 — Hot Seat: Phone a Peer now 60 seconds (sandbox v20261222-1606)
 
 - **Matt's direction (Dec 22, 2026):** "make the phone a peer 60 seconds."
