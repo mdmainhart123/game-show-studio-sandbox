@@ -100,6 +100,49 @@ Dec 21, 2026. Sandbox-only; nothing here has touched the live repo.
 
 ## Experiments
 
+### Dec 22, 2026 — Holiday Party classic-specials expansion added to the port (sandbox v20261222-1948)
+
+- **Why:** Matt's direction (Dec 22, 2026): the classic Christmas specials
+  belong in the party set — the Grinch, Rudolph, the Island of Misfit Toys,
+  Heat Miser and Snow Miser, worked in for nostalgia. This overrides the
+  earlier "no named characters" wording for these specials (song lyrics
+  stay out). The expansion shipped to live first (live v20261222-1932,
+  content id `muse-2026-12-22-holidayparty2`).
+- **What:** +12 Trivia (ord 25–36), +6 Myth or Fact?, +6 Draw It,
+  +4 Spin & Solve, +4 Would You Rather?, +3 Two Truths rounds and
+  +2 Check-In Wheel questions (Just for Fun), inserted into the pending
+  Holiday Party port before its first push — so this push carries the
+  original port and the expansion together. Sandbox content id
+  `muse-2026-12-22-sandbox-holidayparty2`. A parsed comparison against
+  live confirms the whole Holiday Party set (incl. the expansion) is
+  identical; the comparison also caught one original Holiday Party
+  check-in question missing from the port (Looking Ahead slice), now
+  added.
+- **Not a promotion candidate** — already live; this copy exists for the
+  party and feedback.
+
+### Dec 22, 2026 — Holiday Party set + Escape Room ported from live (sandbox v20261222-1717)
+
+- **Why:** Matt is running Thursday's (Dec 24) Christmas party from the
+  sandbox, so the Holiday Party content that shipped to live earlier today
+  (live v20261222-1710, content id `muse-2026-12-22-holidayparty1`) is
+  mirrored here identically. Sandbox content id
+  `muse-2026-12-22-sandbox-holidayparty1`.
+- **What:** the full §4 "Holiday Party" set — 24 Trivia, 25 Quiz Board
+  clues (Santa's Workshop · On the Menu · Deck the Halls · Winter Weather ·
+  That's a Wrap), 12 Spin & Solve, 12 Word Guess, 18 Crossword pairs,
+  15 Draw It, 11 Myth or Fact?, 6 Two Truths, 8 Would You Rather?,
+  Prompt Studio journal + holiday thank-you-letter packages, 5 Gratitude
+  Jar slips, 6 Check-In Wheel questions — plus the featured Escape Room
+  **"The Night Before Lock-In"** (🍪, code `CAKE`, an `ER_ROOMS` entry in
+  `escape.js`; pure content, no code changes).
+- **Schema note:** the sandbox `mycontent.js` keeps its banks under
+  `banks.standard` in plain `JSON.stringify` style (no internal trailing
+  commas) — the items were inserted in that format; a parsed comparison
+  against live confirms every Holiday Party item is identical.
+- **Not a promotion candidate** — already live; this copy exists for the
+  party and feedback.
+
 ### Dec 22, 2026 — Santa hat second seating REVERTED: first seating restored (sandbox v20261222-1650)
 
 - **Matt's direction (Dec 22, 2026):** the v1629 second seating "made it
