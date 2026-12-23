@@ -100,6 +100,31 @@ Dec 21, 2026. Sandbox-only; nothing here has touched the live repo.
 
 ## Experiments
 
+### Dec 23, 2026 — 💌 Kindness Cards in Prompt Studio (sandbox v20261223-1329)
+
+- **What Matt asked for:** after the Acts of Kindness session (Orly Wahba's
+  Life Vest Inside talk featured kindness cards you hand out), he wanted
+  Kindness Cards in Prompt Studio — and corrected the first spec the same
+  morning: not a prompt set, but cards the group can **fill out on the fly**.
+  "Have a card, fill it out, then add a new one keeping the old one. Kind of
+  like Whiteboard does when you add a new page."
+- **The feature:** Prompt Studio gains a third tab, **💝 Kindness Cards**. One
+  card on screen, two fields — **This card is for…** and **The kind words on
+  the card…** — typed in live. The stack mirrors Whiteboard's pages: ＋ New
+  card inserts a blank after the current one and moves to it (earlier cards
+  stay intact), ◀ ▶ flip with a "Card X of N" pager, ✕ Delete asks first when
+  the card has writing, ←/→ flip cards (guarded against typing), and the
+  stack lives in module state so cards survive trips to other screens within
+  the session (not saved across reloads — same as Whiteboard).
+- **Starters, kept small:** four chips suggest a recipient (Someone having a
+  hard day · A coworker who helped you · Someone new · A stranger in line)
+  and fill the For field. A prompt-only package version was built locally
+  first and superseded before ever pushing — never shipped anywhere; only
+  these four recipients survive, as the chips.
+- **Files:** new `app/kindness.js` (stack logic + mount); `app/prompts.js`
+  gains the `cards` kind (third tab, delegated mount, cleanup); one labeled
+  💌 block in `app/styles.css`. Content id unchanged — code feature.
+
 ### Dec 22, 2026 — Companion Picker, soft snow, Santa hat re-seating #3 (sandbox v20261222-2005)
 
 - **🎭 Companion Picker (Matt's idea, Dec 22, 2026):** the classic
