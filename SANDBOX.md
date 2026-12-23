@@ -100,6 +100,37 @@ Dec 21, 2026. Sandbox-only; nothing here has touched the live repo.
 
 ## Experiments
 
+### Dec 23, 2026 — 💌 Kindness Cards get real pen ink (sandbox v20261223-1346)
+
+- **What Matt reported:** from the smartboard, mid-session — "The pen doesn't
+  work when writing them." Root cause: the kind-words area shipped as a plain
+  `<textarea>`, and a smartboard stylus can't handwrite into a text field.
+  There was no pointer bug on top of that — the canvas that should have taken
+  the pen simply didn't exist yet; the card had no ink surface at all.
+- **The fix:** the kind-words area is now a **pen-writable canvas** built on
+  the Whiteboard's own ink engine (the Dec 20 pen-lag tech): strokes stored
+  per card in 0..1 card coordinates as `{color, size, pts}`, coalesced
+  pointer events, cached canvas rect, frame-batched midpoint-quadratic
+  rendering. Friendly blue pen ink (#2b50c8) on faint ruled card lines.
+  **Per-card ink:** handwriting belongs to its card — write on card 1, ＋ New
+  card, write on card 2, flip back and card 1's strokes are there stroke for
+  stroke. Ink lives in module state with the stack (session only, not across
+  reloads — same as Whiteboard pages).
+- **Pen / Type toggle:** ✍️ Pen is the primary mode; ⌨️ Type restores the
+  original textarea (both contents are kept per card — toggling loses
+  nothing). "This card is for…" stays a text field in both modes and the
+  starter chips still fill it. **🧽 Clear ink** rubs out the current card's
+  handwriting (asks first, same spirit as Delete; the typed words and the
+  For field stay). Delete's has-writing check and its confirm now count ink
+  too. The canvas itself takes the pointer events — no overlay above it —
+  with `touch-action: none` so strokes never scroll the page.
+- **Files:** `app/kindness.js` (ink engine `KCInk` + mount rework),
+  `app/styles.css` (ink surface, mode toggle, clear bar in the 💌 block).
+  Verified by a Node harness driving the shipped handlers with simulated pen
+  strokes: 15/15 (per-card stroke isolation, coalesced samples, redraw
+  fidelity on navigation, clear/delete behaviour, cleanup). Content id
+  unchanged — code feature.
+
 ### Dec 23, 2026 — 💌 Kindness Cards in Prompt Studio (sandbox v20261223-1329)
 
 - **What Matt asked for:** after the Acts of Kindness session (Orly Wahba's
