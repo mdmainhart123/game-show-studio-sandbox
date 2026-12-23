@@ -100,6 +100,33 @@ Dec 21, 2026. Sandbox-only; nothing here has touched the live repo.
 
 ## Experiments
 
+### Dec 23, 2026 — 🐛 Prompt Studio blank on return visit with Kindness Cards saved (sandbox v20261223-1359)
+
+- **What Matt reported:** from the smartboard, mid-session — the Kindness
+  Cards "don't show up / it's blank." The whole Prompt Studio screen was
+  empty, not just the cards pane.
+- **Root cause:** `prompts.js` built its prompt pools only for `letters` and
+  `journal`, but the screen's entry point called `pick()` unconditionally.
+  Once a visit to the 💝 Kindness Cards tab had saved `psKind: 'cards'`,
+  every later entry to Prompt Studio ran `pick()` with `kind = 'cards'`,
+  and `cats()` spread `CATS['cards']` — `undefined` — throwing
+  `TypeError: CATS[kind] is not iterable`. `App.show()` clears `#screen`
+  before calling the screen and doesn't catch, so the throw left a fully
+  blank screen. First visits worked (default kind is `letters`; clicking
+  the tab was guarded), which is why the Node harness — it never re-entered
+  the screen with `psKind='cards'` persisted — passed 15/15 while the real
+  board failed. Reproduced faithfully in jsdom with the real files before
+  fixing: return visit threw, screen HTML length 0.
+- **The fix:** guard the entry `pick()` with `if (kind !== 'cards')` — the
+  same guard both tab handlers already used — and add the same guard to the
+  saved-category validation line above it. Two lines in `app/prompts.js`;
+  nothing else changed. Re-ran the jsdom reproduction after the fix:
+  letters visit, tab click, and return-as-cards visit all render, cards
+  included.
+- **Files:** `app/prompts.js` (fix), `app/core.js` + `app/index.html`
+  (version stamps), `GUIDE.md` + this entry (paperwork). Content id
+  unchanged.
+
 ### Dec 23, 2026 — 💌 Kindness Cards get real pen ink (sandbox v20261223-1346)
 
 - **What Matt reported:** from the smartboard, mid-session — "The pen doesn't

@@ -26,7 +26,7 @@ App.screens.prompts = (el) => {
   }
   buildCats();
   const cats = () => [...CATS[kind]].sort((a, b) => a.name.localeCompare(b.name));
-  if (cat !== 'any' && !cats().some(c => c.id === cat)) cat = 'any';
+  if (kind !== 'cards' && cat !== 'any' && !cats().some(c => c.id === cat)) cat = 'any';
   const catOf = p => cats().find(c => c.prompts.includes(p)) || cats()[0];
   function pool() { return cat === 'any' ? cats().filter(c => !c.solo).flatMap(c => c.prompts) : (cats().find(c => c.id === cat) || cats()[0]).prompts; }
   function pick() {
@@ -256,7 +256,11 @@ App.screens.prompts = (el) => {
       <div class="pk-foot">You’ve got this! 🌟</div>`, 'pk-ws');
   }
 
-  pick(); draw();
+  // cards mode has no prompt pool to pick from (CATS only holds letters/journal) —
+  // pick() unguarded here threw on any return visit with psKind='cards' saved,
+  // leaving the whole Prompt Studio screen blank (Dec 23, 2026, Matt's board).
+  if (kind !== 'cards') pick();
+  draw();
   return () => { if (kcCleanup) { kcCleanup(); kcCleanup = null; } clearInterval(timerId); clearTimeout(spinT); document.removeEventListener('click', closeMenus); document.removeEventListener('keydown', onKey); };
 };
 
