@@ -100,6 +100,35 @@ Dec 21, 2026. Sandbox-only; nothing here has touched the live repo.
 
 ## Experiments
 
+### Dec 24, 2026 — 🎄 Christmas Encore set ported for today's party (sandbox v20261224-1210)
+
+- **Why:** the group played through the existing Christmas questions on
+  Dec 23 at their request, so for the Dec 24 party Matt wanted every game
+  fresh. A brand-new **Christmas Encore** topic was built and shipped to
+  live this morning (live v20261224-1207, content id
+  `muse-2026-12-24-encore1`), then ported here identically — same items,
+  same ids — because the party runs from the sandbox.
+- **What:** full §4 set — 24 Trivia (`lvl`/`ord` 1–24), 25 Quiz Board clues
+  in 5 new categories (Sweet Tooth · Reindeer Games · Home for the
+  Holidays · Cozy Corner · December Days), 12 Spin & Solve, 12 Word Guess,
+  18 Crossword pairs, 15 Draw It (4 banned each), 11 Myth or Fact?
+  (5 facts / 6 myths), 6 Two Truths rounds, 8 Would You Rather?,
+  5 Gratitude Jar slips, 4 Check-In Wheel questions (A Win, Just for Fun,
+  Connection, Grateful). Prompt Studio skipped (party day; the Kindness
+  Cards tab covers it). Sandbox content id
+  `muse-2026-12-24-sandbox-encore1`.
+- **Dedupe:** the set was deduped against the ENTIRE bank before shipping
+  (normalized exact match + token-similarity pass against every seasonal
+  set + same-answer checks); 13 first-choice collisions were swapped out
+  pre-ship and the final gate read 0 exact / 0 near-dup / 0 banned.
+- **Port verification:** a parsed comparison (canonical JSON, per game)
+  shows every Christmas Encore item identical to live. A post-insertion
+  hole scan caught one array elision per bank at the insertion seam (the
+  sandbox source's last items carry trailing commas; the inserter's
+  leading comma doubled them) — all six seams repaired and the scan
+  re-run clean before pushing. Fact-check:
+  `~/workspace/game-show-studio-audit/fact-check-christmas-encore.md`.
+
 ### Dec 23, 2026 — 🐛 Prompt Studio blank on return visit with Kindness Cards saved (sandbox v20261223-1359)
 
 - **What Matt reported:** from the smartboard, mid-session — the Kindness
