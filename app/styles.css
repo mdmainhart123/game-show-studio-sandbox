@@ -3614,8 +3614,19 @@ body.motion-calm .topbar::before { animation: none !important; }
    small header row with the pager on its right, the for-field on one slim
    row, small idea chips, and a compact segmented Pen/Type toggle sharing
    the words-label row. Clear ink moved out of the card into the bottom
-   bar. Layout only — every control keeps its id and behaviour. */
-.setup.ps:has(> #kcMount) { height: 100%; }
+   bar. Layout only — every control keeps its id and behaviour.
+   🧱 CONTAINMENT FIX (Dec 26, 2026, later — Matt's iPhone screenshot):
+   height: 100% on the setup was a FIXED height. On a short portrait phone
+   the card's rows (44px tap floors, three rows of chips, the ink area's
+   190px minimum) add up to more than that fixed height, and a flex column
+   keeps its height — so the words row and the ink area spilled out of the
+   white panel and landed on the bottom bar. The setup is now min-height:
+   100% (margin-bottom: 0 so the fit is exact): the chain still fills the
+   screen when the content is short (smartboard), but when the rows need
+   more room the setup GROWS and #screen scrolls — rows can never overlap.
+   The ink area / textarea floor drops 190px → 150px so the canvas flexes
+   further before the page needs to scroll. */
+.setup.ps:has(> #kcMount) { min-height: 100%; margin-bottom: 0; }
 #kcMount { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .kc-card { position: relative; background: #fffdf5; color: #2b2b2b; border-radius: 22px; padding: clamp(12px, 2vh, 20px) clamp(14px, 2.6vw, 34px); box-shadow: 0 10px 0 rgba(0,0,0,.2), 0 20px 40px rgba(0,0,0,.3); text-align: left; display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; }
 .kc-card.kc-flip { animation: psFlip .45s ease-out; }
@@ -3628,7 +3639,7 @@ body.motion-calm .topbar::before { animation: none !important; }
 .kc-flabel { font-weight: 700; font-size: clamp(13px, 1.9vh, 16px); margin-top: 2px; }
 .kc-forrow .kc-flabel { margin-top: 0; white-space: nowrap; }
 .kc-to { flex: 1; min-width: 0; width: auto; box-sizing: border-box; font-size: clamp(15px, 2.2vh, 19px); padding: 8px 12px; }
-.kc-words { width: 100%; box-sizing: border-box; font-size: clamp(16px, 2.4vh, 21px); padding: 12px 14px; line-height: 1.45; flex: 1; min-height: 190px; resize: none; }
+.kc-card .kc-words { width: 100%; box-sizing: border-box; font-size: clamp(16px, 2.4vh, 21px); padding: 12px 14px; line-height: 1.45; flex: 1; min-height: 150px; resize: none; }
 .kc-words-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 0; }
 .kc-words-head .kc-flabel { margin-top: 0; }
 .kc-modes { display: inline-flex; gap: 0; }
@@ -3636,7 +3647,7 @@ body.motion-calm .topbar::before { animation: none !important; }
 .kc-mode:first-child { border-radius: 999px 0 0 999px; margin-left: 0; }
 .kc-mode:last-child { border-radius: 0 999px 999px 0; }
 .kc-mode.on { background: #2b50c8; border-color: #2b50c8; color: #fff; position: relative; z-index: 1; }
-.kc-inkwrap { position: relative; flex: 1; min-height: 190px; border: 2px solid rgba(0,0,0,.14); border-radius: 12px; background: #fffef9 repeating-linear-gradient(to bottom, transparent 0, transparent 33px, rgba(43,80,200,.14) 33px, rgba(43,80,200,.14) 34px); overflow: hidden; }
+.kc-inkwrap { position: relative; flex: 1; min-height: 150px; border: 2px solid rgba(0,0,0,.14); border-radius: 12px; background: #fffef9 repeating-linear-gradient(to bottom, transparent 0, transparent 33px, rgba(43,80,200,.14) 33px, rgba(43,80,200,.14) 34px); overflow: hidden; }
 .kc-inkwrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; display: block; }
 .kc-inkhint { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; color: rgba(43,43,43,.38); font-size: clamp(16px, 2.4vh, 22px); font-weight: 600; }
 .kc-inkbar { display: inline-flex; }

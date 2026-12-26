@@ -99,6 +99,63 @@ Dec 21, 2026. Sandbox-only; nothing here has touched the live repo.
 
 ## Experiments
 
+### Dec 26, 2026 — 🧱 Kindness Cards containment fix: the card panel now contains its rows on phone portrait (sandbox v20261226-2137)
+
+- **Why:** Matt's iPhone screenshot of staging (390×844, Prompt Studio →
+  Kindness Cards): the white card panel ended after the idea chips, the
+  "The kind words on the card…" label spilled half-clipped below the
+  panel's edge, the Pen/Type toggle floated outside the panel, and the
+  Clear ink / Delete buttons showed ghosted through the writing canvas.
+  CSS only — no behaviour, content or id changes. Content id unchanged.
+  Live untouched (read-only check below).
+- **Root cause:** the Dec 26 declutter put Prompt Studio's cards mode on
+  a FIXED-height flex chain — `.setup.ps:has(> #kcMount) { height: 100% }`
+  → `#kcMount` flex:1 → `.kc-card` flex:1. A flex column keeps its
+  height, so when the card's rows (the scrub's 44px tap floors, three
+  wrapped rows of idea chips on a narrow phone, the ink area's 190px
+  minimum) add up to more than the fixed height, the later rows don't
+  push the panel taller — they paint outside its background, on top of
+  the bottom bar that follows the card. The smartboard has height to
+  spare, so it only broke on a short portrait phone; jsdom has no layout
+  engine, so the harness could not see it.
+- **The fix** (all inside the labeled `💌 KINDNESS CARDS` block in
+  `styles.css`):
+  - `.setup.ps:has(> #kcMount)`: `height: 100%` → `min-height: 100%`
+    (+ `margin-bottom: 0`). The chain still fills the screen when the
+    content is short, but when the rows need more room the setup GROWS
+    and `#screen` (overflow: auto) scrolls. Scrolling is acceptable;
+    overlap is not.
+  - Ink area floor 190px → **150px** (`.kc-inkwrap`), and the Type-mode
+    textarea gets the same floor (`.kc-card .kc-words` — the extra
+    specificity also lifts it above the scrub's generic 44px
+    `textarea.input` floor, which had silently capped it).
+  - Nothing else moved: every row was already in normal flow inside the
+    card; the only absolutely-positioned elements are the canvas and its
+    hint INSIDE the ink wrapper (the writing surface itself). The bottom
+    bar is an in-flow sibling after the card and can no longer be slid
+    under it.
+- **Honest canvas share** (analytic estimates from the shipped CSS
+  values — no layout engine exists in this environment): ≈**47%** of
+  the card height at 390×844 and ≈**49%** at 1586×721. These supersede
+  the ≈57%/≈61% figures quoted for v20261226-2100, which under-counted
+  the scrub's tap floors and the three chip rows on a phone. Containment
+  won over the old 55–60% target; on portrait the canvas is still by far
+  the largest single element, and the page scrolls rather than squeezes.
+- **Live check (read-only):** live's Kindness Cards CSS has no
+  fixed-height chain — its card is natural-height and the ink area is a
+  fixed `clamp(260px, 46vh, 560px)`, so live's panel always contains its
+  rows and the page simply scrolls. **Live does not have this bug.**
+- **Verified:** structural jsdom harness (computed styles + DOM order,
+  since jsdom can't lay out): all four viewports (390×844, 844×390,
+  768×1024, 1586×721), fresh visits — setup `min-height: 100%` / height
+  auto, flex chain min-heights 0, every row in flow inside the card,
+  ink area flex:1 with the 150px floor, bar in flow after the card,
+  Pen/Type flip, ＋ New card / pager, Letters + Journal tabs — plus a
+  return visit at 390×844 with `psKind: 'cards'` persisted opening
+  straight onto the cards. Zero page errors everywhere. What remains
+  unverifiable without a real screen: actual pixel layout — Matt's
+  phone is the verdict, as usual.
+
 ### Dec 26, 2026 — 🧹 UI scrub + mobile pass, and one prompt reword (sandbox v20261226-2118)
 
 - **Why:** Matt: the Studio "is posted live in so many places and we're
