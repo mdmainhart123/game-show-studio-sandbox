@@ -21,7 +21,7 @@ App.screens.prompts = (el) => {
         if (m) x.prompts.forEach(p => { if (!m.prompts.includes(p)) m.prompts.push(p); });
         else base.push({ id: 'my-' + norm(x.name).replace(/ /g, '-'), icon: x.icon || '⭐', name: x.name, greet: x.greet || 'Dear ________,', prompts: [...x.prompts], mine: true });
       });
-      CATS[k] = base.filter(c => c.prompts.length);
+      CATS[k] = base.filter(c => c.prompts.length && !c.parked);   // 🅿️ parked sets (activities-data.js) stay stored but unoffered — restore = remove the flag
     }
   }
   buildCats();

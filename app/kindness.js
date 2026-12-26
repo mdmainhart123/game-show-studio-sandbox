@@ -126,9 +126,18 @@ window.KindnessCards = {
   mount(mountEl) {
     mountEl.innerHTML = `
       <div class="kc-card" id="kcCard">
-        <div class="kc-label">💌 Kindness Card</div>
-        <label class="kc-flabel" for="kcTo">This card is for…</label>
-        <input class="input kc-to" id="kcTo" type="text" autocomplete="off" placeholder="Who would you hand this card to?">
+        <div class="kc-head">
+          <span class="kc-label">💌 Kindness Card</span>
+          <span class="kc-pager">
+            <button class="btn ghost sm kc-pgbtn" id="kcPrev" title="Previous card" aria-label="Previous card">◀</button>
+            <span class="kc-pg" id="kcPg"></span>
+            <button class="btn ghost sm kc-pgbtn" id="kcNext" title="Next card" aria-label="Next card">▶</button>
+          </span>
+        </div>
+        <div class="kc-forrow">
+          <label class="kc-flabel" for="kcTo">This card is for…</label>
+          <input class="input kc-to" id="kcTo" type="text" autocomplete="off" placeholder="Who would you hand this card to?">
+        </div>
         <div class="kc-ideas"><span class="kc-ideas-label">Need an idea?</span>${KC_IDEAS.map(t => `<button class="kc-chip" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
         <div class="kc-words-head">
           <span class="kc-flabel" id="kcWordsLabel">The kind words on the card…</span>
@@ -142,18 +151,15 @@ window.KindnessCards = {
           <div class="kc-inkhint" id="kcInkHint">✍️ Write here with the pen…</div>
         </div>
         <textarea class="input kc-words" id="kcWords" rows="4" placeholder="Write the kind words you would say as you hand it over…" hidden></textarea>
-        <div class="kc-inkbar" id="kcInkBar">
-          <button class="btn ghost sm" id="kcClearInk" title="Rub out the handwriting on this card">🧽 Clear ink</button>
-        </div>
       </div>
       <div class="kc-bar">
-        <div class="kc-pager">
-          <button class="btn ghost" id="kcPrev" title="Previous card" aria-label="Previous card">◀</button>
-          <span class="kc-pg" id="kcPg"></span>
-          <button class="btn ghost" id="kcNext" title="Next card" aria-label="Next card">▶</button>
-        </div>
         <button class="btn pink" id="kcAdd" title="Add a new blank card — this one stays in the stack">＋ New card</button>
-        <button class="btn ghost" id="kcDel" title="Remove this card">✕ Delete this card</button>
+        <span class="kc-bar-right">
+          <span class="kc-inkbar" id="kcInkBar">
+            <button class="btn ghost sm" id="kcClearInk" title="Rub out the handwriting on this card">🧽 Clear ink</button>
+          </span>
+          <button class="btn ghost" id="kcDel" title="Remove this card">✕ Delete this card</button>
+        </span>
       </div>`;
     const cardEl = $('#kcCard', mountEl), toEl = $('#kcTo', mountEl), wordsEl = $('#kcWords', mountEl);
     const wrapEl = $('#kcInkWrap', mountEl), cvEl = $('#kcCanvas', mountEl), hintEl = $('#kcInkHint', mountEl);

@@ -1,24 +1,29 @@
 // ❄ Gentle falling snow (Settings → Every game → Falling snow). A see-through layer on top of the
 // whole app that never blocks a click. Few, slow, soft flakes so it never gets in the way of reading.
 //
-// 🎄 SEASON SOFT SNOW (Dec 22, 2026 — Matt's smartboard photo: the boosted winter snowfall
+// ❄️ SEASON SOFT SNOW (Dec 22, 2026 — Matt's smartboard photo: the boosted winter snowfall
 // plastered the Escape Room with a dense, even field of small hard dots that read as
-// static/starfield noise over the room art). When Season sets Snow.boost (Winter /
-// Winter + Christmas), start() now builds SOFT snow instead:
-//   • about a third as many flakes (cap 48, area ÷ 34000 — was cap 150, area ÷ 11000);
-//   • two depth layers — far flakes (58%: r .9–2.2, opacity .10–.25, slow) and near
-//     flakes (42%: r 2.2–4.8, opacity .28–.50) — was one uniform layer at opacity .45–.90;
+// static/starfield noise over the room art). When Season sets Snow.boost (Winter),
+// start() now builds SOFT snow instead:
+//   • two depth layers — far flakes (58%: r .9–2.2, opacity .15–.30, slow) and near
+//     flakes (42%: r 2.2–4.8, opacity .35–.60) — was one uniform layer at opacity .45–.90;
 //   • flakes are pre-rendered radial-gradient sprites (soft edges) drawn with drawImage
 //     — no per-frame shadowBlur, and far fewer animated elements on the smartboard;
 //   • a position-based opacity falloff (zone) keeps the centre of the play area
-//     noticeably thinner — full strength only near the top and the side edges;
+//     a little thinner — full strength only near the top and the side edges;
 //   • every flake always falls and sways, with varied speeds and sway amplitudes,
 //     so nothing ever sits still like a star.
+// PREVALENCE (Dec 26, 2026 — Matt: the Dec 22 softening overshot; the snow read
+// too weak on his smartboard, "more prevalent" but NOT back to the old field):
+// count is now min(64, area ÷ 19000) ≈ 60 flakes at 1586×721 (Dec 22: min(48,
+// area ÷ 34000) ≈ 34; the pre-fix field was cap 150, area ÷ 11000 ≈ 104), the
+// layer opacities above were lifted, and the centre-thinning floor rose from
+// .25× to .45×. Sprites, depth layers and drift/sway are unchanged.
 // With boost off (seasonal theme Off / Cozy Cats — snow from Matt's own Falling snow
 // setting) the flakes are the ORIGINAL ones below, parameter for parameter, so that
 // behaviour is exactly as it was before the seasonal system existed.
 const Snow = {
-  cv: null, raf: 0, flakes: [], boost: false, // 🎄 SEASON: Season sets boost for a richer winter snowfall
+  cv: null, raf: 0, flakes: [], boost: false, // ❄️ SEASON: Season sets boost for a richer winter snowfall
   soft: false, sprites: [], // soft = the boost treatment, captured at start() so a mid-session mode change can't mix flake styles
   set(on) { on ? this.start() : this.stop(); },
   // Soft flake sprites: white core fading to a transparent edge, rendered once at
@@ -46,7 +51,7 @@ const Snow = {
     this.soft = this.boost;
     if (this.soft) this.makeSprites();
     const n = Math.round(this.soft
-      ? Math.min(48, innerWidth * innerHeight / 34000)   // 🎄 soft snow: ~⅓ of the old boosted count
+      ? Math.min(64, innerWidth * innerHeight / 19000)   // ❄️ soft snow: ≈60 flakes at 1586×721 (Dec 26 prevalence bump)
       : Math.min(90, innerWidth * innerHeight / 16000)); // original Falling-snow count, untouched
     const mk = (y) => {
       if (!this.soft) return { x: Math.random() * innerWidth, y: y ?? Math.random() * innerHeight, r: 1.2 + Math.random() * 2.8,
@@ -56,22 +61,23 @@ const Snow = {
       return { x: Math.random() * innerWidth, y: y ?? Math.random() * innerHeight, r,
         vy: near ? 0.55 + Math.random() * 0.6 : 0.25 + Math.random() * 0.3,
         sway: Math.random() * Math.PI * 2, sw: 0.006 + Math.random() * 0.014, amp: 0.2 + Math.random() * 0.5,
-        a: near ? 0.28 + Math.random() * 0.22 : 0.10 + Math.random() * 0.15,
+        a: near ? 0.35 + Math.random() * 0.25 : 0.15 + Math.random() * 0.15,
         sp: near ? (r < 3.4 ? 1 : 2) : (r < 1.5 ? 0 : 1) };
     };
     this.flakes = Array.from({ length: n }, () => mk());
-    // 🎄 soft-snow readability falloff: full strength at the top and side edges,
-    // ~.25–.5 over the centre of the play area where the game lives.
+    // ❄️ soft-snow readability falloff: full strength at the top and side edges,
+    // floor .45 over the centre of the play area where the game lives
+    // (Dec 26, 2026: floor raised from .25 — prevalence bump, see header).
     const zone = (x, y) => {
       const cx = Math.abs(x / innerWidth - .5) * 2; // 0 at centre → 1 at the side edges
       const top = 1 - y / innerHeight;              // 1 at the top → 0 at the bottom
       const m = Math.max(cx, top);
-      return .25 + .75 * m * m;
+      return .45 + .55 * m * m;
     };
     let last = performance.now();
     const tick = (t) => {
       const dt = Math.min(3, (t - last) / 16.7); last = t;
-      // 🎄 SEASON / ✨ Calm motion: in a winter theme, snow settles to a near-static
+      // ❄️ SEASON / ✨ Calm motion: in a winter theme, snow settles to a near-static
       // drift (the OS reduce-motion setting reaches here via App.calm() → body.motion-calm).
       // Gated on season-winter so that with the seasonal theme Off, snow behaves
       // exactly as it did before the seasonal system existed.

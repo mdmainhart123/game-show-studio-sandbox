@@ -2445,77 +2445,44 @@ body.theme-classic .tt-card.is-lie { background: linear-gradient(160deg, #a8455a
 .kitty.fly .k-body { position: absolute; left: .5em; bottom: .78em; transform: translateX(-50%); font-size: .82em; }
 .kitty.fly .k-rig svg { animation: kBob 1.8s ease-in-out infinite; }
 .kitty.sled .k-body { position: absolute; left: .1em; bottom: .48em; transform: translateX(-50%); font-size: .82em; }
+.kitty.sled { transform: translateX(var(--kx, 0px)) scaleX(var(--dir, 1)) rotate(3.5deg); }   /* slight downhill tilt (Dec 26, 2026): baked into the travel transform, so it mirrors with the direction of travel */
 .kitty.sled .k-rig svg { animation: kBobS .8s ease-in-out infinite; }
 .k-propeller { transform-box: fill-box; transform-origin: center; animation: kSpin .28s linear infinite; }
 @keyframes kBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 @keyframes kBobS { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
 @keyframes kSpin { to { transform: rotate(360deg); } }
-/* 🧝 elf chase prop (generic festive elf, inline SVG) */
-.k-elf { width: clamp(30px, 5vh, 44px); bottom: 2px; }
-.k-elf svg { width: 100%; display: block; overflow: visible; animation: kElfBob .34s ease-in-out infinite; }
-@keyframes kElfBob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-3px) rotate(2deg); } }
+/* ❄️ winter chase props + rides (Dec 26, 2026, kitty.js) */
+.k-snowball { width: clamp(26px, 4.6vh, 40px); bottom: 2px; }
+.k-snowball svg { width: 100%; display: block; overflow: visible; }
+.k-flake { font-size: clamp(26px, 4.8vh, 42px); bottom: clamp(48px, 9.5vh, 82px); animation: kFlutter 1.7s ease-in-out infinite; }
+.k-bird { width: clamp(32px, 5.4vh, 48px); bottom: clamp(44px, 8.5vh, 74px); }
+.k-bird svg { width: 100%; display: block; overflow: visible; animation: kBirdBob .38s ease-in-out infinite; }
+@keyframes kBirdBob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-4px) rotate(2deg); } }
+.k-scarf { width: clamp(42px, 7.4vh, 60px); bottom: clamp(30px, 6vh, 52px); }
+.k-scarf svg { width: 100%; display: block; overflow: visible; animation: kScarfWave 1.1s ease-in-out infinite; }
+@keyframes kScarfWave { 0%, 100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(3deg) translateY(-3px); } }
+/* Calm motion: a chased prop fades in/out instead of flying (kitty.js adds .k-calmfade) */
+.k-calmfade { opacity: 0; transition: opacity .5s ease; }
+/* the winter rides: the cat seated on each rig, gentle bob like the sled */
+.kitty.tube .k-body { position: absolute; left: 0; bottom: .46em; transform: translateX(-50%); font-size: .8em; }
+.kitty.ski .k-body { position: absolute; left: .05em; bottom: .3em; transform: translateX(-50%); font-size: .82em; }
+.kitty.board .k-body { position: absolute; left: .05em; bottom: .28em; transform: translateX(-50%); font-size: .82em; }
+.kitty.skate .k-body { position: absolute; left: .05em; bottom: .3em; transform: translateX(-50%); font-size: .82em; }
+.kitty.penguin .k-body { position: absolute; left: 0; bottom: 1.48em; transform: translateX(-50%); font-size: .82em; }
+.kitty.tube .k-rig svg, .kitty.ski .k-rig svg, .kitty.board .k-rig svg, .kitty.skate .k-rig svg { animation: kBobS .9s ease-in-out infinite; }
+.kitty.penguin .k-rig svg { animation: kWaddle .55s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+@keyframes kWaddle { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+/* Calm / reduced motion: ride bobs and prop flourishes settle */
+body.motion-calm .kitty .k-rig svg, body.motion-calm .k-flake, body.motion-calm .k-bird svg, body.motion-calm .k-scarf svg { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .kitty .k-rig svg, .k-flake, .k-bird svg, .k-scarf svg { animation: none !important; }
+}
 /* 📱 no wandering cat on phones (it flickered in iPhone Safari); smartboard + computers keep it */
 @media (max-width: 760px), (max-height: 500px) { #kittyLayer { display: none !important; } }
 /* touch screens: no drop-shadow filter on the cat emoji (Safari can drop filters mid-animation = flicker) */
 @media (pointer: coarse) { #kittyLayer .k-body, #kittyLayer .k-emoji { filter: none !important; } }
 @media print { #kittyLayer { display: none !important; } }
 /* ===== 🐈 CAT END ===== */
-
-/* ===== 🎭 COMPANIONS START — character companions (companion.js), Winter + Christmas only.
-   Every rule here keys off the comp-<id> / face-l / face-r classes that kitty.js and
-   escape.js add ONLY when a character companion is performing; with the Cat picked
-   none of these classes ever appear and the app is exactly as it was. ===== */
-/* shared bits (scoped to .k-body so the wandering companion AND the Escape Room
-   helper — whose body lives in .er-kit-body — render identically) */
-.k-body .k-nose { position: absolute; top: .26em; width: .17em; height: .17em; border-radius: 50%; background: #ff2d20; pointer-events: none;
-  box-shadow: 0 0 .16em .05em rgba(255,45,32,.9), 0 0 .45em .18em rgba(255,70,50,.45); animation: kNose 2.2s ease-in-out infinite; }
-.face-l .k-body .k-nose { left: .02em; }
-.face-r .k-body .k-nose { right: .02em; }
-@keyframes kNose { 0%, 100% { box-shadow: 0 0 .16em .05em rgba(255,45,32,.9), 0 0 .45em .18em rgba(255,70,50,.45); } 50% { box-shadow: 0 0 .22em .08em rgba(255,45,32,1), 0 0 .6em .26em rgba(255,70,50,.6); } }
-.nose-lit .k-body .k-nose { animation-duration: .65s; background: #ff5040; }
-.k-fogglow { width: clamp(110px, 18vh, 170px); height: clamp(110px, 18vh, 170px); border-radius: 50%; bottom: clamp(0px, 1vh, 10px);
-  background: radial-gradient(circle, rgba(255,96,66,.55), rgba(255,96,66,0) 65%); animation: kGlowPulse 1.05s ease-in-out infinite alternate; }
-@keyframes kGlowPulse { from { transform: scale(.92); opacity: .75; } to { transform: scale(1.08); opacity: 1; } }
-/* 💚 the Grinch: inline-SVG figure + the sack he carries */
-.k-body .k-svg { display: inline-block; width: .86em; line-height: 0; }
-.k-body .k-svg svg { width: 100%; display: block; overflow: visible; }
-.k-body .k-sack { position: absolute; left: -.3em; bottom: -.02em; width: .52em; line-height: 0; pointer-events: none; }
-.k-body .k-sack svg { width: 100%; display: block; overflow: visible; }
-.k-bauble { width: clamp(17px, 3.2vh, 25px); height: clamp(17px, 3.2vh, 25px); border-radius: 50%; bottom: clamp(20px, 3.6vh, 30px);
-  background: radial-gradient(circle at 35% 30%, #ff9d94, #d21f14 72%); box-shadow: 0 0 12px rgba(255,60,40,.55), inset 0 -3px 6px rgba(0,0,0,.25); }
-/* 🔥❄️ the Misers: warm / icy glows and Heat Miser's flame hair */
-.kitty.comp-heat .k-emoji, .er-kit-body.comp-heat .k-emoji { filter: drop-shadow(0 0 .2em rgba(255,110,20,.95)) drop-shadow(0 0 .5em rgba(255,60,0,.5)); }
-.kitty.comp-snow .k-emoji, .er-kit-body.comp-snow .k-emoji { filter: drop-shadow(0 0 .2em rgba(120,200,255,.95)) drop-shadow(0 0 .5em rgba(80,160,255,.45)); }
-.k-body .k-flames { position: absolute; left: 50%; top: -.36em; transform: translateX(-50%); font-size: .52em; pointer-events: none; animation: kFlame .45s ease-in-out infinite alternate; }
-@keyframes kFlame { from { transform: translateX(-50%) scale(1) rotate(-5deg); } to { transform: translateX(-50%) scale(1.18) rotate(5deg); } }
-.k-drip { font-size: clamp(14px, 2.6vh, 20px); bottom: clamp(16px, 3vh, 24px); animation: kDrip 1.05s ease-in forwards; }
-@keyframes kDrip { 0% { transform: translateY(-12px); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(8px); opacity: 0; } }
-.k-puddle { width: clamp(32px, 5.4vh, 48px); height: clamp(8px, 1.5vh, 12px); border-radius: 50%; bottom: 1px;
-  background: radial-gradient(ellipse, rgba(96,174,255,.8), rgba(96,174,255,.12)); transform: scale(.35); opacity: 0; transition: transform 1.2s ease, opacity 1.2s ease; }
-.k-puddle.on { transform: scale(1); opacity: 1; }
-.k-frost { font-size: clamp(14px, 2.8vh, 22px); bottom: clamp(30px, 5.4vh, 46px); animation: kFloat 2.4s ease-out forwards; }
-/* 📦 Charlie in the Box: the head lives inside the box and POPS out on a spring */
-.k-body .k-charlie { position: relative; display: inline-block; }
-.k-body .k-ch-box { display: inline-block; }
-.k-body .k-ch-head { position: absolute; left: 50%; bottom: .52em; font-size: .62em; line-height: 1; z-index: 1; pointer-events: none;
-  transform-origin: 50% 100%; animation: kPop 3.6s ease-in-out infinite; }
-@keyframes kPop { 0% { transform: translateX(-50%) translateY(.34em) scaleY(.25); opacity: 0; }
-  7% { transform: translateX(-50%) translateY(-.04em) scaleY(1.14); opacity: 1; }
-  13% { transform: translateX(-50%) translateY(0) scaleY(.94); opacity: 1; }
-  19%, 76% { transform: translateX(-50%) translateY(0) scaleY(1); opacity: 1; }
-  88%, 100% { transform: translateX(-50%) translateY(.34em) scaleY(.25); opacity: 0; } }
-.kitty.duck .k-ch-head { animation: none !important; transform: translateX(-50%) translateY(.34em) scaleY(.25); opacity: 0; }
-/* 🔥❄️ the duel: guest Miser actors ride the .kitty rules; shots + burst are props */
-.k-shot { font-size: clamp(20px, 3.6vh, 30px); bottom: clamp(26px, 5vh, 44px); }
-.k-burst { font-size: clamp(26px, 4.6vh, 38px); bottom: clamp(24px, 5vh, 42px); animation: kBurst .55s ease-out forwards; }
-.k-burst.calm { animation: none; opacity: 0; transition: opacity .4s ease; }
-@keyframes kBurst { 0% { transform: scale(.4); opacity: 0; } 30% { opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
-/* Calm / reduced motion: companion flourishes settle (the duel itself fades — see companion.js) */
-body.motion-calm .k-body .k-nose, body.motion-calm .k-body .k-flames, body.motion-calm .k-fogglow { animation: none !important; }
-@media (prefers-reduced-motion: reduce) {
-  .k-body .k-nose, .k-body .k-flames, .k-body .k-ch-head, .k-fogglow, .k-burst, .k-drip, .k-frost { animation: none !important; }
-}
-/* ===== 🎭 COMPANIONS END ===== */
 
 /* 💬 Check-In Wheel (Activities) */
 .act-card.ckin { background: linear-gradient(145deg, #c58bf2, #7a4fd1); }
@@ -3448,12 +3415,15 @@ body.motion-calm .er-props *, body.motion-calm .er-garland::after { animation: n
 }
 
 /* =====================================================================
-   🎄 SEASONAL THEMES START — Winter / Christmas / Cozy Cats (season.js).
-   EVERY rule below is keyed off body.season-winter / .season-xmas /
-   .season-cats, which only season.js sets. With the seasonal theme Off,
+   ❄️ SEASONAL THEMES START — Winter / Cozy Cats (season.js).
+   EVERY rule below is keyed off body.season-winter / .season-cats,
+   which only season.js sets. With the seasonal theme Off,
    none of this applies and the app is exactly the Dec 21, 2026 app.
    Removing this whole block + season.js restores it too. Motion: every
    animation here stops under body.motion-calm / reduced motion.
+   (The Christmas layer that used to sit on top of Winter — season-xmas
+   rules, twinkle lights, Santa hats — was removed Dec 26, 2026 at
+   Matt's direction. Winter and Cozy Cats are untouched by that removal.)
    ===================================================================== */
 
 /* header ❄ toggle + smooth mode crossfade (never a flash) */
@@ -3466,26 +3436,23 @@ body.season-switch .hm-teams, body.season-switch .er-room, body.season-switch .i
   transition: background-color .7s ease, border-color .7s ease, color .7s ease, box-shadow .7s ease !important;
 }
 
-/* 🎅 Santa hats + the gift prop (kitty.js / escape.js add these only in xmas mode) */
-/* Dec 22, 2026: the hat sits ON .k-body (see kitty.js). First seating (v1509):
-   top -.03em, width .66em — brim across the top of the head, not hovering.
-   A second seating (v1629: top .02em, width .8em, --hatflip pom mirror) was
-   REVERTED the same day at Matt's direction — it looked worse on his screen.
-   Do not re-apply v1629.
-   Third seating (visor fix, Dec 22, 2026, Matt's smartboard photo: the first
-   seating read as a VISOR — small, high and forward like a cap brim): bigger
-   (width .85em), lower (top .05em, so the brim band crosses the crown and
-   grips the head instead of floating above it), JS left offsets shifted so
-   the hat's mass sits over the REAR half of the head, and rotate -16deg so
-   the cone tips back and the pom hangs toward the tail. Full geometry in
-   BUILD_NOTES.md ("Hat re-seating #3"). No --hatflip — the pom flop still
-   comes from the hat's own drawing + this rotation.
-   No nap override: the hat inherits the nap squash from .k-body and stays glued on. */
-.k-hat { position: absolute; top: .05em; width: .85em; line-height: 0; pointer-events: none; transform: rotate(-16deg); }
-.k-hat svg { width: 100%; display: block; overflow: visible; filter: drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
-.k-gift { font-size: clamp(24px, 4.2vh, 38px); bottom: 3px; }
-.er-kit-hat { position: absolute; top: .05em; width: .85em; line-height: 0; pointer-events: none; transform: rotate(-16deg); }
-.er-kit-hat svg { width: 100%; display: block; overflow: visible; filter: drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
+/* 🧢 the winter beanie (kitty.js / escape.js add it in Winter mode only) */
+/* Dec 26, 2026, first beanie seating — it replaces the Santa hat (removed
+   with the Christmas layer) and its three seatings. The beanie is a DOME:
+   width .8em, top -.19em, so the dome's mass sits ABOVE the crown and only
+   the snug ribbed band touches the crown line (band lands ≈.20–.32em; the
+   old hat's brim bar sat at ≈.46–.59em — mid-face, which is exactly why it
+   kept reading as a visor in Matt's smartboard photos). A gentle
+   rotate(-6deg) gives it a jaunty sit. There is no brim bar to read as a
+   visor — that failure is designed out, not tuned out. The JS left offsets
+   centre the dome over the head end of the emoji for each facing
+   (kitty.js 30%/2%, escape.js helper 26%/1%).
+   No nap override: the beanie inherits the nap squash from .k-body and
+   stays glued on. */
+.k-beanie { position: absolute; top: -.19em; width: .8em; line-height: 0; pointer-events: none; transform: rotate(-6deg); }
+.k-beanie svg { width: 100%; display: block; overflow: visible; filter: drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
+.er-kit-beanie { position: absolute; top: -.19em; width: .8em; line-height: 0; pointer-events: none; transform: rotate(-6deg); }
+.er-kit-beanie svg { width: 100%; display: block; overflow: visible; filter: drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
 
 /* ---------- ❄️ WINTER (both looks; Classic is the showcase) ---------- */
 body.season-winter {
@@ -3539,35 +3506,10 @@ body.season-winter .hm-card::after {
 body.theme-classic.season-winter .hm-card { background: linear-gradient(180deg, #22345c, #16233f); border-color: rgba(168,208,248,.40); }
 body.theme-classic.season-winter .hm-card::before { display: none; } /* the snow cap takes the top edge over from the accent stripe */
 body.theme-classic.season-winter .hm-card::after { display: block; }
-/* icy rings on the Classic medallions (warm amber returns at Christmas) */
+/* icy rings on the Classic medallions */
 body.theme-classic.season-winter .hm-card .ic, body.theme-classic.season-winter .hm-act .ic {
   box-shadow: inset 0 0 0 2px rgba(255,255,255,.35), 0 0 0 3px rgba(165,215,255,.55), 0 0 16px rgba(140,200,255,.45), 0 4px 10px rgba(0,0,0,.35);
 }
-
-/* ---------- 🎄 CHRISTMAS layer (on top of Winter) ---------- */
-body.season-xmas { --pink: #d8404f; --green: #43b06a; }
-body.theme-classic.season-xmas { --pink: #c0394a; --red: #b03038; --green: #4f9a6e; }
-/* a strand of twinkle lights draped under the header — slow gentle fades only */
-body.season-xmas .topbar::after {
-  content: ''; position: absolute; left: 0; right: 0; bottom: -9px; height: 16px; pointer-events: none; z-index: 5;
-  background-image:
-    radial-gradient(circle 4px at 12px 10px, #ff6b6b 97%, transparent),
-    radial-gradient(circle 4px at 32px 13px, #ffd23f 97%, transparent),
-    radial-gradient(circle 4px at 52px 10px, #51cf66 97%, transparent),
-    radial-gradient(circle 4px at 72px 13px, #4dd8ff 97%, transparent),
-    linear-gradient(90deg, rgba(24,44,24,.6), rgba(24,44,24,.6));
-  background-size: 92px 16px, 92px 16px, 92px 16px, 92px 16px, 92px 3px;
-  background-position: 0 0, 0 0, 0 0, 0 0, 0 3px;
-  background-repeat: repeat-x;
-  animation: sfTwinkle 3.4s ease-in-out infinite alternate;
-}
-@keyframes sfTwinkle { from { filter: brightness(.8); } to { filter: brightness(1.3); } }
-/* gold rings + a holly-green label rule for Christmas in Classic */
-body.theme-classic.season-xmas .hm-card .ic, body.theme-classic.season-xmas .hm-act .ic {
-  box-shadow: inset 0 0 0 2px rgba(255,255,255,.25), 0 0 0 3px rgba(212,175,106,.65), 0 0 14px rgba(212,175,106,.45), 0 4px 10px rgba(0,0,0,.35);
-}
-body.season-xmas .hm-label { border-left-color: #43b06a; }
-body.theme-classic.season-xmas .hm-label { border-left-color: var(--gold); }
 
 /* ---------- 🐾 COZY CATS ---------- */
 body.season-cats {
@@ -3653,41 +3595,60 @@ body.theme-classic.season-cats .hm-teams { background: rgba(255,250,238,.6); }
 body.theme-classic.season-cats .hm-teams .edit { background: transparent; }
 
 /* ---------- Calm / reduced motion: every seasonal animation settles ---------- */
-body.motion-calm .topbar::before, body.motion-calm .topbar::after { animation: none !important; }
+body.motion-calm .topbar::before { animation: none !important; }
 @media (prefers-reduced-motion: reduce) {
-  body.season-winter .topbar::before, body.season-xmas .topbar::after { animation: none !important; }
+  body.season-winter .topbar::before { animation: none !important; }
 }
-@media print { body.season-xmas .topbar::after { display: none; } }
 /* =====================================================================
-   🎄 SEASONAL THEMES END
+   ❄️ SEASONAL THEMES END
    ===================================================================== */
 
 /* =====================================================================
    💌 KINDNESS CARDS (Prompt Studio) — fillable card stack, kindness.js
    ===================================================================== */
-.kc-card { position: relative; background: #fffdf5; color: #2b2b2b; border-radius: 22px; padding: clamp(18px, 3.4vh, 36px) clamp(20px, 4vw, 56px); box-shadow: 0 10px 0 rgba(0,0,0,.2), 0 20px 40px rgba(0,0,0,.3); text-align: left; display: flex; flex-direction: column; gap: 10px; }
+/* 🧹 DECLUTTER (Dec 26, 2026 — Matt's phone screenshot: the card chrome ate
+   the writing space). The canvas is now the dominant element: the whole
+   Prompt Studio setup fills the screen height in cards mode, the card
+   flexes, and the ink area takes every leftover pixel (flex: 1) instead of
+   its old fixed clamp(170px, 28vh, 280px). Everything above it compacted:
+   small header row with the pager on its right, the for-field on one slim
+   row, small idea chips, and a compact segmented Pen/Type toggle sharing
+   the words-label row. Clear ink moved out of the card into the bottom
+   bar. Layout only — every control keeps its id and behaviour. */
+.setup.ps:has(> #kcMount) { height: 100%; }
+#kcMount { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.kc-card { position: relative; background: #fffdf5; color: #2b2b2b; border-radius: 22px; padding: clamp(12px, 2vh, 20px) clamp(14px, 2.6vw, 34px); box-shadow: 0 10px 0 rgba(0,0,0,.2), 0 20px 40px rgba(0,0,0,.3); text-align: left; display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; }
 .kc-card.kc-flip { animation: psFlip .45s ease-out; }
-.kc-label { font-size: clamp(20px, 3.4vh, 30px); font-weight: 800; text-align: center; }
-.kc-flabel { font-weight: 700; font-size: clamp(15px, 2.2vh, 20px); margin-top: 6px; }
-.kc-to, .kc-words { width: 100%; box-sizing: border-box; font-size: clamp(17px, 2.6vh, 24px); padding: 12px 14px; }
-.kc-words { line-height: 1.45; height: clamp(170px, 28vh, 280px); resize: none; }
-/* ✒️ Pen ink on the card (Dec 23, 2026): the kind-words area is a canvas the smartboard
-   pen writes on, Whiteboard-style. The canvas itself takes every pointer event — no
-   overlay sits above it — and touch-action: none keeps pen strokes from scrolling. */
-.kc-words-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+.kc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.kc-label { font-size: clamp(15px, 2.2vh, 20px); font-weight: 800; text-align: left; }
+.kc-pager { display: inline-flex; align-items: center; gap: 6px; }
+.kc-pg { font-weight: 700; font-size: clamp(13px, 1.9vh, 16px); min-width: 84px; text-align: center; }
+.kc-pgbtn { padding: 3px 11px; }
+.kc-forrow { display: flex; align-items: center; gap: 10px; }
+.kc-flabel { font-weight: 700; font-size: clamp(13px, 1.9vh, 16px); margin-top: 2px; }
+.kc-forrow .kc-flabel { margin-top: 0; white-space: nowrap; }
+.kc-to { flex: 1; min-width: 0; width: auto; box-sizing: border-box; font-size: clamp(15px, 2.2vh, 19px); padding: 8px 12px; }
+.kc-words { width: 100%; box-sizing: border-box; font-size: clamp(16px, 2.4vh, 21px); padding: 12px 14px; line-height: 1.45; flex: 1; min-height: 190px; resize: none; }
+.kc-words-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 0; }
 .kc-words-head .kc-flabel { margin-top: 0; }
-.kc-modes { display: inline-flex; gap: 6px; }
-.kc-mode { border: 2px solid rgba(0,0,0,.18); background: #fff; color: #2b2b2b; border-radius: 999px; padding: 6px 16px; font-size: clamp(14px, 2vh, 18px); font-weight: 700; cursor: pointer; }
-.kc-mode.on { background: #2b50c8; border-color: #2b50c8; color: #fff; }
-.kc-inkwrap { position: relative; height: clamp(170px, 28vh, 280px); border: 2px solid rgba(0,0,0,.14); border-radius: 12px; background: #fffef9 repeating-linear-gradient(to bottom, transparent 0, transparent 33px, rgba(43,80,200,.14) 33px, rgba(43,80,200,.14) 34px); overflow: hidden; }
+.kc-modes { display: inline-flex; gap: 0; }
+.kc-mode { border: 2px solid rgba(0,0,0,.18); background: #fff; color: #2b2b2b; padding: 4px 13px; font-size: clamp(12.5px, 1.8vh, 15px); font-weight: 700; cursor: pointer; border-radius: 0; margin-left: -2px; }
+.kc-mode:first-child { border-radius: 999px 0 0 999px; margin-left: 0; }
+.kc-mode:last-child { border-radius: 0 999px 999px 0; }
+.kc-mode.on { background: #2b50c8; border-color: #2b50c8; color: #fff; position: relative; z-index: 1; }
+.kc-inkwrap { position: relative; flex: 1; min-height: 190px; border: 2px solid rgba(0,0,0,.14); border-radius: 12px; background: #fffef9 repeating-linear-gradient(to bottom, transparent 0, transparent 33px, rgba(43,80,200,.14) 33px, rgba(43,80,200,.14) 34px); overflow: hidden; }
 .kc-inkwrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; display: block; }
-.kc-inkhint { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; color: rgba(43,43,43,.38); font-size: clamp(17px, 2.6vh, 24px); font-weight: 600; }
-.kc-inkbar { display: flex; justify-content: flex-end; }
+.kc-inkhint { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; color: rgba(43,43,43,.38); font-size: clamp(16px, 2.4vh, 22px); font-weight: 600; }
+.kc-inkbar { display: inline-flex; }
 .kc-inkwrap[hidden], .kc-inkbar[hidden], .kc-words[hidden] { display: none; }
-.kc-ideas { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.kc-ideas-label { font-size: clamp(13px, 1.9vh, 16px); opacity: .75; font-weight: 600; }
-.kc-chip { border: 2px solid rgba(0,0,0,.18); background: #fff3f8; color: #2b2b2b; border-radius: 999px; padding: 6px 14px; font-size: clamp(13px, 2vh, 17px); font-weight: 600; cursor: pointer; }
+.kc-ideas { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: clamp(15px, 2.1vh, 18px); }
+.kc-ideas-label { font-size: .9em; opacity: .75; font-weight: 600; }
+.kc-chip { border: 1.5px solid rgba(0,0,0,.18); background: #fff3f8; color: #2b2b2b; border-radius: 999px; padding: 4px 10px; font-size: .85em; font-weight: 600; cursor: pointer; }
 .kc-chip:hover { border-color: #e75480; }
-.kc-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
-.kc-pager { display: flex; align-items: center; gap: 10px; }
-.kc-pg { font-weight: 700; font-size: clamp(15px, 2.2vh, 19px); min-width: 110px; text-align: center; }
+.kc-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+.kc-bar-right { display: inline-flex; align-items: center; gap: 10px; }
+/* narrow screens: chips shrink a touch more so the ideas stay within two rows */
+@media (max-width: 560px) {
+  .kc-chip { font-size: .78em; padding: 3px 8px; }
+  .kc-card { padding: 12px 12px; gap: 7px; }
+}

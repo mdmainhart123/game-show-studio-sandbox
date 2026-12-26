@@ -392,35 +392,28 @@ App.screens.escapePlay = (el, opts) => {
     const root = el.querySelector('.er'), calm = () => !!(App.calm && App.calm());
     if (Kitty.facesRight === null) Kitty.facesRight = Kitty.detectFacing();
     const coat = Kitty.coat ? Kitty.coat() : Kitty.COATS[0];
-    // 🎭 COMPANION (companion.js): a picked character fills the helper slot in
-    // Christmas mode, rendered exactly like the wandering companion. With the
-    // Cat picked (the default) everything below is the original helper cat.
-    const comp = (typeof Companion !== 'undefined') ? Companion.activeId() : 'cat';
-    const isCat = comp === 'cat';
-    const faceR = isCat ? Kitty.facesRight : Companion.facing(comp);
-    const extra = isCat ? '' : ` comp-${comp} ${faceR ? 'face-r' : 'face-l'}`;
+    // The helper is always the Cat (the Christmas character companions were
+    // removed Dec 26, 2026 — companion.js now only ever reports 'cat').
+    const faceR = Kitty.facesRight;
     const c = document.createElement('div');
     c.className = 'er-kit'; c.setAttribute('aria-hidden', 'true');
-    c.innerHTML = `<div class="er-kit-bub"></div><div class="er-kit-body sit${extra}"><span class="k-body">${isCat ? `<span class="k-emoji" style="filter:${coat.f}">🐈</span>` : Companion.bodyHTML(comp)}</span></div>`;
-    // 🎄 SEASON: in Winter + Christmas mode the helper cat wears a Santa hat too.
-    // Like the wandering cat's, the hat sits ON .k-body (the element that bobs/tilts),
-    // not on the flipping wrapper — same Dec 22, 2026 anchoring fix as kitty.js.
-    // (Cat only — character companions never wear the hat.)
-    if (isCat && document.body.classList.contains('season-xmas') && Kitty.HAT) {
+    c.innerHTML = `<div class="er-kit-bub"></div><div class="er-kit-body sit"><span class="k-body"><span class="k-emoji" style="filter:${coat.f}">🐈</span></span></div>`;
+    // 🧢 WINTER: in Winter mode the helper cat wears the knit beanie too.
+    // Like the wandering cat's, it sits ON .k-body (the element that bobs/tilts),
+    // not on the flipping wrapper — same Dec 22, 2026 anchoring rule as kitty.js.
+    if (document.body.classList.contains('season-winter') && Kitty.BEANIE) {
       const h = document.createElement('span');
-      h.className = 'er-kit-hat'; h.innerHTML = Kitty.HAT;
-      // same third seating as the wandering cat's hat (see kitty.js): the
-      // .85em hat's mass sits over the rear half of the head (back from the
-      // first seating's 43%/-2%, which read as a visor). The v1629 second
-      // seating stays reverted — do not re-apply it.
-      h.style.left = Kitty.facesRight ? '28%' : '3%';
+      h.className = 'er-kit-beanie'; h.innerHTML = Kitty.BEANIE;
+      // same first beanie seating as the wandering cat's (see kitty.js),
+      // nudged a touch for the helper's slightly larger body
+      h.style.left = Kitty.facesRight ? '26%' : '1%';
       $('.er-kit-body .k-body', c).appendChild(h);
     }
     root.appendChild(c);
     const body = $('.er-kit-body', c), bub = $('.er-kit-bub', c);
     let x = 40, y = 0, run = 0, bubT;
     const sleep = ms => new Promise(r => setTimeout(r, ms));
-    const pose = p => { body.className = 'er-kit-body ' + p + extra; };
+    const pose = p => { body.className = 'er-kit-body ' + p; };
     const at = (nx, ny, dirFrom) => {
       if (dirFrom !== undefined) c.style.setProperty('--dir', (nx >= dirFrom ? 1 : -1) * (faceR ? -1 : 1));
       x = nx; y = ny; c.style.left = x + 'px'; c.style.top = y + 'px';

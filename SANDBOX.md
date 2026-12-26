@@ -39,9 +39,10 @@ used for building and testing changes safely before they reach Matt's group.
 ## ❄️ Winter Showcase (Dec 21, 2026)
 
 Matt may demo this app in a job-interview final round, so the sandbox became
-the **seasonal showcase build**: a winter theme with animations, a Christmas
-layer on top of it (through Dec 26), a warm "Cozy Cats" theme, and a toggle
-to move between them. Everything seasonal is **additive and off by default**
+the **seasonal showcase build**: a winter theme with animations, a warm
+"Cozy Cats" theme, and a toggle to move between them. (A Christmas layer
+sat on top of Winter from Dec 21 until Dec 26, 2026, when Matt had it
+removed — see the Dec 26 entry under Experiments.) Everything seasonal is **additive and off by default**
 — with the seasonal theme set to **Off**, the app is exactly the app of
 Dec 21, 2026. Sandbox-only; nothing here has touched the live repo.
 
@@ -54,7 +55,7 @@ Dec 21, 2026. Sandbox-only; nothing here has touched the live repo.
   exact commit. A pristine local copy of the pre-build tree is also kept at
   `~/workspace/game-show-studio-sandbox-restore-20261221`.
 - **Fast in-app revert (no GitHub needed):** Settings → 🏆 Every game →
-  🎄 Seasonal theme → **Off**, or tap the ❄ button in the header until it
+  ❄️ Seasonal theme → **Off**, or tap the ❄ button in the header until it
   cycles to Off. The seasonal layer is inert when off — today's app,
   pixel for pixel.
 - **Full code revert (one step):** snapshot-push the contents of the
@@ -65,20 +66,19 @@ Dec 21, 2026. Sandbox-only; nothing here has touched the live repo.
 ### How the seasonal system works
 
 - **One new file:** `app/season.js` (the `Season` object). `core.js` only
-  gained three small marked hooks (`// 🎄 SEASON`): `Season.init()` in
+  gained three small marked hooks (`// ❄️ SEASON`): `Season.init()` in
   `App.start()`, a Settings picker, and nothing else. All seasonal styling
   lives in one labeled block at the end of `styles.css`
-  (`🎄 SEASONAL THEMES START … END`), keyed off body classes
-  `season-winter` / `season-xmas` / `season-cats`. Delete the block + the
+  (`❄️ SEASONAL THEMES START … END`), keyed off body classes
+  `season-winter` / `season-cats`. Delete the block + the
   hooks + `season.js` and the app is back to Dec 21 exactly.
 - **Modes** (Settings picker, persisted in `localStorage` key
   `gss-season`; also mirrored to the ❄ header button beside the BETA
   badge, which cycles modes with a tap):
-  - **Auto** — Winter + Christmas through **Dec 26** local time; from
-    **Dec 27** local, Winter only. Re-checked every minute, so the
-    Christmas layer retires itself overnight on the 26th→27th.
-  - **Winter + Christmas** — forced on (for a January demo).
-  - **Winter** — snowy, no Christmas.
+  - **Auto** — Winter. (Before Dec 26, 2026, Auto also carried the
+    Christmas layer through Dec 26; that layer is removed, and a stored
+    `xmas` preference now reads as Winter.)
+  - **Winter** — the snowy showcase look.
   - **Cozy Cats** — warm cream/ginger look, paw prints, yarn; the cats
     run this place.
   - **Off** — today's app, untouched.
@@ -87,18 +87,109 @@ Dec 21, 2026. Sandbox-only; nothing here has touched the live repo.
   deep-blue/aurora body gradient, a frosted-glass top bar and panels,
   snow caps on the home cards, and icy rings around the Classic home
   medallions. Warm amber (Classic's gold) stays as the contrast accent.
-- **Christmas** (on top of Winter) shifts accents red/green/gold, hangs a
-  gently twinkling lights strand under the header (slow fades only,
-  Calm-safe), puts a **Santa hat on the Escape Room helper cat** and on
-  the **wandering cat** in his ground scenes, and adds a **gift-drop**
-  wandering-cat scene to his rotation.
-- **Calm / reduced motion:** snow drifts at ~10% speed, the twinkle and
-  aurora animations stop, hats and caps are static — all seasonal motion
+- **The cats' winter kit:** in Winter mode the **Escape Room helper cat**
+  and the **wandering cat** (ground scenes) wear a **knit beanie** — teal
+  dome, ribbed band, white pom-pom. It replaced the Santa hat on
+  Dec 26, 2026, when the Christmas layer was removed.
+- **Calm / reduced motion:** snow drifts at ~10% speed, the aurora
+  animation stops, the beanie is static — all seasonal motion
   goes through the same `body.motion-calm` gate as the rest of the app.
 - Mode changes crossfade (a 0.7s `season-switch` transition class) —
   never a flash.
 
 ## Experiments
+
+### Dec 26, 2026 — 🧢 Christmas theme removed, winter beanie + winter cat scenes, snow prevalence bump, Kindness Cards declutter, Prompt Studio Christmas parking (sandbox v20261226-2100)
+
+- **Why:** Matt, the same afternoon as the Spin & Solve restyle: "Remove
+  the Christmas theme. Anything Christmas. The cat can still wear a hat if
+  you want, idc. Have him chasing and riding more stuff, winter themed."
+  Plus three follow-ups the same day: the soft snow had become too weak
+  on his smartboard ("more prevalent," not overwhelming), the Kindness
+  Card screen was cluttered on his phone ("give more room to write"), and
+  the Christmas Prompt Studio sets should leave the picker but stay
+  stored for next year. Content id `muse-2026-12-26-sandbox-winter1`.
+  Live untouched throughout.
+- **(A) Christmas theme layer removed** (`season.js`, `companion.js`,
+  `core.js` hooks, one `styles.css` block):
+  - Season modes are now **Auto (= Winter) · Winter · Cozy Cats · Off**.
+    The `xmas` mode, the Dec 26 cutoff logic and its per-minute re-check
+    are gone; a stored `gss-season: 'xmas'` reads as **Winter** (verified
+    in the harness — picker shows Winter, no error). All `season-xmas`
+    CSS (red/green accents, twinkle-lights strand, gold medallion rings)
+    deleted; Winter and Cozy Cats styling untouched.
+  - The Christmas companions (Rudolph, Grinch, Heat/Snow Misers, Charlie
+    in the Box), their signature scenes and the Miser duel are deleted.
+    `companion.js` is now a small always-Cat stub behind the existing
+    call sites (`activeId()` → `'cat'`), so a stored `gss-companion`
+    naming a removed character falls back to the Cat. The Settings
+    🎭 Companion picker is retired (no dead control left behind).
+  - NOT touched: Christmas CONTENT topics (Holiday Party, Christmas
+    Encore), the Escape Room's holiday-topic room decorations, and the
+    Spin & Solve glossy restyle from earlier today.
+- **(B) The cat** (`kitty.js`, `escape.js`, `styles.css`):
+  - The Santa hat is replaced by a **winter knit beanie** — teal dome,
+    darker ribbed band, white pom-pom, our own inline SVG. First beanie
+    seating: `.8em` wide, `top -.19em`, `rotate(-6deg)`, JS lefts 30%/2%
+    (wanderer) and 26%/1% (ER helper), still a child of `.k-body` per the
+    Dec 22 anchoring rule. The geometry is the point: the dome's mass
+    sits above the crown and only the band touches the crown line
+    (≈.20–.32em), where the hat's brim bar sat mid-face at ≈.46–.59em —
+    the visor in Matt's photo is designed out, not tuned out.
+  - **Nine new winter scenes** in the rotation, built on the existing
+    scene machinery: chases — **rolling snowball** (grows to 1.55× as it
+    rolls), **drifting snowflake**, **red cardinal**, **wind-blown
+    scarf**; rides — **snow tube, skis, snowboard, ice skates, waddling
+    penguin** (cat perched on top). The sled gained a slight downhill
+    tilt baked into its travel transform. The elf chase and gift-drop
+    left with Christmas; stroll/butterfly/yarn/snack/nap/plane/sled are
+    unchanged. Calm mode: chased props fade in/out and rides glide at
+    walk pace with bobs stilled — the cat's locked opacity, GPU
+    transforms, z-index and "REVERT CAT" behaviour are intact.
+- **(C) Snow prevalence bump** (`snow.js`, boost path only): count
+  `min(48, area ÷ 34000)` ≈ 34 → **`min(64, area ÷ 19000)` ≈ 60 flakes**
+  at 1586×721; near layer opacity .28–.50 → **.35–.60**, far .10–.25 →
+  **.15–.30**; centre-thinning floor .25× → **.45×**. Soft sprites, two
+  depth layers and drift/sway (vy ≥ .25) unchanged — prevalence only,
+  nowhere near the old 104-flake starfield. The non-boost path (theme
+  Off / Cozy Cats) is byte-for-byte the original.
+- **(D) Kindness Cards declutter** (`kindness.js` markup + the `💌
+  KINDNESS CARDS` CSS block; layout only, every id and behaviour kept):
+  pager moved into a small header row beside a half-weight title;
+  "This card is for…" is one slim row; idea chips are small pills
+  (~.85em, ≤2 rows on a phone); Pen/Type is a compact segmented control
+  on the words-label row; Clear ink moved into the bottom bar. The ink
+  area is `flex: 1` in a full-height card (was a fixed
+  `clamp(170px, 28vh, 280px)`): by the CSS numbers the canvas takes
+  ≈57% of card height at 1586×721 and ≈61% at 390×844.
+- **(E) Prompt Studio Christmas parking** (`activities-data.js` +
+  one filter in `prompts.js`): five sets now carry `parked: true` and
+  are excluded from the picker/rotation — letters **A holiday card**,
+  **A Christmas card**, **A holiday thank-you letter**; journal
+  **Christmas**, **Holiday Party**. Data kept in place; **restore =
+  delete the flag**. A saved category naming a parked set falls back to
+  All categories by itself. New Year prompts stay active; the Christmas
+  game topics, other games' Christmas categories, Gratitude Jar and
+  Check-In are untouched. One prompt mentioning "Christmas or winter
+  memory" inside the general Feel-good moments journal set was left
+  (flagged in the GUIDE 🧪 bullet) rather than parking 16 good prompts.
+- **Verified:** `node --check` on every touched JS file; CSS braces
+  balanced; per-file diffs against remote HEAD confined to the intended
+  regions (wheel.js byte-identical — the Spin & Solve restyle is
+  untouched). Two jsdom harnesses (server + the real app): 46 winter
+  checks — fresh / stored-`xmas` / stored-`grinch` loads with zero page
+  errors, Settings showing only the surviving modes, every cat scene
+  probed (beanie on `.k-body` in ground scenes, rigs on the rides,
+  calm-fade props), snow boost on with 41 flakes at the harness viewport
+  (formula = 60 at 1586×721) and all alphas inside .15–.60, and a driven
+  Escape Room start showing the helper cat wearing the beanie; and 29
+  Prompt Studio / Kindness checks — parked sets absent from both tabs'
+  pickers while their data remains in the shipped file, fresh AND
+  return visits (cards tab persisted; parked category saved) error-free,
+  and the full card flow (chip → for-field, add/pager, pen/type toggle,
+  delete-with-confirm). Headless Chromium cannot run in this
+  environment (Hatch WebGL policy), so no screenshots — **Matt's
+  smartboard and phone are the verdict**, as usual.
 
 ### Dec 26, 2026 — 🎡✨ Spin & Solve: glossy TV stage restyle (sandbox v20261226-2047)
 
