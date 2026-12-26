@@ -3652,3 +3652,93 @@ body.motion-calm .topbar::before { animation: none !important; }
   .kc-chip { font-size: .78em; padding: 3px 8px; }
   .kc-card { padding: 12px 12px; gap: 7px; }
 }
+
+/* =====================================================================
+   🧹 UI SCRUB (Dec 26, 2026) — touch floors, tablet + phone fit, polish.
+   Presentation only: no mechanics, no layout redesign. Appended last so
+   these rules win at equal specificity. Floors are MINIMUMS — controls
+   that were already bigger keep their size. The smartboard look is
+   unchanged except for the focus ring, selection colour and slimmer
+   scrollbars, which read as polish at any size.
+   ===================================================================== */
+
+/* ---- touch floors (all sizes) ---- */
+.btn { min-height: 48px; }
+.btn.sm { min-height: 44px; }
+.input, select.input, textarea.input { min-height: 44px; }
+.tab { min-height: 48px; }
+.ps-tab { min-height: 44px; }
+.mi { min-height: 44px; }
+.hm-tool { min-height: 44px; }
+.hm-teams { min-height: 44px; }
+.kc-chip { min-height: 36px; padding-top: 6px; padding-bottom: 6px; }
+.link-btn { min-height: 40px; display: inline-flex; align-items: center; }
+.team-chip.adj button { width: 30px; height: 26px; }
+.tm-step { height: clamp(40px, 4.4vh, 44px); }
+.cw-opts button { padding-top: 12px; padding-bottom: 12px; }
+.wb-color { width: 44px; height: 44px; }
+.wb-size { height: 44px; }
+.wb-btn { min-height: 44px; }
+.mode-pick .mode { min-height: 44px; }
+.cw-nav { min-width: 40px; min-height: 40px; }
+
+/* ---- polish: visible keyboard focus, friendly selection, slim scrollbars ---- */
+button:focus-visible, a:focus-visible, .btn:focus-visible, .tab:focus-visible,
+.ps-tab:focus-visible, .mi:focus-visible, .kc-chip:focus-visible,
+.input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--cyan); outline-offset: 2px;
+}
+::selection { background: rgba(255, 210, 63, .4); }
+#screen, .scorebar, .menu, .cw-clues { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.25) transparent; }
+#screen::-webkit-scrollbar, .scorebar::-webkit-scrollbar, .menu::-webkit-scrollbar, .cw-clues::-webkit-scrollbar { width: 10px; height: 10px; }
+#screen::-webkit-scrollbar-thumb, .scorebar::-webkit-scrollbar-thumb, .menu::-webkit-scrollbar-thumb, .cw-clues::-webkit-scrollbar-thumb { background: rgba(255,255,255,.25); border-radius: 999px; border: 2px solid transparent; background-clip: content-box; }
+#screen::-webkit-scrollbar-track, .scorebar::-webkit-scrollbar-track, .menu::-webkit-scrollbar-track, .cw-clues::-webkit-scrollbar-track { background: transparent; }
+.gf-menu { min-width: min(300px, 86vw); }
+
+/* ---- tablets: the top bar breathes before it crowds ---- */
+@media (max-width: 900px) {
+  .brand { font-size: 20px; }
+  .brand.logo { width: 34px; height: 34px; }
+  .topbar { padding: 10px 16px; }
+  #screen { padding: 18px 20px; }
+}
+
+/* ---- small screens, any height: whiteboard + Hot Seat floors ---- */
+@media (max-width: 760px) {
+  .wb-color { width: 40px; height: 40px; }
+  .wb-size { height: 44px; }
+  .wb-btn { min-height: 44px; }
+  .wb-menu-btn { height: 44px; }
+  .hs-life { height: 44px; }
+}
+
+/* ---- portrait phones: everything reachable at thumb size ---- */
+@media (max-width: 760px) and (min-height: 501px) {
+  .fs-btn, .nav-arrow { width: 44px; height: 44px; }
+  .menu-btn { min-height: 44px; }
+  .judge.jt button { width: 44px; height: 44px; }
+  .clue-x { width: 44px; height: 44px; }
+  .cw-nav { width: 40px; height: 40px; }
+  .award.tpick { padding: 10px 14px; font-size: 16px; }
+  .cw-keys button { height: 44px !important; }
+  .demo-row { grid-template-columns: 1fr; gap: 10px; }
+  .demo-row .btn { justify-self: stretch; }
+}
+
+/* ---- short screens (phones sideways): compact floors so games still fit ---- */
+@media (max-height: 500px) {
+  .btn { min-height: 40px; }
+  .btn.sm { min-height: 36px; }
+  .wg.input { min-height: 36px; }
+  .letters.qwerty button { height: 32px; }
+  .wg-kb .k { height: 38px; }
+  .cw-nav { width: 36px; height: 36px; }
+  .letters.qwerty.cw-keys button { height: 30px !important; }
+  .judge.jt button { width: 38px; height: 36px; }
+  .clue-x { width: 40px; height: 40px; }
+  .fs-btn, .nav-arrow { width: 40px; height: 40px; }
+  .menu-btn { min-height: 40px; }
+}
+/* =====================================================================
+   🧹 UI SCRUB END
+   ===================================================================== */

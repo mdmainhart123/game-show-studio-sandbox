@@ -99,6 +99,58 @@ Dec 21, 2026. Sandbox-only; nothing here has touched the live repo.
 
 ## Experiments
 
+### Dec 26, 2026 — 🧹 UI scrub + mobile pass, and one prompt reword (sandbox v20261226-2118)
+
+- **Why:** Matt: the Studio "is posted live in so many places and we're
+  getting traffic"; "scrub the UI and menus for aesthetics" for "another
+  clean version people can play"; "this still doesn't play well on
+  mobile which I'm sure is where many are viewing this." Presentation
+  only — no mechanics, no content changes beyond the one reword below.
+  Content id `muse-2026-12-26-sandbox-scrub1`. Live untouched.
+- **Item 0 — prompt reword** (`activities-data.js`): the Feel-good
+  moments journal prompt "What is your favorite Christmas or winter
+  memory? Who was there, and why does it stick with you?" now reads
+  "What is your favorite **winter** memory? Who was there, and why does
+  it stick with you?" (Matt: "Just reword the prompt to remove Xmas.")
+  The parked Christmas sets stay parked and untouched.
+- **The scrub** is ONE labeled block appended at the end of
+  `styles.css` (`🧹 UI SCRUB (Dec 26, 2026)`), so deleting the block
+  restores v20261226-2100 exactly:
+  - **Touch floors everywhere:** main buttons ≥48px tall, small buttons
+    and inputs/tabs/menu rows ≥44px, text links ≥40px, Kindness idea
+    chips ≥36px; whiteboard swatches/brush/buttons up to 44px; Timer
+    steppers floored at 40px; crossword nav arrows ≥40px.
+  - **Portrait phones (≤760px wide, >500px tall):** fullscreen/nav
+    arrows, quiz judge buttons and clue-close buttons up to 44px;
+    crossword letter keys 44px; team-pick awards get bigger padding;
+    the demo row stacks to one column.
+  - **Short screens (≤500px tall, phones sideways):** deliberate
+    compact floors so games still fit without scrolling — buttons
+    40px, small buttons 36px, keyboards 30–38px, chrome 40px. Below
+    the 44px ideal on purpose; the alternative was clipped games.
+  - **Tablets (≤900px):** slightly smaller brand + tighter top bar
+    and screen padding so the header stops crowding.
+  - **Polish (all sizes):** visible cyan focus ring on keyboard focus,
+    warm selection colour, slim styled scrollbars on the screen, score
+    bar, menus and crossword clue list; the Spin & Solve lifeline menu
+    can no longer overflow a narrow screen.
+  - **Untouched by design:** Classic identity, the POGO glossy Spin &
+    Solve block, the winter season system + beanie cat + new snow,
+    the Kindness Cards declutter proportions, Prompt Studio parking.
+- **Verification:** jsdom computed-style harness (headless Chromium
+  can't run here) at 390×844, 844×390, 768×1024 and 1586×721, walking
+  all screens and starting every game, on fresh AND return visits:
+  **zero page errors and zero navigation failures in all 8 runs.**
+  Small-target flags on the smartboard build fell 52 → 33 and on
+  tablet 48 → 33; every remaining flag is a known false positive
+  (%-sized hubs, the big Spin & Solve icon buttons, Escape Room scene
+  objects) or a deliberate compact control (Kindness Pen/Type toggle
+  and chips, 40px text links, landscape compact floors). The one
+  wide-fixed flag everywhere is `#tmTrack` at jsdom's fixed 1024px
+  internal viewport — an artifact, not a real overflow. jsdom has no
+  layout engine, so overflow verdicts are computed-style analytic;
+  the visual verdict stays Matt's, as usual.
+
 ### Dec 26, 2026 — 🧢 Christmas theme removed, winter beanie + winter cat scenes, snow prevalence bump, Kindness Cards declutter, Prompt Studio Christmas parking (sandbox v20261226-2100)
 
 - **Why:** Matt, the same afternoon as the Spin & Solve restyle: "Remove
