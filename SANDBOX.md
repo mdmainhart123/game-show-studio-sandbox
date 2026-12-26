@@ -100,6 +100,50 @@ Dec 21, 2026. Sandbox-only; nothing here has touched the live repo.
 
 ## Experiments
 
+### Dec 26, 2026 — 🎡✨ Spin & Solve: glossy TV stage restyle (sandbox v20261226-2047)
+
+- **Why:** Matt's group loves the glossy online wheel game he plays with
+  them (POGO-style clips he shared Dec 26), and he asked for Spin & Solve
+  to look more like it. This restyle borrows the **stage feel** only, with
+  original CSS/canvas art — **no show or site branding, logos or artwork**.
+- **What changed (visual only — no gameplay, wedge values or puzzle
+  changes):**
+  - **Scenic stage backdrop** on the play screen and the Bonus Round: a
+    dusk sky gradient, an original skyline silhouette (inline SVG: generic
+    buildings, a clock tower, a dome, lit windows, tree line) behind the
+    board, and a glossy stage floor with sweeping neon light arcs (teal +
+    gold) under the board.
+  - **Board frame:** the golden sunburst oval ring gains a glowing violet
+    neon edge and a soft outer glow. Teal starburst tiles and white letter
+    tiles are unchanged.
+  - **Category bar** becomes a ribbon with angled-cut ends (clip-path,
+    glow via drop-shadow so the clip can't cut it) — play screen and
+    Bonus Round.
+  - **Keyboard:** chunkier, glossier keys; unavailable and used letters
+    now read as light grey keys instead of dimmed purple (vowels stay
+    pink). Solve / Check actions become chunky pills.
+  - **Wheel close-up:** the canvas rim is now a glowing cyan-blue band
+    with brighter white/blue bulbs, the money numerals are dark TV-style
+    bold (special-wedge labels stay white), the hub is a teal dome with
+    chrome + gold rings, the pointer is icy blue, and the wheel's halo
+    while raised is cyan.
+- **Architecture / revert:** one labeled block at the end of the Spin &
+  Solve stage section in `styles.css` (`🎡✨ Spin & Solve: glossy TV
+  stage`) plus three small colour changes in `wheel.js`'s `drawWheel`
+  (rim gradient, bulb colours, numeral fill). Deleting the block and
+  reverting those colours restores the Dec 24 look exactly. The backdrop
+  is fully static — **no new animation**, so Calm mode is unaffected —
+  and the treatment is identical in Classic and Playful.
+- **Verified:** `node --check` on the edited JS; a jsdom harness mounting
+  the real app confirmed the play screen and Bonus Round render with the
+  backdrop, ribbon clip-path, teal hub and grey disabled keys applied, a
+  full spin lands and hands over the turn, and no page errors occur.
+  Headless Chromium in this environment exits silently in screenshot
+  mode, so no screenshots — **Matt's smartboard look is the verdict**, as
+  usual. Fact/design notes:
+  `~/workspace/game-show-studio-audit/pogo-look-sandbox-notes.md`.
+  Content id unchanged — code only. Live untouched.
+
 ### Dec 24, 2026 — 🎄 Christmas Encore set ported for today's party (sandbox v20261224-1210)
 
 - **Why:** the group played through the existing Christmas questions on
