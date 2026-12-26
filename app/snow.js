@@ -5,8 +5,8 @@
 // plastered the Escape Room with a dense, even field of small hard dots that read as
 // static/starfield noise over the room art). When Season sets Snow.boost (Winter),
 // start() now builds SOFT snow instead:
-//   • two depth layers — far flakes (58%: r .9–2.2, opacity .15–.30, slow) and near
-//     flakes (42%: r 2.2–4.8, opacity .35–.60) — was one uniform layer at opacity .45–.90;
+//   • two depth layers — far flakes (58%: r .9–2.2, opacity .20–.35, slow) and near
+//     flakes (42%: r 2.4–5.6, opacity .40–.70) — was one uniform layer at opacity .45–.90;
 //   • flakes are pre-rendered radial-gradient sprites (soft edges) drawn with drawImage
 //     — no per-frame shadowBlur, and far fewer animated elements on the smartboard;
 //   • a position-based opacity falloff (zone) keeps the centre of the play area
@@ -19,6 +19,11 @@
 // area ÷ 34000) ≈ 34; the pre-fix field was cap 150, area ÷ 11000 ≈ 104), the
 // layer opacities above were lifted, and the centre-thinning floor rose from
 // .25× to .45×. Sprites, depth layers and drift/sway are unchanged.
+// PREVALENCE ROUND 2 (Dec 26, 2026, later — Matt, reviewing staging: "Snow is
+// still weak"): count min(88, area ÷ 13500) ≈ 85 flakes at 1586×721 (still
+// under the old 104 field), near flakes bigger (r 2.4–5.6) and brighter
+// (opacity .40–.70), far opacity .20–.35, centre-thinning floor .45× → .60×.
+// Sprites, depth layers and drift/sway STILL unchanged — presence only.
 // With boost off (seasonal theme Off / Cozy Cats — snow from Matt's own Falling snow
 // setting) the flakes are the ORIGINAL ones below, parameter for parameter, so that
 // behaviour is exactly as it was before the seasonal system existed.
@@ -51,28 +56,29 @@ const Snow = {
     this.soft = this.boost;
     if (this.soft) this.makeSprites();
     const n = Math.round(this.soft
-      ? Math.min(64, innerWidth * innerHeight / 19000)   // ❄️ soft snow: ≈60 flakes at 1586×721 (Dec 26 prevalence bump)
+      ? Math.min(88, innerWidth * innerHeight / 13500)   // ❄️ soft snow: ≈85 flakes at 1586×721 (Dec 26 prevalence round 2)
       : Math.min(90, innerWidth * innerHeight / 16000)); // original Falling-snow count, untouched
     const mk = (y) => {
       if (!this.soft) return { x: Math.random() * innerWidth, y: y ?? Math.random() * innerHeight, r: 1.2 + Math.random() * 2.8,
         vy: 0.35 + Math.random() * 0.7, sway: Math.random() * Math.PI * 2, sw: 0.006 + Math.random() * 0.012, amp: 0.35, a: 0.45 + Math.random() * 0.45 };
       const near = Math.random() < 0.42;
-      const r = near ? 2.2 + Math.random() * 2.6 : 0.9 + Math.random() * 1.3;
+      const r = near ? 2.4 + Math.random() * 3.2 : 0.9 + Math.random() * 1.3;
       return { x: Math.random() * innerWidth, y: y ?? Math.random() * innerHeight, r,
         vy: near ? 0.55 + Math.random() * 0.6 : 0.25 + Math.random() * 0.3,
         sway: Math.random() * Math.PI * 2, sw: 0.006 + Math.random() * 0.014, amp: 0.2 + Math.random() * 0.5,
-        a: near ? 0.35 + Math.random() * 0.25 : 0.15 + Math.random() * 0.15,
+        a: near ? 0.40 + Math.random() * 0.30 : 0.20 + Math.random() * 0.15,
         sp: near ? (r < 3.4 ? 1 : 2) : (r < 1.5 ? 0 : 1) };
     };
     this.flakes = Array.from({ length: n }, () => mk());
     // ❄️ soft-snow readability falloff: full strength at the top and side edges,
-    // floor .45 over the centre of the play area where the game lives
-    // (Dec 26, 2026: floor raised from .25 — prevalence bump, see header).
+    // floor .60 over the centre of the play area where the game lives
+    // (Dec 26, 2026: floor raised .25 → .45 in the first prevalence bump, then
+    // .45 → .60 in round 2 — see header).
     const zone = (x, y) => {
       const cx = Math.abs(x / innerWidth - .5) * 2; // 0 at centre → 1 at the side edges
       const top = 1 - y / innerHeight;              // 1 at the top → 0 at the bottom
       const m = Math.max(cx, top);
-      return .45 + .55 * m * m;
+      return .60 + .40 * m * m;
     };
     let last = performance.now();
     const tick = (t) => {

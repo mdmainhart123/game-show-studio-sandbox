@@ -99,6 +99,59 @@ Dec 21, 2026. Sandbox-only; nothing here has touched the live repo.
 
 ## Experiments
 
+### Dec 26, 2026 — 👥 Group is the default + ❄️ snow prevalence round 2 (sandbox v20261226-1642)
+
+- **Why:** Matt, reviewing staging: "Default should be Group." and "Snow is
+  still weak." Two small changes, defaults and presence only — no mechanics,
+  no content, content id unchanged. Live untouched.
+- **Group default (fresh state):** `App.start()` in `core.js` gained a
+  fresh-only branch: on starter data the app now starts in the Teams
+  screen's **0 · Group** state (`settings.group = true`, one shared score
+  called Group, colour `#7a5cff`) instead of 3 default teams. The branch
+  runs only when starter data was just created — saved data loads exactly
+  as saved, so **a host's saved teams/group choice always wins** (verified
+  both ways in the harness).
+- **Group default (setup pickers):** every setup picker with a whole-group
+  option now preselects it. The per-game "How to play" selects were never
+  persisted, so they open on the group option every visit:
+  - Match It `#mMode`: "Teams (with points)" → **"No teams — the whole
+    group plays together"** (`all`).
+  - Myth or Fact? `#mfMode`: "Teams take turns (with points)" → **"Everyone
+    together — just for fun"** (`all`).
+  - Draw It `#dMode`: "Teams (with points)" → **"No teams — everyone
+    guesses, just for fun"** (`all`; the rounds field now starts hidden,
+    matching that mode).
+  - Say It `#sMode` and Charades `#cMode`: "Teams (with points)" → **"No
+    teams — just for fun"** (`all`).
+  - Hot Seat `#hWho`: the next team in rotation → **"The whole group
+    (no points)"** (`group`) on a fresh setup. A Next-contestant
+    continuation (`opts.cont`) still preselects the next team — that
+    rotation is carried session state, not a default.
+  - Teams screen itself: the picker already had 0 · Group; in fresh state
+    it now opens selected, via the core change above.
+- **Left alone, deliberately:** Trivia's Play style (🎯 Take turns /
+  👥 Everyone answers — an answering format with no whole-group option,
+  and a persisted setting) and Two Truths' mode (🧠 Topic mode / 🙋 Our
+  stories — a content source). Quiz Board, Spin & Solve, Crossword,
+  Word Guess, Would You Rather? and Escape Room have no who-plays picker:
+  they follow the Teams screen or are whole-group by design.
+- **Snow prevalence round 2** (`app/snow.js`, winter boost path only; the
+  non-boost path is byte-for-byte the original code): count
+  `min(64, area ÷ 19000)` ≈ 60 → **`min(88, area ÷ 13500)` ≈ 85 flakes at
+  1586×721** (still below the old 104-flake field); near flakes r 2.2–4.8
+  → **2.4–5.6** and opacity .35–.60 → **.40–.70**; far opacity .15–.30 →
+  **.20–.35**; centre-thinning floor .45× → **.60×**. Soft radial-gradient
+  sprites, two depth layers, drift/sway (vy ≥ .25) and the Calm gate are
+  unchanged — presence only, no hard static dots.
+- **Verified:** `node --check` on all touched JS; jsdom harness
+  (verify-group-snow.js) at 390×844, 844×390, 768×1024 and 1586×721 —
+  fresh state plus two seeded return states (saved 2-teams/group-off and
+  saved Group) — every picker above confirmed preselected as described,
+  Hot Seat continuation confirmed, snow flakes sampled and checked against
+  the shipped ranges (count 85 at 1586×721), **zero page errors in every
+  run**. jsdom has no layout engine; the visual verdict is Matt's
+  play-test, as usual.
+
 ### Dec 26, 2026 — 🧱 Kindness Cards containment fix: the card panel now contains its rows on phone portrait (sandbox v20261226-2137)
 
 - **Why:** Matt's iPhone screenshot of staging (390×844, Prompt Studio →

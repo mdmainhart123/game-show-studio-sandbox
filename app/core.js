@@ -1,4 +1,4 @@
-const APP_VERSION = '20261226-2137'; // shown at the bottom of the ☰ Menu
+const APP_VERSION = '20261226-1642'; // shown at the bottom of the ☰ Menu
 // Core: storage, teams, screens, scoreboard, modals, sound, confetti.
 const TEAM_COLORS = ['#ff3d8b', '#2f7bff', '#f5a300', '#1fb866', '#9b5bff', '#ff7a1f', '#0fb5c9', '#e0303f', '#72b51c', '#c0399f'];
 const MAX_TEAMS = TEAM_COLORS.length;
@@ -26,6 +26,13 @@ const App = {
     d.cross ||= [];
     d.teams ||= [0, 1, 2].map(i => ({ id: GSData.uid(), name: DEFAULT_TEAM_NAMES[i], color: TEAM_COLORS[i], score: 0 }));
     d.settings = Object.assign({ sound: true, triviaPoints: 100, speedBonus: true, boardDeduct: true, vowelCost: 250, triviaPenalty: 'half', finalRound: true, theme: 'classic', wheelBonus: true }, d.settings || {});
+    if (fresh) { // 👥 GROUP DEFAULT (Dec 26, 2026 — Matt: "Default should be Group."): a first-run app
+      // starts in the Teams screen's 0 · Group state (one shared score called Group) instead of
+      // 3 teams. Only starter data reaches this branch — saved data loads exactly as saved, so a
+      // host's own teams/group choice always wins over the default.
+      d.settings.group = true;
+      d.teams = [{ id: d.teams[0]?.id || GSData.uid(), name: 'Group', color: '#7a5cff', score: 0 }];
+    }
     this.data = d;
     const added = this.applyPacks();
     const mine = this.applyMyContent();

@@ -59,6 +59,8 @@ App.screens.hotseatSetup = (el, opts = {}) => {
   const hsList = [...sources.slice(1).filter(o => o.id.startsWith('ladder:')).sort(byName),
     ...sources.slice(1).filter(o => !o.id.startsWith('ladder:')).sort(byName)];
   const next = opts.nextTeam ?? 0;
+  // 👥 GROUP DEFAULT (Dec 26, 2026 — Matt): a fresh setup preselects "The whole group" in the
+  // Who picker below; a Next-contestant continuation (opts.cont) still preselects the next team.
   el.innerHTML = `
     <div class="setup">
       <h1>🪑 Hot Seat</h1>
@@ -70,8 +72,8 @@ App.screens.hotseatSetup = (el, opts = {}) => {
           ${Archive.options(hsList.map(o => ({ value: o.id, name: o.name, label: o.label, selected: o.id === src })))}</select></label>
         <div class="field-row">
           <label class="field"><span>Who's in the hot seat?</span><select class="input" id="hWho">
-            ${teams.map((t, i) => `<option value="${t.id}" ${i === next % teams.length ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}
-            <option value="group">The whole group (no points)</option></select></label>
+            ${teams.map((t, i) => `<option value="${t.id}" ${opts.cont && i === next % teams.length ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}
+            <option value="group" ${opts.cont ? '' : 'selected'}>The whole group (no points)</option></select></label>
           <label class="field"><span>How many questions?</span><select class="input" id="hCount">
             ${[10, 15].map(n => `<option value="${n}" ${(s.hsCount || 15) === n ? 'selected' : ''}>${n} questions — top prize ${fmt(1000000)}</option>`).join('')}</select></label>
         </div>
