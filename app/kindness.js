@@ -138,7 +138,7 @@ window.KindnessCards = {
           <label class="kc-flabel" for="kcTo">This card is for…</label>
           <input class="input kc-to" id="kcTo" type="text" autocomplete="off" placeholder="Who would you hand this card to?">
         </div>
-        <div class="kc-ideas"><span class="kc-ideas-label">Need an idea?</span>${KC_IDEAS.map(t => `<button class="kc-chip" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+        <div class="kc-ideas"><button class="kc-ideas-toggle" id="kcIdeasToggle" aria-expanded="false" title="Ideas for who this card could be for">💡 Need an idea?<span class="kc-ideas-caret" aria-hidden="true">▾</span></button><span class="kc-ideas-chips" id="kcIdeasChips" hidden>${KC_IDEAS.map(t => `<button class="kc-chip" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</span></div>
         <div class="kc-words-head">
           <span class="kc-flabel" id="kcWordsLabel">The kind words on the card…</span>
           <span class="kc-modes" role="group" aria-label="Write with the pen or type">
@@ -194,6 +194,17 @@ window.KindnessCards = {
     toEl.addEventListener('input', () => { KC.set('to', toEl.value); pager(); });
     wordsEl.addEventListener('input', () => { KC.set('words', wordsEl.value); pager(); });
     $$('.kc-chip', mountEl).forEach(b => b.onclick = () => { KC.set('to', b.dataset.t); toEl.value = b.dataset.t; pager(); Sfx.click(); if (KC.mode === 'pen') cvEl.focus(); else wordsEl.focus(); });
+    // 💡 the idea chips stay tucked away until asked for (Dec 26, 2026, round 3:
+    // they ate up to three rows of the card). One tap on the label opens them,
+    // one more tap tucks them back; picking a chip leaves them open.
+    const ideasBtn = $('#kcIdeasToggle', mountEl), ideasChips = $('#kcIdeasChips', mountEl);
+    ideasBtn.onclick = () => {
+      const open = ideasChips.hidden;
+      ideasChips.hidden = !open;
+      ideasBtn.setAttribute('aria-expanded', String(open));
+      ideasBtn.classList.toggle('open', open);
+      Sfx.click();
+    };
     penB.onclick = () => { if (KC.mode !== 'pen') { KC.mode = 'pen'; Sfx.click(); syncMode(); } };
     typeB.onclick = () => { if (KC.mode !== 'type') { KC.mode = 'type'; Sfx.click(); syncMode(); wordsEl.focus(); } };
     clearB.onclick = async () => {

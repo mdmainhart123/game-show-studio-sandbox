@@ -3497,11 +3497,19 @@ body.season-winter .scorebar { background: rgba(6,20,44,.55); backdrop-filter: b
 /* home: icy title glow + snow caps on the game cards */
 body.season-winter .hm-head h1 { text-shadow: 0 0 26px rgba(150,205,255,.35), 0 3px 0 rgba(2,16,40,.35); }
 body.theme-classic.season-winter .hm-head h1 { text-shadow: 0 0 26px rgba(150,205,255,.30); }
+/* the cap is a drippy melting-snow silhouette (our own inline SVG): an uneven
+   bottom edge with drips of different lengths, a white→pale-blue gradient, and
+   a drop-shadow that follows the drips. It spans the card's full width — the
+   card's own overflow: hidden + 20px radius clips it around the top corners.
+   Slimmer than the old 13px slab: body ≈5px, longest drip ≈16px, and the
+   card's centred icon/title sit well below it. (Dec 26, 2026 — Matt: the old
+   cap "doesn't really look like frost or drippy melting snow.") */
 body.season-winter .hm-card::after {
-  content: ''; position: absolute; left: 5px; right: 5px; top: 0; width: auto; height: 13px;
-  border-radius: 0 0 16px 16px / 0 0 12px 12px;
-  background: linear-gradient(180deg, #ffffff, #d9efff);
-  box-shadow: 0 2px 6px rgba(160,200,240,.35); pointer-events: none;
+  content: ''; position: absolute; left: 0; right: 0; top: 0; width: auto; height: 19px;
+  border-radius: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 300 20%27 preserveAspectRatio=%27none%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%270%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%23ffffff%27/%3E%3Cstop offset=%271%27 stop-color=%27%23d7ecff%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill=%27url(%23g)%27 d=%27M0 0H300V5C294 5 293 11 287 11C281 11 280 5 270 5C262 5 261 15 254 15C247 15 246 5 236 5C228 5 227 9 221 9C215 9 214 5 205 5C196 5 195 13 188 13C181 13 180 5 170 5C162 5 161 8 155 8C149 8 148 5 139 5C130 5 129 17 122 17C115 17 114 5 104 5C96 5 95 10 89 10C83 10 82 5 73 5C64 5 63 14 56 14C49 14 48 5 38 5C30 5 29 9 23 9C17 9 16 5 8 5C4 5 2 5 0 5Z%27/%3E%3C/svg%3E") top left / 100% 100% no-repeat;
+  filter: drop-shadow(0 2px 2px rgba(150,195,240,.35));
+  pointer-events: none;
 }
 body.theme-classic.season-winter .hm-card { background: linear-gradient(180deg, #22345c, #16233f); border-color: rgba(168,208,248,.40); }
 body.theme-classic.season-winter .hm-card::before { display: none; } /* the snow cap takes the top edge over from the accent stripe */
@@ -3753,3 +3761,49 @@ button:focus-visible, a:focus-visible, .btn:focus-visible, .tab:focus-visible,
 /* =====================================================================
    🧹 UI SCRUB END
    ===================================================================== */
+
+/* =====================================================================
+   📱 HEADER OVERLAP FIX + 💌 KINDNESS ROUND 3 (Dec 26, 2026)
+   =====================================================================
+   HEADER: Matt's phone screenshot — on the Editor / Teams / Settings
+   screens the gold "Done ✓" button (a .btn inside #topActions, gold in
+   Classic) slid UNDER the 🔊 sound and ⛶ fullscreen buttons, garbling
+   its label. Root cause: at phone widths the topbar's fixed chrome
+   (brand, nav, sound, fullscreen, menu) leaves ~25px for #topActions;
+   the container may shrink (min-width: 0) but its child button cannot
+   (min-width: auto = its full label), so the button overflowed its box
+   to the right and the later header buttons painted over it. Fix: when
+   #topActions holds an actual button, it drops to its own full-width
+   row under the header on narrow screens — nothing overlaps, nothing
+   is hidden, every control stays reachable. Game bars (title + turn
+   pill, no button) are untouched and keep today's single row. */
+@media (max-width: 900px) {
+  .topbar:has(#topActions > button) { flex-wrap: wrap; row-gap: 6px; }
+  .topbar:has(#topActions > button) #topActions { order: 10; flex: 1 1 100%; justify-content: flex-end; }
+}
+/* the toast is a notification, never a control: let taps pass through it
+   so it can never sit on a header button and swallow the tap */
+.toast { pointer-events: none; }
+
+/* 💌 KINDNESS CARDS ROUND 3 — more room to write (Matt, Dec 26, 2026).
+   The idea chips now hide behind their "Need an idea?" toggle (kindness.js),
+   so the row costs one slim toggle instead of up to three rows of chips.
+   The rest is chrome tightening: smaller Prompt Studio heading in cards
+   mode, tighter setup gaps, slimmer card padding/gaps, and the pager
+   buttons join the chips and Pen/Type toggle as Kindness Cards' own 36px
+   compact controls (the scrub's deliberate compact floor for this card)
+   instead of the generic 44px .btn.sm floor. The containment fix from
+   v20261226-2137 is untouched: min-height chain, in-flow rows, the page
+   scrolls rather than anything overlapping. */
+.setup.ps:has(> #kcMount) { gap: 8px; }
+.setup.ps:has(> #kcMount) h1 { font-size: clamp(24px, 3.6vh, 36px); }
+.kc-card { padding: clamp(10px, 1.5vh, 16px) clamp(14px, 2.6vw, 34px); gap: 6px; }
+.kc-pager .kc-pgbtn { min-height: 36px; }
+.kc-mode { padding-top: 3px; padding-bottom: 3px; }
+.kc-bar { margin-top: 8px; }
+.kc-ideas-toggle { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 4px 12px; border: 1.5px dashed rgba(0,0,0,.22); background: rgba(255,243,248,.55); color: #2b2b2b; border-radius: 999px; font-size: .88em; font-weight: 700; cursor: pointer; }
+.kc-ideas-toggle:hover { border-color: #e75480; }
+.kc-ideas-caret { font-size: .85em; transition: transform .18s; }
+.kc-ideas-toggle.open .kc-ideas-caret { transform: rotate(180deg); }
+.kc-ideas-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex: 1 1 260px; }
+.kc-ideas-chips[hidden] { display: none; }

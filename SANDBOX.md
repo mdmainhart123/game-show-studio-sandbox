@@ -99,6 +99,107 @@ Dec 21, 2026. Sandbox-only; nothing here has touched the live repo.
 
 ## Experiments
 
+### Dec 26, 2026 — 📱 Phone-review fixes: Letters default, header overlap, drippy snow caps, Kindness round 3 (sandbox v20261226-2212)
+
+- **Why:** Matt's phone review of staging, with two screenshots: "Prompt
+  Studio should default on Letters." / "Check out the photos — some
+  elements overlay." (a gold Done button overlapped by the sound and
+  fullscreen icons; thick plain white bars on the game cards) / "The frost
+  doesn't really look like frost or drippy melting snow on the [top] of
+  the cards." / "Kindness Cards still need work and more room to write."
+  Four fixes, sandbox only — live untouched, content id unchanged.
+- **1) Prompt Studio defaults to 💌 Letters** (`app/prompts.js`): the
+  screen entry was restoring the last-used tab from `s.psKind` (journal or
+  cards). Entry now always starts `kind = 'letters'`; `save()` still
+  records the tab on switches within a visit, but nothing reads it back at
+  entry. The Dec 23 blank-screen guard (`if (kind !== 'cards') pick();`)
+  is untouched and now doubly safe — kind can never be 'cards' at entry.
+- **2) Header overlap** (`app/styles.css`, labeled block at the end of the
+  file): the photographed button is the "Done ✓" that Editor / Teams /
+  Settings put in `#topActions` via `App.setTopActions` (gold in Classic —
+  `.btn.pink` is a gold gradient there). Root cause: `#topActions` is a
+  flex child that may shrink (`min-width: 0`, `flex-shrink: 1`), but its
+  child button cannot shrink below its label (`min-width: auto`), so at
+  ~390px — where the fixed header chrome leaves ~25px — the button
+  overflowed its box rightward and the later 🔊/⛶ buttons painted over
+  it. Fix: at ≤900px wide, `.topbar:has(#topActions > button)` wraps and
+  `#topActions` takes `order: 10; flex: 1 1 100%` — its own full-width
+  row under the header, right-aligned. Nothing is hidden or clipped;
+  every control stays reachable. Game bars contain only spans (title +
+  turn pill), so they never match `:has(> button)` and keep the single
+  row — verified explicitly. **Audit of the same class** (positioned /
+  floated elements at 390×844 and 844×390): `.toast` was the one other
+  item that could sit on header controls — it is now
+  `pointer-events: none` (a notification, never a control). Everything
+  else is sound: modals / host menu / dropdown panels (`.gf-menu`,
+  `.fsel-panel`, `.cw-opts`) are overlays by design with backdrops or
+  outside-click close; `.clue-view`, `.qz-intro`, `.hs-overlay`,
+  `.wb-float` live inside `#screen`, below the header; the GoatCounter
+  goat (`.goat-btn`) is Home-only, where the scorebar is hidden; the cat
+  layer, snow layer, confetti, turn banner, score deltas and cat bubbles
+  are all `pointer-events: none`; the Escape Room drag token is
+  user-initiated and transient.
+- **3) Snow caps look like melting snow** (`app/styles.css`, the
+  `body.season-winter .hm-card::after` rule): the 13px white slab with a
+  flat elliptical bottom edge is replaced by an original inline-SVG
+  silhouette (300×20 viewBox, `preserveAspectRatio="none"`): a ≈5px body
+  with nine uneven drips (depths 8–17 units ≈ 8–16px), a white →
+  pale-blue (`#d7ecff`) gradient, and a `drop-shadow` filter so the
+  shadow follows the drips. The pseudo now spans the card's full width
+  and the card's own `overflow: hidden` + 20px radius clips it around the
+  top corners — it reads as snow sitting ON the card. Slimmer than the
+  slab, and the deepest drip (≈16px) stays well clear of the centred
+  medallion/titles (≥ ~25px down on the smallest cards). Applies wherever
+  the season system caps (the home game cards — the only capped panels);
+  Winter mode only, hover/tap transforms carry it with the card, no new
+  animation; Off / Cozy Cats rules untouched.
+- **4) Kindness Cards round 3 — more room to write** (`app/kindness.js` +
+  the same labeled CSS block): the idea chips collapse behind a
+  **💡 Need an idea?** toggle button (new markup: `#kcIdeasToggle` +
+  `#kcIdeasChips[hidden]`; collapsed by default, `aria-expanded` wired,
+  one tap opens, picking a chip still fills the For field and leaves them
+  open). Chrome tightening, containment untouched: Prompt Studio heading
+  shrinks in cards mode only (`clamp(24px, 3.6vh, 36px)`), setup gap
+  14.4px → 8px, card padding `clamp(12px, 2vh, 20px)` →
+  `clamp(10px, 1.5vh, 16px)`, card gap 8px → 6px, Pen/Type vertical
+  padding 4px → 3px, bottom-bar margin 10px → 8px, and the pager buttons
+  take `min-height: 36px` — the card's own compact floor (the same 36px
+  the scrub deliberately set for KC chips), not the generic 44px
+  `.btn.sm` floor. The 44px For-field input floor and the 48px bottom-bar
+  buttons stand. The v20261226-2137 containment rules were not modified:
+  min-height chain, in-flow rows, scroll-instead-of-overlap (the harness
+  re-ran those exact checks green).
+- **Canvas share (analytic, from the shipped CSS — the same model that
+  produced the post-containment figures, which it reproduces):**
+  - 1586×721: card ≈418px tall before → ≈453px after (smaller heading +
+    gaps above the card); fixed chrome inside the card ≈213px → ≈188px;
+    **canvas ≈205px ≈ 49% → ≈265px ≈ 59%**. A point shy of the 60%
+    target: what remains is tap floors (44px For input, 36px pager,
+    36px toggle) and the words row — shrinking further would mean
+    breaking the scrub's floors.
+  - 390×844: card ≈586px → ≈606px; the collapsed chips alone freed the
+    three wrapped chip rows (≈120px → one 36px toggle row); **canvas
+    ≈270px ≈ 46% → ≈387px ≈ 64%**.
+  - At 844×390 the card is taller than the screen and the page scrolls
+    (containment behaviour, by design); at 768×1024 the share computes
+    higher still (≈70%+) since the card is tall and the chrome is fixed.
+- **Verified:** `node --check` on touched JS; CSS braces balanced
+  (3492/3492); jsdom harness at 390×844, 844×390, 768×1024 and 1586×721 —
+  fresh visits plus a return visit seeded with the first run's storage
+  (saved `psKind: 'cards'`) — **zero page errors in all runs**, Prompt
+  Studio opens on Letters in every case (including that return visit),
+  tab switches work, the winter cap computes to the drip SVG at 19px
+  (absent in Off and Cozy Cats), containment checks from the 2137 fix
+  re-run green, and the full KC flow was exercised (toggle expand/collapse,
+  chip → For field, Pen/Type flips, ＋ New card, pager, per-card state).
+  Two jsdom limits, stated plainly: (a) jsdom evaluates `@media` at a
+  fixed 1024px viewport, so the ≤900px header gate could not apply
+  in-harness — its selector and declarations were validated separately
+  with the gate simulated (matches exactly when a button is present;
+  computed wrap/order/basis/justify all as shipped); (b) jsdom has no
+  layout engine, so overlap-freedom and the canvas shares are structural
+  / analytic, not pixels. Matt's phone is the verdict, as usual.
+
 ### Dec 26, 2026 — 👥 Group is the default + ❄️ snow prevalence round 2 (sandbox v20261226-1642)
 
 - **Why:** Matt, reviewing staging: "Default should be Group." and "Snow is
