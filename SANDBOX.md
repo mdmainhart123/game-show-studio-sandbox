@@ -44,7 +44,10 @@ the **seasonal showcase build**: a winter theme with animations, a warm
 sat on top of Winter from Dec 21 until Dec 26, 2026, when Matt had it
 removed — see the Dec 26 entry under Experiments.) Everything seasonal is **additive and off by default**
 — with the seasonal theme set to **Off**, the app is exactly the app of
-Dec 21, 2026. Sandbox-only; nothing here has touched the live repo.
+Dec 21, 2026. The showcase **promoted to live on Dec 28, 2026** (live
+v20261228-0745, commit `e532d4b0`) at Matt's go; the 🎆 New Year mode added
+later that morning (see the Dec 28 entry under Experiments) is the
+sandbox-only piece now.
 
 ### 🔙 Restore point — read this before changing anything
 
@@ -79,6 +82,10 @@ Dec 21, 2026. Sandbox-only; nothing here has touched the live repo.
     Christmas layer through Dec 26; that layer is removed, and a stored
     `xmas` preference now reads as Winter.)
   - **Winter** — the snowy showcase look.
+  - **New Year** — (added Dec 28, 2026, sandbox-only) midnight navy +
+    gold, falling confetti instead of snow, a sparkle band on the home
+    cards instead of snow caps, and a gold party hat on the cats instead
+    of the beanie. See the Dec 28 entry under Experiments.
   - **Cozy Cats** — warm cream/ginger look, paw prints, yarn; the cats
     run this place.
   - **Off** — today's app, untouched.
@@ -98,6 +105,48 @@ Dec 21, 2026. Sandbox-only; nothing here has touched the live repo.
   never a flash.
 
 ## Experiments
+
+### Dec 28, 2026 — 🎆 New Year theme (sandbox v20261228-0806)
+
+- **Why:** the morning the winter build promoted to live, Matt asked for
+  the New Year's theme kicked over — "just be sure not to overwrite any of
+  the others" and "I'd still like to toggle through the themes." So this
+  is a purely ADDITIONAL season mode; nothing existing was overwritten.
+- **What:** a fifth mode, **🎆 New Year** (`gss-season: 'newyear'`), in the
+  Settings picker and the header-button cycle — **Auto · Winter · New Year
+  · Cozy Cats · Off**. Auto still means Winter; a stored `xmas` still
+  reads as Winter; Winter / Cozy Cats / Off behaviour is unchanged (one
+  cosmetic side effect: the mode-change toast now prefixes the picked
+  mode's own icon instead of always ❄️ — Winter's toast is unchanged).
+  The look (one labeled `🎆 NEW YEAR` block in styles.css, keyed off
+  `body.season-newyear`): midnight-navy gradients with gold/violet glows,
+  a midnight header with gold shimmer + trim, midnight surfaces with gold
+  borders, golden title glow, gold medallion rings on Classic, a
+  **sparkle band** (inline-SVG gold/silver/violet stars over a gold wash)
+  on the home cards **instead of** the snow cap — caps stay keyed to
+  Winter only — and a small "🎆 Happy New Year!" banner beside the home
+  title. The sky is **confetti** (new `app/confetti.js`, snow.js's
+  conventions): ≈85 gold/silver/violet paper rectangles at 1586×721 that
+  fall, sway, spin and tumble; snow is forced off in this mode and
+  confetti runs in no other; Calm settles it to the same 10% drift snow
+  uses. The cats wear a **gold party hat** (cone + violet sash/band +
+  star + pom-pom, `kitty.js`) instead of the beanie — seated on `.k-body`
+  with the beanie's discipline: mass above the crown, band at ≈.21–.32em.
+  **No drinks imagery or references anywhere in the mode** — fireworks,
+  confetti, stars, sparkles and the countdown are the whole vocabulary.
+- **Docs in the same push:** the sandbox GUIDE.md 🧪 section was rewritten
+  — it had still described the winter build as "not live yet"; it now
+  records the Dec 28 promotion and lists only this theme as sandbox-only.
+- **Verified:** `node --check` on all touched JS; CSS braces balanced
+  (3519/3519); jsdom harness (151 checks, 0 failures) at 390×844, 844×390,
+  768×1024 and 1586×721 — fresh + return visits for every stored
+  `gss-season` value (auto / winter / newyear / cats / off / legacy xmas /
+  bogus), the per-mode matrix (snow only in Winter; confetti only in New
+  Year, 85 pieces in palette colours; caps only in Winter; sparkle band +
+  banner only in New Year; beanie only in Winter; party hat only in New
+  Year), in-visit toggling through the full cycle, and the Settings
+  picker listing all five modes. jsdom has no layout engine — the hat
+  seating and the band in pixels are Matt's screen verdict, as usual.
 
 ### Dec 26, 2026 — 📱 Phone-review fixes: Letters default, header overlap, drippy snow caps, Kindness round 3 (sandbox v20261226-2212)
 
