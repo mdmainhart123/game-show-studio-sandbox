@@ -1,4 +1,4 @@
-const APP_VERSION = '20261229-1455'; // shown at the bottom of the ☰ Menu
+const APP_VERSION = '20261229-1457'; // shown at the bottom of the ☰ Menu
 // Core: storage, teams, screens, scoreboard, modals, sound, confetti.
 const TEAM_COLORS = ['#ff3d8b', '#2f7bff', '#f5a300', '#1fb866', '#9b5bff', '#ff7a1f', '#0fb5c9', '#e0303f', '#72b51c', '#c0399f'];
 const MAX_TEAMS = TEAM_COLORS.length;
@@ -46,6 +46,18 @@ const App = {
     // the browser's / phone's own Back button does the same as ◀
     try { history.replaceState({ gss: 1 }, ''); history.pushState({ gss: 2 }, ''); } catch (e) {}
     window.addEventListener('popstate', () => { try { history.pushState({ gss: 2 }, ''); } catch (e) {} this.goBack(); });
+    // 🛡️ Long-press armour (app-wide, Dec 29, 2026): suppress the OS context
+    // menu only when it starts on a button-like control — a long press on the
+    // smartboard must never pop copy/paste/highlight over a game. Text fields
+    // keep their normal menu (typing/pasting unaffected); plain text is not a
+    // control, so its menu is untouched too. Selector mirrors the 🛡️ block in
+    // styles.css — keep the two in sync.
+    document.addEventListener('contextmenu', e => {
+      const t = e.target;
+      if (!t || typeof t.closest !== 'function') return;
+      if (t.closest('input, textarea, select, [contenteditable]')) return;
+      if (t.closest('button, .btn, [role="button"], summary, .brand, .qitem, .ans, .team-chip, .cell.slot, .btimer, .bq-st, .clue-x, .wt, .rb, .cw-play, .cwc, .cw-clues li, .cw-nav, .mt-tile, .hs-life, .hs-ans, .hs-bar, .gf-item, .fsel-btn, .fsel-item, .fsel-folder, .act-card, .ps-tab, .ps-chip, .ps-tool, .mf-btn, .tm-step, .wyr-opt, .goat-btn, .tt-card, .tt-lie-pick, .ci-hub, .hm-card, .hm-teams, .hm-tool, .er-obj, .kc-mode, .kc-chip, .kc-ideas-toggle, .nav-btn, .nav-arrow')) e.preventDefault();
+    });
     $('#fsBtn').onclick = () => this.toggleFullscreen();
     $('#sndBtn').onclick = () => this.setSound(!this.data.settings.sound);
     this.paintSound();

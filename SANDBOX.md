@@ -106,6 +106,28 @@ sandbox-only piece now.
 
 ## Experiments
 
+### Dec 29, 2026 — 🛡️ Long-press armour applied app-wide (sandbox v20261229-1457)
+
+- **Why:** Matt, Dec 29, 2026: "Good call on armoring those buttons. Feel
+  free to apply that to all buttons if you don't think it would conflict
+  with anything." The Say It re-peek armour (v20261229-1443) is now one
+  labeled `🛡️ LONG-PRESS ARMOUR` block in `styles.css` (callout off,
+  selection off, `touch-action: manipulation` on `button`, `.btn`,
+  `[role="button"]`, `summary` + the app's tappable classes) plus one
+  delegated `contextmenu` guard in `App.init` (`core.js`) that suppresses
+  the OS menu only on those controls.
+- **Conflict audit (nothing armoured that shouldn't be):** text fields
+  (`input`/`select`/`textarea`) keep `user-select: text` and their normal
+  menu — typing/selecting/pasting verified working in Teams name fields,
+  Settings selects, Prompt Studio and the Kindness Cards Type-mode
+  textarea; pen canvases (Whiteboard, Kindness ink, Draw It) keep their
+  own `touch-action: none`; the Timer's draggable cat (`.tm-runner`) is
+  excluded on purpose and keeps its drag rules. No long-press timers,
+  HTML5 drag-and-drop, or range sliders exist anywhere in the app.
+- **Verified:** jsdom harness, 67 checks / 0 failures — home, Teams,
+  Settings, Prompt Studio + Kindness tab, Whiteboard, Timer; fresh +
+  return at 1586×721 and 390×844; zero page errors. Details in GUIDE §🧪.
+
 ### Dec 29, 2026 — 🪑 Hot Seat: 📞 Phone a Peer joins the whole-group line-up (sandbox v20261229-1455)
 
 - **Why:** Matt, Dec 29, 2026: "In group hot seat, we should have two

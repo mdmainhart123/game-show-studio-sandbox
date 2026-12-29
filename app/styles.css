@@ -650,6 +650,35 @@ body.theme-classic .wt.flip.pending { background: rgba(255,255,255,.12); border-
 html { -webkit-text-size-adjust: 100%; }
 button { touch-action: manipulation; }
 
+/* =====================================================================
+   🛡️ LONG-PRESS ARMOUR (app-wide, Dec 29, 2026 — Matt approved after the
+   Say It re-peek build). A long press on any button-like control must
+   never pop the smartboard's copy/paste/highlight callout: no callout,
+   no selection, manipulation-only touch (no double-tap zoom delay).
+   Deliberately NOT covered, by audit:
+   - input / select / textarea keep user-select:text (base rule above) —
+     typing, selecting and pasting in Prompt Studio, Kindness Cards type
+     mode, the Editor and name fields work exactly as before;
+   - the pen canvases (.wb-board canvas, .kc-inkwrap canvas, Draw It)
+     keep their own touch-action:none pointer handling;
+   - the Timer's draggable cat (.tm-runner) keeps its own drag rules —
+     it already carries user-select:none + touch-action:none;
+   - plain reading text is untouched by this block (body already sets
+     user-select:none globally; nothing here changes that either way).
+   The matching contextmenu guard lives in core.js (App.init) and mirrors
+   this selector list — keep the two in sync. Revert = delete this block
+   + the core.js guard.
+   ===================================================================== */
+button, .btn, [role="button"], summary,
+.brand, .qitem, .ans, .team-chip, .cell.slot, .btimer, .bq-st, .clue-x, .wt, .rb,
+.cw-play, .cwc, .cw-clues li, .cw-nav, .mt-tile, .hs-life, .hs-ans, .hs-bar,
+.gf-item, .fsel-btn, .fsel-item, .fsel-folder, .act-card, .ps-tab, .ps-chip, .ps-tool,
+.mf-btn, .tm-step, .wyr-opt, .goat-btn, .tt-card, .tt-lie-pick, .ci-hub,
+.hm-card, .hm-teams, .hm-tool, .er-obj, .kc-mode, .kc-chip, .kc-ideas-toggle,
+.nav-btn, .nav-arrow {
+  -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: manipulation;
+}
+
 /* ---------- Portrait phones (narrow) ---------- */
 @media (max-width: 760px) and (min-height: 501px) {
   .topbar { padding: 8px 10px; gap: 6px; }
