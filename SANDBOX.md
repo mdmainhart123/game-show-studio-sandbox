@@ -106,6 +106,52 @@ sandbox-only piece now.
 
 ## Experiments
 
+### Dec 29, 2026 — 🪑 Hot Seat: 📞 Phone a Peer joins the whole-group line-up (sandbox v20261229-1455)
+
+- **Why:** Matt, Dec 29, 2026: "In group hot seat, we should have two
+  Googles, a 50/50 and a phone a friend. Let's try those lifelines.
+  Phone a friend should be 60 seconds but the time on the test is
+  good." The whole-group game already had the two Googles and the
+  50:50 — but it was the one mode with **no Phone at all**: its
+  line-up swapped Ask the Group *and* Phone a Peer out for the second
+  Google It plus the three group lifelines.
+- **What:** the 📞 Phone button now renders in whole-group games too,
+  and its handler is wired unconditionally instead of only when a
+  team is in the seat. It is the **same implementation** the solo and
+  team modes already use — same overlay (headed "📞 Phone a Peer",
+  button title "Phone a Peer — 60 seconds with one person" — the
+  shipped label is unchanged), same **60-second** ring clock, same
+  once-per-game charge tracked in the same `used.phone` slot. The
+  group `LIFE` array gains `['hPhone', 'phone']`; nothing else in
+  the line-up moved — 🔄 Switch the Question, 🤫 Silent Vote and
+  🎤 Quiet Voice all stay (Matt is still testing them), so the group
+  now plays with seven lifelines and the setup screen's count says
+  "seven when the whole group plays". The How to Play Hot Seat
+  paragraph in `core.js` was updated to match. Group Phone was not
+  "already 60s" — there was no group Phone; the 60 seconds is the
+  existing solo/team duration, carried over untouched, exactly the
+  timing mechanism Matt said tested well.
+- **Line-ups after this change:** team in the seat (2+ teams) —
+  50:50, 👥 Ask the Group, 📞 Phone a Peer 60s, 🔍 Google It;
+  single team — 50:50, 🔍 Google It ×2, 📞 Phone a Peer 60s;
+  whole group — 50:50, 🔍 Google It ×2, 📞 Phone a Peer 60s,
+  🔄 Switch the Question, 🤫 Silent Vote, 🎤 Quiet Voice.
+- **Untouched:** the solo/single-team and team-rotation line-ups,
+  every other lifeline's mechanics, question flow, scoring, strikes
+  and the per-question timer.
+- **Verified:** `node --check` on hotseat.js and core.js; jsdom
+  harness (156 checks, 0 failures) driving real Hot Seat games —
+  whole-group fresh at 1586×721 and on a return visit at 390×844
+  with saved storage: the line-up is present and live at game start,
+  Google #1's 30-second overlay leaves Google #2 live (independent
+  charges), Phone opens under the "Phone a Peer" heading with the
+  clock at exactly 60, 50:50 removes two answers once, spent
+  lifelines stay spent across questions and reset in a new game;
+  plus a solo game and a 3-team game confirming their line-ups and
+  Phone behaviour are exactly as before. Zero page errors in every
+  run. Live untouched (gameplay change — sandbox until Matt
+  promotes it).
+
 ### Dec 29, 2026 — 👀 Say It: "Peek again" tap-to-reveal (sandbox v20261229-1443)
 
 - **Why:** Matt, Dec 29, 2026: "In say it don't say it, we need another
