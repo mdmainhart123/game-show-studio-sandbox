@@ -1679,6 +1679,12 @@ body.theme-classic .game-card.sayit { --accent: #b85454; } body.theme-classic .g
 /* Say It */
 .si .dr-top { min-height: 40px; height: auto; }
 .si-tally { font-weight: 700; }
+/* 👀 Peek again (Say It): tap-to-reveal in the top bar, only while describing.
+   Long-press armour: no OS callout / selection menu on the smartboard, on the
+   button, the peek card (first peek and re-peek share it) or the action buttons. */
+.si-repeek { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.si-repeek[hidden] { display: none !important; }
+.si-peek, .si .wh-actions .btn { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .si-clock.dr-clock { font-size: clamp(60px, 12vh, 120px); margin: 6px auto 0; }
 .si-ban { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; margin: 14px 0 6px; font-size: clamp(18px, 2.4vw, 30px); }
 .si-ban > span { color: #ff8a8a; font-weight: 700; }

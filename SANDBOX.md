@@ -106,6 +106,61 @@ sandbox-only piece now.
 
 ## Experiments
 
+### Dec 29, 2026 — 👀 Say It: "Peek again" tap-to-reveal (sandbox v20261229-1443)
+
+- **Why:** Matt, Dec 29, 2026: "In say it don't say it, we need another
+  peek button somewhere after the clue giver peeks, in case they forget
+  the clue and what not to say." Say It's flow was one-peek: the word and
+  its "don't say" list showed for 5 seconds before describing, then were
+  gone for the whole turn.
+- **Design change, same day:** the first build used press-and-hold to
+  reveal. Matt reported from his classroom smartboard that a long press
+  pops the OS copy/paste/highlight menu — hold is out. The shipped
+  interaction is a plain **tap**.
+- **What:** a **👀 Peek again** button (`#sRepeek`, ghost `btn sm`) in
+  the play screen's top bar, beside the tally pill. It exists only while
+  describing (phase `say`) — hidden on the ready screen, during the
+  first peek, between words and at turn end, so the flow can't be
+  cheated. **One tap** swaps the card to the exact peek card the first
+  look used (same `peekCardHTML` markup: the word + the full don't-say
+  chips, with a 3-second hide bar); it **hides itself after ~3 seconds**,
+  and a **second tap hides it sooner** — it never latches on a shared
+  board. Purely visual: the clock is never paused or reset (it keeps
+  counting behind the swap and repaints at its true value when the
+  reveal ends), scoring and round state are untouched, and it can be
+  used any number of times per word. **Long-press armour:** the button,
+  the peek card and the action buttons carry `user-select: none`,
+  `-webkit-touch-callout: none` (button also `touch-action:
+  manipulation`), and a screen-level `contextmenu` handler suppresses
+  the OS menu anywhere on the play screen — so no press, however long,
+  can pop a menu or selection over the secret. That armour also covers
+  the existing first-peek controls (the 👀 Peek button is a plain tap
+  and never relied on hold, but it and the word card it reveals can no
+  longer be long-pressed into the OS menu either). The first peek now
+  renders through the same shared `peekCardHTML`, so the two looks
+  can't drift apart.
+- **Siblings (report only, unchanged):** Draw It already has this —
+  its whiteboard toolbar carries a 👀 Peek button that re-opens the
+  peek mid-drawing (and its post-peek card even says "Tap 👀 Peek again
+  if you need another look"). Charades shares Say It's one-peek
+  limitation exactly: peek between words, nothing during the acting
+  phase.
+- **Verified:** `node --check` on sayit.js; CSS braces balanced
+  (3522/3522); jsdom harness (83 checks, 0 failures) driving full Say It
+  rounds — fresh at 1586×721 and a return visit at 390×844 with the
+  first run's saved storage, plus a no-clock round: no re-peek before
+  the first peek or during it, visible while describing, a tap reveals
+  the same word + full don't-say list, a second tap hides it, left
+  alone it auto-hides at ~3s, the clock's seconds keep counting through
+  the reveals (no pause/reset), tally unchanged across repeated
+  re-peeks, the control is gone between words and at turn end, and the
+  armour checks pass (computed `user-select: none` /
+  `touch-action: manipulation` on the button, `contextmenu` suppressed
+  on the button, the peek card and the first-peek button); zero page
+  errors in every run. jsdom has no layout engine and no OS menus — the
+  button's fit in the top bar, and the long-press behaviour on the real
+  board, are Matt's verdict.
+
 ### Dec 28, 2026 — 🎆 New Year theme (sandbox v20261228-0806)
 
 - **Why:** the morning the winter build promoted to live, Matt asked for
