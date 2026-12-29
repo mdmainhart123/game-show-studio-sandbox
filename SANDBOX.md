@@ -106,6 +106,23 @@ sandbox-only piece now.
 
 ## Experiments
 
+### Dec 29, 2026 — 🪑 Hot Seat: whole-group line-up trimmed to just the four (sandbox v20261229-1501)
+
+- **Why:** Matt's verdict on the group lifelines he'd been testing, chosen
+  on the options widget: "Trim group Hot Seat to just the four."
+- **Change:** whole-group games now offer exactly 50:50, 🔍 Google It ×2
+  and 📞 Phone a Peer (60s). 🔄 Switch the Question, 🤫 Silent Vote and
+  🎤 Quiet Voice are out of the group `LIFE` array and their buttons are
+  no longer rendered in group play — but their implementations stay in
+  `hotseat.js`, guarded on the button existing, so the trim is
+  restorable. Team-rotation and solo line-ups untouched. Setup count
+  text ("seven when the whole group plays") and the How to Play
+  paragraph updated to match.
+- **Verified:** jsdom harness, 160 checks / 0 failures — group games
+  fresh at 1586×721 + return at 390×844 start with exactly four lifeline
+  buttons, removed lifelines nowhere in group play, spent states and
+  new-game reset intact; solo and team games behaviour-identical.
+
 ### Dec 29, 2026 — 🛡️ Long-press armour applied app-wide (sandbox v20261229-1457)
 
 - **Why:** Matt, Dec 29, 2026: "Good call on armoring those buttons. Feel
