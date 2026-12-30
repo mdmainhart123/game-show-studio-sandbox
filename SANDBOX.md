@@ -106,6 +106,26 @@ sandbox-only piece now.
 
 ## Experiments
 
+### Dec 30, 2026 — 🎆 Auto rings in the New Year (sandbox v20261230-1026, shipped to live the same step)
+
+- **Why:** Matt's direct instruction: "make the live version we just
+  pushed have the new years theme as default." Shipped straight to live
+  (live v20261230-1023) as a one-off exception to sandbox-first, with the
+  identical change applied here so the repos stay in sync.
+- **Change:** `Season.autoResolved()` in `app/season.js` — with the
+  preference on **Auto**, the resolved mode is 🎆 New Year for visits
+  through Jan 2, 2027 (visitor-local date < Jan 3, 2027), then ❄️ Winter.
+  Explicit picks (Winter / New Year / Cozy Cats / Off) and the stored
+  'xmas' → Winter migration are untouched. The header theme button shows
+  the resolved icon while on Auto, and the Settings picker's Auto entry
+  names the current resolution via `Season.autoLabel()` (`app/core.js`).
+- **Verified:** jsdom harness with the date stubbed in the test window
+  only, 467 checks / 0 failures per repo tree — stored Auto → New Year
+  (confetti, 🎆 icon, party hat) at Dec 30, 2026 and Jan 2, 2027, →
+  Winter (boosted snow, caps, beanie) at Jan 3 and Jan 5, 2027; explicit
+  values identical at both dates; fresh + return visits at 1586×721 and
+  390×844, zero page errors.
+
 ### Dec 29, 2026 — 🪑 Hot Seat: whole-group line-up trimmed to just the four (sandbox v20261229-1501)
 
 - **Why:** Matt's verdict on the group lifelines he'd been testing, chosen
