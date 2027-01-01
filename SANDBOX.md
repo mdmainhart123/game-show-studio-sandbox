@@ -106,6 +106,32 @@ sandbox-only piece now.
 
 ## Experiments
 
+### Dec 31, 2026 — 🎆 Confetti resize fix (sandbox v20261231-1055) — READY TO PUSH, NOT PUSHED
+
+- **Why:** Matt photographed the New Year confetti bunched into the
+  question-card box on his smartboard (Hot Seat, Q14) and reports it in
+  all games, occasionally: "the confetti moved to that box and doesn't
+  fall all over the entire screen."
+- **Root cause (harness-proven):** in `app/confetti.js`, the ambient
+  layer's pieces are scattered from `innerWidth`/`innerHeight` and the
+  piece count is computed from the window's area once, at
+  `Confetti.start()`. `fit()` (the resize handler) resized only the
+  canvas backing store — never the pieces or the count. Any resize
+  after start (the ⛶ fullscreen button, maximising, a resolution
+  change) left the confetti falling inside the old window's box at the
+  old, smaller count (e.g. start at 760×500 → 28 pieces; fullscreen to
+  1586×721 → still 28, all in the old box, ~0 in the new right half).
+- **Fix:** on a real size change, `fit()` re-scatters the pieces across
+  the new viewport and tops the count up (or trims it) to the new
+  size's number. `app/confetti.js` only; look, colours, per-size
+  counts, Calm behaviour unchanged. snow.js carries the same latent
+  pattern — deliberately not touched in this change set.
+- **Status:** verified in the jsdom harness (the B-FIX assertions fail
+  on the live code and pass here; baseline/season-cycling/DPR/burst
+  scenarios all pass; zero page errors). Working tree only — NOT
+  pushed to the sandbox remote, NOT promoted to live. Matt decides
+  after his Dec 31 demo.
+
 ### Dec 30, 2026 — 🎆 Auto rings in the New Year (sandbox v20261230-1026, shipped to live the same step)
 
 - **Why:** Matt's direct instruction: "make the live version we just
