@@ -106,7 +106,41 @@ sandbox-only piece now.
 
 ## Experiments
 
-### Dec 31, 2026 — 🎆 Confetti resize fix (sandbox v20261231-1055) — READY TO PUSH, NOT PUSHED
+### Jan 1, 2027 — ❄️ Snow resize fix (sandbox v20270101-1505) — IN FLIGHT to live in the same sequence
+
+- **Why:** the Jan 1 intense audit proved `app/snow.js` carries the
+  identical stale-scatter pattern the confetti fix just cured: flake
+  count and scatter are computed once, at `Snow.start()`, and `fit()`
+  resized only the canvas. A resize after start (the ⛶ fullscreen
+  button, maximising, a resolution change) left the snow at the old,
+  smaller count — start at 760×500 → 28 flakes; fullscreen to
+  1586×721 → still 28 instead of ≈85. The spread self-healed as
+  flakes recycled, but the density never recovered. With Winter
+  taking over Auto on Jan 3, Matt's normal load-then-fullscreen flow
+  would have run thin snow all session. Matt's go: "Fix the snow the
+  same way now."
+- **Fix:** on a real size change, `fit()` re-scatters the flakes
+  across the new viewport and tops the count up (or trims it) to the
+  new size's number — the same approach as `confetti.js`. Both count
+  formulas preserved exactly (soft/boost `min(88, area ÷ 13500)`;
+  original Falling-snow `min(90, area ÷ 16000)`), as are the two
+  depth layers, flake look/sizes/speeds, sprites, and the Calm gate.
+  `app/snow.js` is the only code change.
+- **Verified:** new jsdom snow harness mirroring the confetti
+  scenarios — 35/35 (grow tops up to 85 with immediate full-width
+  coverage, shrink trims to 28, mid-fall + repeated resizes, no-change
+  resize leaves flakes untouched, season cycling leaves one layer,
+  fresh + return at 1586×721 and 390×844, non-boost flakes re-count
+  too, zero page errors). Season regression 464/464, confetti harness
+  20/20, `node --check` clean.
+- **Housekeeping in the same push:** the GUIDE 🧪 section is fully
+  reconciled (everything previously listed there is live; the sandbox
+  GUIDE is re-synced to the live GUIDE plus the rewritten 🧪
+  section), and the two superseded harnesses
+  (`hotseat-group-phone-harness`, `ny-harness`) are marked retired in
+  the audit folder, naming their successors.
+
+### Dec 31, 2026 — 🎆 Confetti resize fix (sandbox v20261231-1055) — PUSHED to sandbox Jan 1, 2027; promoted to live the same day (live v20261231-1055)
 
 - **Why:** Matt photographed the New Year confetti bunched into the
   question-card box on his smartboard (Hot Seat, Q14) and reports it in
@@ -128,9 +162,9 @@ sandbox-only piece now.
   pattern — deliberately not touched in this change set.
 - **Status:** verified in the jsdom harness (the B-FIX assertions fail
   on the live code and pass here; baseline/season-cycling/DPR/burst
-  scenarios all pass; zero page errors). Working tree only — NOT
-  pushed to the sandbox remote, NOT promoted to live. Matt decides
-  after his Dec 31 demo.
+  scenarios all pass; zero page errors). Held over Matt's Dec 31 demo
+  day, then pushed to the sandbox Jan 1, 2027 at his go and promoted
+  to live the same day (live v20261231-1055).
 
 ### Dec 30, 2026 — 🎆 Auto rings in the New Year (sandbox v20261230-1026, shipped to live the same step)
 
