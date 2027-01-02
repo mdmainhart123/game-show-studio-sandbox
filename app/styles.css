@@ -690,6 +690,13 @@ button, .btn, [role="button"], summary,
   .fs-btn { width: 38px; height: 38px; font-size: 18px; }
   .menu-btn { padding: 7px 12px; font-size: 18px; }
   .menu-btn .mlabel { display: none; }
+  /* 📱 header fit (Jan 1, 2027): at 390px the full brand row pushed ⛶/☰ off
+     the right edge — the BETA pill gives up its width and the header
+     buttons take the smaller phone size, so every control stays on screen */
+  .brand .beta-badge { display: none; }
+  .brand .icon-btn { width: 38px; height: 38px; }
+  .nav-btns { gap: 4px; margin-left: 0; }
+  .nav-btn, .snd-btn { width: 38px; height: 38px; font-size: 17px; }
   .turn-pill, .turn-pill.sm { font-size: 13px; padding: 5px 10px; max-width: 34vw; overflow: hidden; text-overflow: ellipsis; }
   #screen { padding: 12px; }
   .btn { font-size: 16px; padding: 10px 16px; }
@@ -821,6 +828,14 @@ button, .btn, [role="button"], summary,
   /* demo strip */
   .demo-strip { height: auto; flex-wrap: wrap; padding: 6px 10px; gap: 6px; }
   .demo-caption { order: 3; flex-basis: 100%; font-size: 14px; }
+}
+
+/* ---------- Very narrow portrait phones: the wordmark steps aside ---------- */
+@media (max-width: 480px) and (min-height: 501px) {
+  /* 📱 header fit, part 2 (Jan 1, 2027): under ~480px the "Game Show Studio"
+     wordmark text itself is what crowds the controls out — the logo and the
+     season button stay as the brand (still the Home tap target) */
+  .brand > span:not(.beta-badge) { display: none; }
 }
 
 /* ---------- Landscape phones (short) ---------- */
@@ -3703,6 +3718,12 @@ body.season-newyear .scorebar { background: rgba(8,6,26,.55); backdrop-filter: b
 /* home: golden title glow, a small Happy New Year banner by the title, and the sparkle band on the cards */
 body.season-newyear .hm-head { position: relative; }
 body.season-newyear .hm-head::after { content: '🎆 Happy New Year!'; position: absolute; right: 5%; top: 2px; font-size: clamp(17px, 3vh, 26px); font-weight: 800; letter-spacing: .02em; color: #ffd23f; transform: rotate(-2deg); text-shadow: 0 0 14px rgba(255,210,63,.45), 0 2px 0 rgba(40,24,0,.35); }
+/* 📱 portrait phones (Jan 1, 2027): the floated corner banner lands ON TOP of
+   "LET'S PLAY!" at phone widths — there it takes its own line above the title */
+@media (max-width: 760px) and (min-height: 501px) {
+  body.season-newyear .hm-head { display: flex; flex-direction: column; }
+  body.season-newyear .hm-head::after { position: static; order: -1; align-self: center; transform: none; font-size: 17px; margin: 0 0 2px; white-space: nowrap; }
+}
 body.season-newyear .hm-head h1 { text-shadow: 0 0 26px rgba(255,210,63,.35), 0 3px 0 rgba(24,14,0,.35); }
 body.theme-classic.season-newyear .hm-head h1 { text-shadow: 0 0 26px rgba(255,210,63,.30); }
 /* the sparkle band: our own inline-SVG four-point stars + dots in gold /

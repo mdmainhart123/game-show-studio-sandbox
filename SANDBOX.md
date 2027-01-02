@@ -106,6 +106,61 @@ sandbox-only piece now.
 
 ## Experiments
 
+### Jan 1, 2027 — 🔗🐈 Deep-link routing fix + kitty nap fix + 📱 phone header/banner fixes (sandbox v20270101-2117) — SANDBOX ONLY
+
+- **Why:** Matt tested the Lubbock deep link on his iPhone (~9:09 PM ET) and
+  landed on **Home** — in the in-app browser AND in real Safari. This build
+  is the diagnosis and the fix.
+- **🔍 ROOT CAUSE (record this — future builds need it):** the deployed
+  v20270101-2051 build was **correct but deaf**. Deployment was exonerated
+  (the served `index.html`/`core.js` were fetched and are byte-identical to
+  the repo, v20270101-2051, `openDeepLink` present), and the code was
+  exonerated by running the **served** files in the harness with the cat
+  enabled and full normal init: a fresh load of `#myth-or-fact/lubbock`
+  routes to Myth or Fact? with Lubbock preselected — fresh and return
+  visits, 390×844 and 1586×721. BUT v2051 read the hash **exactly once, at
+  load**, with no `hashchange`/`pageshow` routing. On Matt's phone the link
+  opened onto a page that was already loaded/restored (he'd had the sandbox
+  open ~25 minutes earlier for the Play Together test), so the fragment
+  change was a **same-document navigation — no reload, no routing** — and
+  Home stayed up. Both browsers failed identically because they share the
+  phone's WebKit page/cache machinery. **Lesson: a deep link must be routed
+  whenever the hash appears, not only at load.**
+- **The fix (`app/core.js`):** `openDeepLink()` now delegates to
+  `routeDeepLink(atLoad)`, called (a) at the end of `App.start()` as
+  before, (b) on `hashchange`, (c) on `pageshow` when the page is restored
+  from the back/forward cache, and (d) once more 800 ms after load in case
+  a webview applies the fragment late. Post-load calls never yank a session
+  Home on an empty/unknown hash, and a hash that already landed is not
+  routed twice (`App._dlHash`). The app itself never sets `location.hash`,
+  so these listeners only ever fire for a real inbound link. The Snow /
+  Kitty / Season init calls in `start()` are also wrapped in try/catch —
+  a decorative layer throwing during init can never block routing again.
+- **🐈 Kitty nap fix (`app/kitty.js` line 213):** the pre-existing
+  ReferenceError flagged in the v20270101-2051 entry below is FIXED —
+  `cat.className = 'kitty nap' + cls` → `'kitty nap'`. (Diagnosis note: the
+  bug was real but **innocent** of the routing failure — it fires seconds
+  after load inside the cat's async scene loop, wrapped in try/finally,
+  and the cat-enabled harness routed fine with it present.)
+- **📱 Phone Home fixes (`app/styles.css`, portrait-phone media queries
+  only — desktop/smartboard rules untouched):** (1) the New Year banner
+  (`.hm-head::after`, floated over the title) now takes its own line above
+  "LET'S PLAY!" at ≤760px wide instead of overlapping it; (2) the top bar
+  no longer clips ⛶/☰ off the right edge at 390px — the BETA pill hides,
+  header buttons take the 38px phone size, and under 480px the "Game Show
+  Studio" wordmark text steps aside (logo + season button stay as the
+  brand/Home target).
+- **Verified:** new `deeplink-cat-harness.js` — 18/18 against the fixed
+  build, run against the pre-fix DEPLOYED build first to convict/acquit
+  (routing 6/6 acquitted; nap + hashchange checks failed pre-fix, pass
+  now): deep link lands at both sizes with the cat wandering, forced nap
+  scene throws nothing and reaches class exactly `kitty nap`, return-visit
+  freshness, and same-document `location.hash` assignment routes with the
+  Lubbock preset. Regressions: deeplink 30/30, playtogether 25/25, season
+  464/464, confetti 20/20, snow 35/35, Hot Seat trim 160/160. CSS fixes
+  verified as scoped to phone media queries only (desktop rules
+  byte-identical); real-pixel layout is Matt's phone verdict, as always.
+
 ### Jan 1, 2027 — 🔗 Per-game deep links + 🧐 Lubbock, Texas Myth or Fact? deck (sandbox v20270101-2051) — SANDBOX ONLY
 
 - **Why:** In Matt's Dec 31 FundView final demo, the panel (playing library
@@ -115,8 +170,9 @@ sandbox-only piece now.
   Myth or Fact? pre-loaded with a Lubbock deck. This build makes that link
   and that deck. Promotion to live and the email are separate, later steps
   on Matt's go.
-- **Deep links (`app/core.js`, `App.openDeepLink`):** the hash is read once
-  at load. `#<game>` opens the Studio straight into that game's entry
+- **Deep links (`app/core.js`, `App.openDeepLink`):** the hash is read at
+  load (and, since v20270101-2117, whenever it changes afterwards — see
+  the fix entry above). `#<game>` opens the Studio straight into that game's entry
   screen instead of Home; no hash or an unknown hash lands on Home exactly
   as before, and all normal navigation works after landing. A deep link is
   a **fresh start**: it never resumes a saved in-progress game, and other
@@ -154,12 +210,13 @@ sandbox-only piece now.
   preset + full-deck play, plain slugs, unknown hash/preset fallbacks,
   return-visit freshness with other saved state intact, Home navigation,
   deck integrity + banned-word grep). Regressions re-run in the same pass.
-- **⚠️ Found, NOT fixed (pre-existing):** `app/kitty.js` line 213 —
-  `cat.className = 'kitty nap' + cls` references an undefined `cls`, so
-  the wandering cat's nap scene throws a ReferenceError a few seconds
-  into the visit whenever the random scene picker chooses "nap." It
-  surfaced by crashing this build's harness; it is in the shipped app
-  (both repos), unrelated to this change, and left for Matt's call.
+- **⚠️ Found here, FIXED in v20270101-2117 (see the entry above):**
+  `app/kitty.js` line 213 — `cat.className = 'kitty nap' + cls`
+  referenced an undefined `cls`, so the wandering cat's nap scene threw
+  a ReferenceError a few seconds into the visit whenever the random
+  scene picker chose "nap." It surfaced by crashing this build's
+  harness; it was in the shipped app (both repos), unrelated to this
+  change.
 
 ### Jan 1, 2027 — 🌐 Play Together (beta): online multiplayer prototype (sandbox v20270101-2037) — SANDBOX ONLY, waiting for Matt's two-device test
 
