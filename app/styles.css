@@ -3931,3 +3931,47 @@ button:focus-visible, a:focus-visible, .btn:focus-visible, .tab:focus-visible,
 .kc-ideas-toggle.open .kc-ideas-caret { transform: rotate(180deg); }
 .kc-ideas-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex: 1 1 260px; }
 .kc-ideas-chips[hidden] { display: none; }
+
+/* ================================================================
+   🌐 PLAY TOGETHER (beta) — sandbox prototype (Jan 1, 2027).
+   Online Myth or Fact?: host screen + phone player screens, built on
+   remote.js. Everything is .pt- prefixed; deleting this block (plus
+   remote.js / playtogether.js and the one HOME_ACTS line) removes the
+   feature cleanly. Tap targets ≥48px; no press-and-hold controls.
+   ================================================================ */
+.pt-choice { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 6px; }
+.pt-choice .btn { min-height: 64px; }
+.pt-center { text-align: center; }
+.pt-joinline { font-size: 19px; margin-bottom: 4px; }
+.pt-code { font-size: clamp(64px, 14vh, 120px); font-weight: 900; letter-spacing: 14px; line-height: 1.05; color: var(--yellow, #ffd23f); text-shadow: 0 4px 0 rgba(0,0,0,.25); }
+.pt-ok { font-size: 16px; opacity: .9; }
+.pt-warn { font-size: 16px; background: rgba(255, 170, 0, .16); border: 1.5px dashed rgba(255, 170, 0, .7); border-radius: 12px; padding: 8px 12px; }
+.pt-ptitle { font-size: 19px; font-weight: 700; margin-bottom: 8px; }
+.pt-players { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.pt-chip { background: #2f7bff; border-radius: 99px; padding: 6px 16px; font-weight: 700; font-size: 17px; color: #fff; }
+.pt-chip.away { opacity: .45; filter: grayscale(.6); }
+.pt-none { font-size: 17px; opacity: .8; margin: 4px 0; }
+.pt-codein { text-transform: uppercase; letter-spacing: 6px; font-size: 26px !important; font-weight: 800; text-align: center; }
+.pt-err { color: #ff8f8f; font-size: 17px; font-weight: 700; margin: 8px 0 0; }
+.pt-bars { display: flex; flex-direction: column; gap: 10px; margin: 10px auto 4px; max-width: 760px; width: 100%; }
+.pt-bar { display: flex; align-items: center; gap: 12px; font-size: 20px; }
+.pt-bar-n { flex: 0 0 118px; font-weight: 800; text-align: right; }
+.pt-track { flex: 1; height: 26px; border-radius: 99px; background: rgba(255,255,255,.14); overflow: hidden; }
+.pt-fill { height: 100%; border-radius: 99px; transition: width .35s ease; }
+.pt-fill.fact { background: linear-gradient(90deg, #4fe3a0, #1a9e63); }
+.pt-fill.myth { background: linear-gradient(90deg, #ffa25e, #e0651f); }
+.pt-voted { text-align: center; font-size: 16px; opacity: .85; }
+.pt-results { display: flex; flex-direction: column; gap: 6px; }
+.pt-result { display: flex; align-items: center; gap: 12px; font-size: 19px; padding: 8px 14px; border-radius: 12px; background: rgba(255,255,255,.07); }
+.pt-result b { flex: 0 1 auto; }
+.pt-result span { opacity: .9; }
+.pt-result .pt-pts { margin-left: auto; font-weight: 800; }
+.pt-result.ok { background: rgba(46, 204, 113, .18); }
+.pt-scores { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 10px 0 2px; }
+.pt-player .mf-btn { min-height: 76px; width: 100%; }
+.pt-vote { display: flex; flex-direction: column; gap: 14px; max-width: 560px; margin: 0 auto; width: 100%; }
+.pt-host .btn:disabled, .pt-player .btn:disabled { opacity: .45; cursor: not-allowed; }
+@media (max-width: 600px) {
+  .pt-code { letter-spacing: 8px; }
+  .pt-bar-n { flex-basis: 92px; font-size: 17px; }
+}

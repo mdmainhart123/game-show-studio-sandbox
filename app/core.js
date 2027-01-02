@@ -1,4 +1,4 @@
-const APP_VERSION = '20270101-1505'; // shown at the bottom of the ☰ Menu
+const APP_VERSION = '20270101-2037'; // shown at the bottom of the ☰ Menu
 // Core: storage, teams, screens, scoreboard, modals, sound, confetti.
 const TEAM_COLORS = ['#ff3d8b', '#2f7bff', '#f5a300', '#1fb866', '#9b5bff', '#ff7a1f', '#0fb5c9', '#e0303f', '#72b51c', '#c0399f'];
 const MAX_TEAMS = TEAM_COLORS.length;
@@ -784,6 +784,7 @@ const HOME_GROUPS = [
   ] },
 ];
 const HOME_ACTS = [
+  ['playTogether', '🌐', 'Play Together (beta)', 'Friends join on their phones'],
   ['prompts', '✍️', 'Prompt Studio', 'Letter &amp; journal prompts'],
   ['checkin', '💬', 'Check-In Wheel', 'Spin to open group'],
   ['gratjar', '🫙', 'Gratitude Jar', 'Pull a slip &amp; share'],

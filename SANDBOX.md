@@ -106,6 +106,53 @@ sandbox-only piece now.
 
 ## Experiments
 
+### Jan 1, 2027 — 🌐 Play Together (beta): online multiplayer prototype (sandbox v20270101-2037) — SANDBOX ONLY, waiting for Matt's two-device test
+
+- **What:** Matt asked for distance play ("others can join online to the
+  same game") and approved a sandbox prototype the same evening. Home →
+  Activities gains one entry, **🌐 Play Together (beta)**. One device
+  hosts 🧐 **Myth or Fact?** and shows a big 4-letter room code; players
+  open the Studio on their phones, enter code + name, and vote ✔ FACT /
+  ✖ MYTH from their own screens. The host screen shows live vote counts
+  (no names during voting), reveals with per-player results, and a
+  running scoreboard. 100 points per right call, same statements as the
+  on-board game (`GS_ACTIVITIES.myths`, via the usual `Cycles.draw`).
+- **Architecture:** new `app/remote.js` is a transport-agnostic sync
+  module — host is authoritative and broadcasts state; players send
+  actions; presence via heartbeat (join / away / back / leave). Game
+  code (`app/playtogether.js`) only talks to that interface, so a
+  production backend can replace the transports without touching the
+  game. Transport 1: **PeerJS** over the free public PeerJS cloud
+  broker, lazy-loaded from CDN only when Play Together is opened (the
+  room code is embedded in the host's peer id); `index.html` CSP now
+  also allows the jsDelivr CDN and the PeerJS broker. Transport 2:
+  **BroadcastChannel loopback** (same-device tabs), used automatically
+  if the broker/CDN is unreachable — the lobby says so honestly
+  ("Test mode"). If everything fails, the feature reports it and every
+  existing game is untouched.
+- **Edge cases handled:** duplicate names get a polite suffix (Sam →
+  Sam 2); mid-game joiners spectate until the next round; a player who
+  goes silent is marked *away* and the game continues; the host ending
+  the game gives players a friendly goodbye screen; the host can't
+  start with an empty room.
+- **Verified:** new jsdom harness (`playtogether-harness.js`) driving
+  the real screens in separate windows over the local transport —
+  host + 3 players: room create/join, lobby presence, duplicate names,
+  round open, both vote, tally, reveal scoring (+100 to exactly the
+  right voter), mid-game spectate, disconnect → away, host end, fresh +
+  return visits, 1586×721 host / 390×844 players, zero page errors —
+  25/25. Regressions: season 464/464, confetti 20/20, snow 35/35,
+  Hot Seat trim 160/160, `node --check` clean. **Not** proven by any
+  harness: real cross-device PeerJS behavior — that's Matt's
+  two-device test on this staging site.
+- **Known limits / next step:** the public PeerJS broker is
+  prototype-grade (free community relay, no SLA). Production =
+  activating a Firebase backend behind the same `remote.js` interface;
+  that needs one short Google-account step with Matt. No existing game
+  files changed (one HOME_ACTS line + version stamps in `core.js`;
+  script tags + CSP in `index.html`; data files untouched; content id
+  unchanged).
+
 ### Jan 1, 2027 — ❄️ Snow resize fix (sandbox v20270101-1505) — IN FLIGHT to live in the same sequence
 
 - **Why:** the Jan 1 intense audit proved `app/snow.js` carries the
