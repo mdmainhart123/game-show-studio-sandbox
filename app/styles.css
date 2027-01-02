@@ -2042,6 +2042,33 @@ body.theme-classic .act-card { background: linear-gradient(180deg, var(--navy-2)
 .mf-btn.fact { background: linear-gradient(145deg, #4fe3a0, #1a9e63); }
 body.theme-classic .mf-btn { box-shadow: none; border-radius: 12px; }
 @media (max-width: 760px) { .mf-btn { flex: 1; padding: 14px 10px; } .mf-stamp { border-width: 4px; padding: 0 14px; } }
+/* 📱 MYTH OR FACT PHONE FIT (Jan 1, 2027 — Matt's iPhone screenshot of the
+   Lubbock deck, reveal state): the play screen overflowed a portrait phone
+   three ways at once. (1) The stamp's font-size is driven by viewport
+   HEIGHT (11vh ≈ 93px on a 390×844 phone), so "🧐 MYTH!" carried a ~550px
+   min-content width — and a flex item never shrinks below its min-content,
+   so the card frame spilled past both edges of the screen. (2) .mf was
+   height:100% with the card at flex:1 / min-height:0, so a reveal taller
+   than the screen stayed locked in a screen-height box and its centred
+   content spilled out of the card — up under the header, and down over the
+   Next button (the button never floated; the why-text was painting over
+   its row). Fixes, portrait phones only, following the Kindness
+   containment pattern: .mf becomes min-height:100% so it GROWS and #screen
+   scrolls; the card is flex:1 0 auto so it can never be shorter than its
+   content (no spill in either direction — and it still fills the screen
+   and centres when the content is short); the stamp is sized off viewport
+   WIDTH and capped to the card; the statement, why and vote buttons drop
+   a notch so a whole reveal sits closer to one screenful. Nothing here
+   matches ≥761px wide or ≤500px tall, so the smartboard is untouched. */
+@media (max-width: 760px) and (min-height: 501px) {
+  .mf { height: auto; min-height: 100%; }
+  .mf .mf-card { flex: 1 0 auto; min-width: 0; }
+  .mf .mf-card > * { min-width: 0; max-width: 100%; }
+  .mf .mf-stamp { font-size: clamp(30px, 12vw, 52px); letter-spacing: 1px; }
+  .mf .mf-s { font-size: clamp(28px, 5vh, 44px); }
+  .mf .mf-why { font-size: clamp(18px, 2.9vh, 26px); padding: 10px 16px; }
+  .mf .mf-btn { font-size: clamp(21px, 3.6vh, 32px); letter-spacing: 1px; }
+}
 
 /* ===== 🫙 Gratitude Jar ===== */
 .gj { display: flex; align-items: center; justify-content: center; gap: clamp(20px, 4vw, 70px); height: 100%; max-width: 1400px; margin: 0 auto; }

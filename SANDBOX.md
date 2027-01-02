@@ -106,6 +106,62 @@ sandbox-only piece now.
 
 ## Experiments
 
+### Jan 1, 2027 — 🧐📱 Myth or Fact? phone fit: the reveal now fits a portrait phone (sandbox v20270101-2138) — SANDBOX ONLY
+
+- **Why:** Matt retested the Lubbock deep link on his iPhone (~9:35 PM ET).
+  The routing fix worked — he landed in the deck — but the reveal state
+  didn't fit his phone: the "MYTH!" stamp was clipped at both edges, the
+  card frame ran past both sides of the screen, the why-text spilled out
+  of the card's bottom (running over the Next button and off behind the
+  browser chrome), and the card top disappeared under the header.
+- **🔍 ROOT CAUSE (two halves, both in the base `.mf` CSS):** (1) The
+  stamp's font-size is driven by viewport **height** — `clamp(48px, 11vh,
+  120px)` ≈ 93px on a 390×844 phone — so "🧐 MYTH!" had a ~550px
+  min-content width, and a flex item never shrinks below its min-content:
+  the card (and its frame) overflowed the 390px screen on both sides.
+  (2) `.mf` was `height: 100%` with the card at `flex: 1; min-height: 0`,
+  so a reveal taller than the screen stayed locked in a screen-height
+  box and its **centred** content spilled symmetrically out of the card —
+  up under the header and down over the Next button's row. The button
+  never floated; the why-text was painting over it.
+- **The fix (`app/styles.css`, ONE new block, marker "📱 MYTH OR FACT
+  PHONE FIT"):** a single `@media (max-width: 760px) and (min-height:
+  501px)` block — the Kindness containment pattern. `.mf` becomes
+  `height: auto; min-height: 100%` so it **grows** and `#screen` scrolls;
+  the card becomes `flex: 1 0 auto` so it can never be shorter than its
+  content (no spill in either direction, and it still fills the screen
+  and centres when the content is short); card children are capped
+  (`min-width: 0; max-width: 100%`); the stamp is sized off viewport
+  **width** (`clamp(30px, 12vw, 52px)`, letter-spacing 1px); statement,
+  why and vote-button type drop a notch so a whole reveal sits closer to
+  one screenful. Scope: Myth or Fact? only (setup, voting, reveal,
+  finish). **Desktop is provably untouched:** the styles.css diff against
+  the pre-fix file is a pure insertion (+27 lines, −0), every new rule
+  lives inside the phone-only media condition, and the base `.mf` rules
+  are verbatim (asserted in the harness).
+- **Verified:** new `mythfact-phone-harness.js` **35/35** — Part A boots
+  the real app at 390×844 and plays the full Lubbock deck (deep link →
+  setup → 12 reveals → finish), asserting Next sits in normal flow after
+  the card on every round (static position, outside the card, actions row
+  follows the card) with zero errors; Part B is computed-style analysis
+  (jsdom has no layout engine and ignores @media widths — probed) that
+  evaluates the geometry arithmetically with **real Fredoka 700 glyph
+  advances measured via fontTools** (MYTH! 2.985em · FACT! 2.843em ·
+  Great job! 4.501em; emoji 1.2em; ×1.11 safety): "🧐 MYTH!" ≈273px and
+  "✅ FACT!" ≈265px vs the card's ≈315px inner width at 390px — both fit
+  on one line; "🎉 Great job!" (≈357px) wraps to two lines **inside** the
+  card (no nowrap anywhere, children capped at 100%); vote-button labels
+  ≈168px vs 175px buttons. Regressions: deeplink 30/30 · deeplink-cat
+  18/18 (one 17/18 timing flake, clean on re-run) · Play Together 25/25 ·
+  season 464/464 · confetti 20/20 · snow 35/35 · Hot Seat trim 160/160.
+  Real-pixel layout remains Matt's phone verdict.
+- **Watch-out for other games (noted, not fixed — this run was Myth or
+  Fact? only):** the trap's ingredients — display type sized off viewport
+  *height* inside a fixed-height layout — exist elsewhere too; Trivia's
+  question card (`.tq-card`) already carries phone overrides for exactly
+  this reason. Any other game that gets deep-linked for phone use
+  deserves the same fit check first.
+
 ### Jan 1, 2027 — 🔗🐈 Deep-link routing fix + kitty nap fix + 📱 phone header/banner fixes (sandbox v20270101-2117) — SANDBOX ONLY
 
 - **Why:** Matt tested the Lubbock deep link on his iPhone (~9:09 PM ET) and
