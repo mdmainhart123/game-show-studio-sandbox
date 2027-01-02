@@ -1,4 +1,4 @@
-const APP_VERSION = '20270101-2037'; // shown at the bottom of the ☰ Menu
+const APP_VERSION = '20270101-2051'; // shown at the bottom of the ☰ Menu
 // Core: storage, teams, screens, scoreboard, modals, sound, confetti.
 const TEAM_COLORS = ['#ff3d8b', '#2f7bff', '#f5a300', '#1fb866', '#9b5bff', '#ff7a1f', '#0fb5c9', '#e0303f', '#72b51c', '#c0399f'];
 const MAX_TEAMS = TEAM_COLORS.length;
@@ -77,7 +77,7 @@ const App = {
         if (e.key === 'ArrowRight' && this.nav.nextOn) { e.preventDefault(); this.nav.next(); }
       }
     });
-    this.show('home');
+    if (!this.openDeepLink()) this.show('home'); // 🔗 a deep link (see openDeepLink) lands in its game instead
     if (added.length && !fresh) { // first-time visitors just get everything, no pop-up
       Modal.open({
         title: '🎉 New questions added!',
@@ -284,6 +284,51 @@ const App = {
     b.textContent = `🌟 You're up, ${name}!`;
     document.body.appendChild(b);
     setTimeout(() => b.remove(), 1800);
+  },
+
+  // 🔗 Deep links (Jan 1, 2027, sandbox): a link can open the Studio straight into one game —
+  // e.g. …/#myth-or-fact, or …/#myth-or-fact/lubbock to preset a Myth or Fact? topic. The hash
+  // is read once, at load: a known slug replaces the usual Home landing with that game's entry
+  // screen, as a fresh start (no saved in-progress game is resumed; other games' saved state is
+  // untouched). No hash or an unknown hash → Home, exactly as before. Navigation after landing
+  // is the ordinary app navigation. Slug → entry screen:
+  //   trivia → Trivia Blitz · quiz-board → Quiz Board · hot-seat → Hot Seat ·
+  //   myth-or-fact → Myth or Fact? · two-truths → Two Truths & a Lie · spin-solve → Spin & Solve ·
+  //   word-guess → Word Guess · crossword → Crossword · match-it → Match It · draw-it → Draw It ·
+  //   say-it → Say It, Don't Say It · charades → Charades · would-you-rather → Would You Rather? ·
+  //   escape-room → Escape Room · play-together → Play Together · prompt-studio → Prompt Studio ·
+  //   check-in → Check-In Wheel · gratitude-jar → Gratitude Jar · timer → Timer ·
+  //   whiteboard → Whiteboard · home → Home
+  openDeepLink() {
+    const LINKS = {
+      'trivia': 'triviaSetup', 'quiz-board': 'boardSetup', 'hot-seat': 'hotseatSetup',
+      'myth-or-fact': 'mythSetup', 'two-truths': 'ttSetup', 'spin-solve': 'wheelSetup',
+      'word-guess': 'wordsSetup', 'crossword': 'crossSetup', 'match-it': 'matchSetup',
+      'draw-it': 'drawSetup', 'say-it': 'sayitSetup', 'charades': 'charadesSetup',
+      'would-you-rather': 'wyrSetup', 'escape-room': 'escapeSetup', 'play-together': 'playTogether',
+      'prompt-studio': 'prompts', 'check-in': 'checkin', 'gratitude-jar': 'gratjar',
+      'timer': 'timer', 'whiteboard': 'whiteboard', 'home': 'home',
+    };
+    let parts = [];
+    try { parts = decodeURIComponent((location.hash || '').replace(/^#\/?/, '')).split('/').map(x => x.trim().toLowerCase()).filter(Boolean); } catch (e) { return false; }
+    const screen = LINKS[parts[0]];
+    if (!screen || !this.screens[screen]) return false;
+    if (parts[0] === 'myth-or-fact' && parts[1]) {
+      // Preset segment: the start of the topic's slug ("lubbock" for "Lubbock, Texas", slug
+      // "lubbock-texas") or the full slug. Selects the topic, sets the count to the whole deck,
+      // and resets that topic's no-repeat cycle — the linked deck starts fresh and complete.
+      const slugify = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      const cats = [...new Set((window.GS_ACTIVITIES?.myths || []).map(m => m.cat))];
+      const cat = cats.find(c => slugify(c) === parts[1]) || cats.find(c => slugify(c).startsWith(parts[1] + '-'));
+      if (cat) {
+        this.data.settings.mfCat = cat;
+        this.data.settings.mfN = 0; // 0 = "All of them" in the setup picker
+        this.save();
+        Cycles.reset('mythfact', cat);
+      }
+    }
+    this.show(screen);
+    return true;
   },
 
   show(name, ...args) {

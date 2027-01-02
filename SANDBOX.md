@@ -106,6 +106,61 @@ sandbox-only piece now.
 
 ## Experiments
 
+### Jan 1, 2027 — 🔗 Per-game deep links + 🧐 Lubbock, Texas Myth or Fact? deck (sandbox v20270101-2051) — SANDBOX ONLY
+
+- **Why:** In Matt's Dec 31 FundView final demo, the panel (playing library
+  programming coordinators) asked whether local content could be programmed
+  into the Studio for their local audience — Lubbock, Texas, FundView's home.
+  Matt is emailing them an in-character follow-up with a link that opens
+  Myth or Fact? pre-loaded with a Lubbock deck. This build makes that link
+  and that deck. Promotion to live and the email are separate, later steps
+  on Matt's go.
+- **Deep links (`app/core.js`, `App.openDeepLink`):** the hash is read once
+  at load. `#<game>` opens the Studio straight into that game's entry
+  screen instead of Home; no hash or an unknown hash lands on Home exactly
+  as before, and all normal navigation works after landing. A deep link is
+  a **fresh start**: it never resumes a saved in-progress game, and other
+  games' saved state is untouched. Slugs: `trivia`, `quiz-board`,
+  `hot-seat`, `myth-or-fact`, `two-truths`, `spin-solve`, `word-guess`,
+  `crossword`, `match-it`, `draw-it`, `say-it`, `charades`,
+  `would-you-rather`, `escape-room`, `play-together`, `prompt-studio`,
+  `check-in`, `gratitude-jar`, `timer`, `whiteboard`, `home`.
+- **Topic preset:** `#myth-or-fact/<segment>` also presets the Myth or
+  Fact? topic — the segment is the start of the topic's slug (or the full
+  slug), so `#myth-or-fact/lubbock` selects **Lubbock, Texas**, sets the
+  count to the whole deck, and resets that topic's no-repeat cycle so the
+  linked deck starts fresh and complete. An unknown segment still opens
+  the game on its default topic. (Presets are Myth or Fact?-only for now;
+  other games' setup state didn't make them trivial.)
+- **The Lubbock deck (`app/activities-data.js`):** 12 new Myth or Fact?
+  statements under the topic **Lubbock, Texas** — 6 FACT / 6 MYTH — on
+  Lubbock high school football (the 1968 Estacado Matadors' first-year
+  state title, the Lubbock High Westerners' back-to-back titles, a mascot
+  mix-up), Texas Tech (founded 1923; Matadors before Red Raiders), Buddy
+  Holly (born in Lubbock; the Holley→Holly contract typo), Prairie Dog
+  Town, the "Hub City" nickname, United Supermarkets and the Silent Wings
+  Museum. **Every claim fact-checked** against UIL, Lubbock ISD, Texas
+  Tech, Texas Historical Commission, NPS and United's own sources —
+  report: `~/workspace/game-show-studio-audit/fact-check-lubbock-myth-or-fact.md`.
+  Two claims were reworded for accuracy (Prairie Dog Town's start is
+  "1930s / four dogs," avoiding a 1935-vs-1937 source conflict); none
+  dropped. House rules kept: no banned topics, no Buddy Holly death or
+  1970 tornado content. The deck appears in the game's normal topic
+  picker like any other topic. Content id unchanged (the deck lives in
+  `activities-data.js`, not the `mycontent.js` the id governs).
+- **The link Matt will send (sandbox form):**
+  `https://mdmainhart123.github.io/game-show-studio-sandbox/#myth-or-fact/lubbock`
+- **Verified:** new `deeplink-harness.js` — 30/30 (Lubbock landing +
+  preset + full-deck play, plain slugs, unknown hash/preset fallbacks,
+  return-visit freshness with other saved state intact, Home navigation,
+  deck integrity + banned-word grep). Regressions re-run in the same pass.
+- **⚠️ Found, NOT fixed (pre-existing):** `app/kitty.js` line 213 —
+  `cat.className = 'kitty nap' + cls` references an undefined `cls`, so
+  the wandering cat's nap scene throws a ReferenceError a few seconds
+  into the visit whenever the random scene picker chooses "nap." It
+  surfaced by crashing this build's harness; it is in the shipped app
+  (both repos), unrelated to this change, and left for Matt's call.
+
 ### Jan 1, 2027 — 🌐 Play Together (beta): online multiplayer prototype (sandbox v20270101-2037) — SANDBOX ONLY, waiting for Matt's two-device test
 
 - **What:** Matt asked for distance play ("others can join online to the
