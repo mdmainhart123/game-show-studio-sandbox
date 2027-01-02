@@ -3742,9 +3742,9 @@ body.season-newyear .modal { background: linear-gradient(165deg, rgba(26,20,64,.
 body.theme-classic.season-newyear .modal { background: linear-gradient(180deg, rgba(22,17,54,.96), rgba(9,7,26,.97)); }
 body.season-newyear .menu { background: linear-gradient(180deg, rgba(18,14,48,.97), rgba(8,6,24,.98)); }
 body.season-newyear .scorebar { background: rgba(8,6,26,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-/* home: golden title glow, a small Happy New Year banner by the title, and the sparkle band on the cards */
+/* home: golden title glow, a small Party Time banner by the title, and the sparkle band on the cards */
 body.season-newyear .hm-head { position: relative; }
-body.season-newyear .hm-head::after { content: '🎆 Happy New Year!'; position: absolute; right: 5%; top: 2px; font-size: clamp(17px, 3vh, 26px); font-weight: 800; letter-spacing: .02em; color: #ffd23f; transform: rotate(-2deg); text-shadow: 0 0 14px rgba(255,210,63,.45), 0 2px 0 rgba(40,24,0,.35); }
+body.season-newyear .hm-head::after { content: '🥳 Party Time!'; position: absolute; right: 5%; top: 2px; font-size: clamp(17px, 3vh, 26px); font-weight: 800; letter-spacing: .02em; color: #ffd23f; transform: rotate(-2deg); text-shadow: 0 0 14px rgba(255,210,63,.45), 0 2px 0 rgba(40,24,0,.35); }
 /* 📱 portrait phones (Jan 1, 2027): the floated corner banner lands ON TOP of
    "LET'S PLAY!" at phone widths — there it takes its own line above the title */
 @media (max-width: 760px) and (min-height: 501px) {

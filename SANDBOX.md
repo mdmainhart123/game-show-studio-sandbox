@@ -106,6 +106,44 @@ sandbox-only piece now.
 
 ## Experiments
 
+### Jan 1, 2027 — 🥳 New Year theme renamed "Party Time"; the Jan 3 season flip is HELD (sandbox v20270101-2152) — SANDBOX ONLY
+
+- **Why:** Matt (9:51 PM ET): "Leave new years there and don't switch yet.
+  Can we just rename it? It's pretty cool and looks like a party and gives
+  the game a cool, fun vibe." He picked the name **🥳 Party Time** from a
+  three-way choice. The navy-and-gold look stays as Auto's standing face —
+  including across the FundView email send — with no mid-send theme shift.
+- **What changed (theme chrome only):**
+  - `app/season.js`: `LABEL.newyear` '🎆 New Year' → '🥳 Party Time';
+    `ICON.newyear` '🎆' → '🥳'; `autoResolved()` now returns 'newyear' at
+    every date (the `new Date() < new Date(2027, 0, 3)` boundary is gone).
+    Header comments carry the dated rename note.
+  - `app/core.js`: the Settings picker entry `['newyear', '🎆 New Year']` →
+    `['newyear', '🥳 Party Time']`, and the no-Season fallback Auto label
+    now reads '✨ Auto — 🥳 Party Time'.
+  - `app/styles.css`: the Home banner `content: '🎆 Happy New Year!'` →
+    `'🥳 Party Time!'` (placement/styling verbatim, incl. the v20270101-2117
+    phone own-line rule); the banner block's comment updated to match.
+- **Deliberately NOT changed:** the internal id stays `newyear` (stored
+  `gss-season` value, `season-newyear` body class, every CSS hook) — a pure
+  relabel, so stored explicit picks, first-visit defaults and the
+  `xmas`→Winter migration are untouched. Palette, confetti behaviour,
+  sparkle band and the cat's gold party hat: unchanged. **Content
+  untouched:** New Year topics, Prompt Studio New Year packages, the
+  Countdown Room (incl. its "Happy New Year!" win line), the core.js help
+  text's topic list — all content strings left as-is per the scope guard.
+  Internal code comments in confetti.js/kitty.js/escape.js still say "New
+  Year mode" (history, not UI).
+- **Harness:** `auto-ny-harness.js` rewritten to the new spec — Auto's
+  expectations are now date-independent (Party Time at Dec 30, 2026 ·
+  Jan 2, 2027 23:00 · Jan 3, 2027 00:00 · Jan 5, 2027 · Feb 15, 2027), the
+  stored-`newyear` header icon expectation is 🥳, the Auto picker label is
+  '✨ Auto — 🥳 Party Time' at every date, a new assertion pins the picker
+  entry's own label '🥳 Party Time', the cat-hat checks expect the party
+  hat at both headline dates, and the return-visit check now expects Party
+  Time (confetti, no snow) when reopened Jan 5. Full regression suite
+  re-run (see the verification line in GUIDE's 🧪 entry).
+
 ### Jan 1, 2027 — 🧐📱 Myth or Fact? phone fit: the reveal now fits a portrait phone (sandbox v20270101-2138) — SANDBOX ONLY
 
 - **Why:** Matt retested the Lubbock deep link on his iPhone (~9:35 PM ET).
